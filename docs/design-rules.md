@@ -19,6 +19,7 @@ Monocraft.
 - Buttons lose their 4 corner pixels (`.lcd-corners`). The default button gets a second ring instead and stays square (clip-path would cut the ring off).
 - Pictures use `LCDImage`: `mono` (two colours, dithered) or `color` (colour LCD cells) look the same everywhere; `direct` is only a plain picture outside a screen. Never smooth-scale a picture inside a screen.
 - No smooth icons (lucide etc.). Use `PixelIcon` (7x7 bitmaps) or draw a new bitmap.
+- An icon next to text is centred on it: its container is `inline-flex` + `align-items: center` with a 2-3 LCD px gap (buttons, menubar / NavBar triggers, menu summary). Inline, a `PixelIcon` sits on the text baseline and looks too high.
 - Text: Monocraft 8 LCD px on a 10 px line. Heading 1 is double size; heading 2 is bold; heading 3 is muted. No other sizes (non-integer scaling blurs the glyphs).
 
 ## Motion
