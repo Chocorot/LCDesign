@@ -682,3 +682,11 @@ a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
 .lcd-code__line[data-highlight="true"] .lcd-code__num { color: inherit; }
 .lcd-code__text { white-space: pre; padding-left: calc(var(--lcd-px) * 3); }
 .lcd-code__num + .lcd-code__text { padding-left: 0; }
+
+/* ---- Touch screens ----
+ * Menu and list rows are one text line on desktop (10 LCD px). With a finger
+ * that is 20 CSS px on a phone, too small; give them 16 LCD px (32 CSS px). */
+@media (pointer: coarse) {
+  .lcd-menu__item,
+  .lcd-list__item { padding-top: calc(var(--lcd-px) * 3); padding-bottom: calc(var(--lcd-px) * 3); }
+}

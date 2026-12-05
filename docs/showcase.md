@@ -29,7 +29,9 @@
 ## Nav (`site/SiteNav.tsx`)
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:
 - Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (look, theme, mode, pixel size), live resolution (LCD screen look only).
-- Phones (<760px): brand | Menu (pages, look, theme, mode, every docs page).
+- Phones (<760px): brand | Menu (Home, Docs, GitHub, look, theme, mode). The docs page list is not in that menu: docs pages show a "Contents" collapse under the breadcrumb instead (the sidebar is hidden on phones). Putting every page in the dropdown made one long, cramped menu.
+- Home footer brand uses its own class (`site-foot__brand`), not `lcd-menubar__brand`: that class takes its padding from the menubar size vars.
+- The home "Menus" preview is a static `.lcd-menu`; it needs `z-index: auto` (`.site-static-menu`), or the menu's z-index 60 lifts it over the sticky nav (flex items honour z-index without `position`).
 - No separate Dark/Light button: mode lives in Display (and the phone Menu) with the other display settings.
 - Brand logo: `site/SiteLogo.tsx`, a 9x9 smiling face on a small screen (corner pixels cut), lit in `--lcd-on` over `--lcd-ghost-cell` glass, so it follows theme and mode. The same bitmap is in `showcase/public/favicon.svg` (favicon) and `docs/logo.svg` (README), both in fixed Green colours with a dark-mode swap. Change all three together, then run `node scripts/favicon-png.mjs` to regenerate `favicon.png` (36px, for browsers without SVG favicons, e.g. older Safari) and `apple-touch-icon.png` (180px, opaque) from `favicon.svg`. `index.html` links all three; without those `<link>` tags browsers ask for `/favicon.ico` and show a letter placeholder.
 

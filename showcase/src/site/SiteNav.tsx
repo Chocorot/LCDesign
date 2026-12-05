@@ -14,7 +14,7 @@ import {
   lcdThemes,
   useLCDResolution,
 } from "@chocorot/lcdesign"
-import { docPages, groupOrder } from "../catalog"
+import { docPages } from "../catalog"
 import { docsHref, githubHref, homeHref } from "../routes"
 import type { Route } from "../routes"
 import { lookChoices, modeChoices, pixelSizeChoices } from "../settings"
@@ -112,9 +112,8 @@ function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
   )
 }
 
-/** Phones: the links and every docs page in one menu. */
+/** Phones: the links and display settings. Docs pages have their own Contents list on the page. */
 function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
-  const currentId = route.page === "docs" ? route.id : undefined
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="lcd-menubar__trigger site-phone-only">
@@ -123,6 +122,9 @@ function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
       <DropdownMenuContent align="end" className="site-phone-menu">
         <ChoiceItem isCurrent={route.page === "home"} onSelect={() => go(homeHref)}>
           Home
+        </ChoiceItem>
+        <ChoiceItem isCurrent={route.page === "docs"} onSelect={() => go(docsHref(docPages[0].id))}>
+          Docs
         </ChoiceItem>
         <DropdownMenuItem onSelect={() => window.open(githubHref, "_blank", "noopener")}>
           <span>
@@ -139,19 +141,6 @@ function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Mode</DropdownMenuLabel>
         <ModeItems settings={settings} />
-        {groupOrder.map((group) => (
-          <div key={group}>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>{group}</DropdownMenuLabel>
-            {docPages
-              .filter((page) => page.group === group)
-              .map((page) => (
-                <ChoiceItem key={page.id} isCurrent={page.id === currentId} onSelect={() => go(docsHref(page.id))}>
-                  {page.title}
-                </ChoiceItem>
-              ))}
-          </div>
-        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   )
