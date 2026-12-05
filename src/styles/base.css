@@ -1,6 +1,6 @@
 /*
  * Base layer: the LCD surface (font, colours, slow response, focus,
- * scrollbars) and the LcdScreen panel (ghost pixels, dot grid, sizing).
+ * scrollbars) and the LCDScreen panel (ghost pixels, dot grid, sizing).
  * Read docs/screen.md before changing the screen rules.
  */
 
@@ -95,7 +95,7 @@
   background: repeating-conic-gradient(var(--lcd-ghost-cell) 0 25%, var(--lcd-bg) 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
 }
 
-/* ---- LcdScreen ---- */
+/* ---- LCDScreen ---- */
 .lcd-screen {
   position: relative;
   overflow: hidden;

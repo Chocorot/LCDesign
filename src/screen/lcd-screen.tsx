@@ -1,23 +1,21 @@
 import { useMemo, useState } from "react"
 import type { CSSProperties, ReactElement, ReactNode } from "react"
 import { cn } from "../lib/cn"
-import { LcdContext, useLcd } from "../lib/context"
-import type { LcdContextValue } from "../lib/context"
+import { resolveGrid } from "../lib/grid"
+import { LCDContext, useLCD } from "../lib/context"
+import type { LCDContextValue } from "../lib/context"
 import { themeAttributes, themeStyle } from "../lib/theme-attributes"
 import { themeKeyOf, useInstantThemeSwitch } from "../lib/use-instant-switch"
 import { useElementResolution } from "../lib/use-lcd-resolution"
-import type { LcdMode, LcdThemeColors, LcdThemeId } from "../lib/themes"
+import type { LCDMode, LCDThemeColors, LCDThemeId } from "../lib/themes"
 
-/** Below this many real px per LCD pixel the dot grid only greys the colours. */
-const MIN_GRID_PIXEL_SIZE = 3
-
-interface LcdScreenBaseProps {
+interface LCDScreenBaseProps {
   /** Override the inherited theme. */
-  theme?: LcdThemeId
+  theme?: LCDThemeId
   /** Override with a custom two-colour theme. */
-  colors?: LcdThemeColors
+  colors?: LCDThemeColors
   /** Override the inherited mode. */
-  mode?: LcdMode
+  mode?: LCDMode
   /** Dot grid and ghost pixels. auto = on when one LCD pixel is 3+ real px. */
   grid?: "auto" | "on" | "off"
   /** Strength of the dot-grid gaps over lit pixels, 0-100. Default 22. */
@@ -32,7 +30,7 @@ interface LcdScreenBaseProps {
   children?: ReactNode
 }
 
-export interface LcdScreenFixedProps extends LcdScreenBaseProps {
+export interface LCDScreenFixedProps extends LCDScreenBaseProps {
   /** A fixed resolution, like a 160x144 handheld. */
   size?: "fixed"
   /** Width in LCD pixels. */
@@ -46,41 +44,35 @@ export interface LcdScreenFixedProps extends LcdScreenBaseProps {
   scale?: number | "fit" | "fit-width"
 }
 
-export interface LcdScreenAutoProps extends LcdScreenBaseProps {
+export interface LCDScreenAutoProps extends LCDScreenBaseProps {
   /**
    * fill = fill the parent (needs a height), flow = full width with height
    * from content (a whole-site screen). Resolution = space / pixel size.
    */
   size: "fill" | "flow"
-  /** Real px per LCD pixel. Default: inherited from LcdProvider. */
+  /** Real px per LCD pixel. Default: inherited from LCDProvider. */
   pixelSize?: number
 }
 
-export type LcdScreenProps = LcdScreenFixedProps | LcdScreenAutoProps
+export type LCDScreenProps = LCDScreenFixedProps | LCDScreenAutoProps
 
-function isAutoSize(props: LcdScreenProps): props is LcdScreenAutoProps {
+function isAutoSize(props: LCDScreenProps): props is LCDScreenAutoProps {
   return props.size === "fill" || props.size === "flow"
 }
 
-function knownPixelSize(props: LcdScreenProps): number | undefined {
+function knownPixelSize(props: LCDScreenProps): number | undefined {
   if (isAutoSize(props)) return props.pixelSize
   return typeof props.scale === "number" ? props.scale : undefined
 }
 
-function fitMode(props: LcdScreenProps): "both" | "width" | null {
+function fitMode(props: LCDScreenProps): "both" | "width" | null {
   if (isAutoSize(props)) return null
   if (props.scale === "fit") return "both"
   if (props.scale === "fit-width") return "width"
   return null
 }
 
-function resolveGrid(grid: "auto" | "on" | "off", pixelSize: number | undefined): "on" | "off" {
-  if (grid !== "auto") return grid
-  if (pixelSize === undefined) return "on"
-  return pixelSize >= MIN_GRID_PIXEL_SIZE ? "on" : "off"
-}
-
-function screenStyle(props: LcdScreenProps, pixelSize: number | undefined): CSSProperties {
+function screenStyle(props: LCDScreenProps, pixelSize: number | undefined): CSSProperties {
   const style: Record<string, string | number> = { ...themeStyle(props.colors, pixelSize) }
   if (!isAutoSize(props)) {
     style["--lcd-cols"] = props.width
@@ -94,8 +86,8 @@ function screenStyle(props: LcdScreenProps, pixelSize: number | undefined): CSSP
  * The LCD panel: a pixel grid with ghost pixels and a dot grid. Components
  * inside it are drawn in its pixels (they read --lcd-px).
  */
-export function LcdScreen(props: LcdScreenProps): ReactElement {
-  const inherited = useLcd()
+export function LCDScreen(props: LCDScreenProps): ReactElement {
+  const inherited = useLCD()
   const [screenElement, setScreenElement] = useState<HTMLDivElement | null>(null)
   const measured = useElementResolution(props.grid === "auto" || props.grid === undefined ? screenElement : null)
 
@@ -107,7 +99,7 @@ export function LcdScreen(props: LcdScreenProps): ReactElement {
   const grid = resolveGrid(props.grid ?? "auto", pixelSize ?? measured?.pixelSize)
   useInstantThemeSwitch(screenElement, themeKeyOf(themeId, props.colors), mode)
 
-  const contextValue = useMemo<LcdContextValue>(
+  const contextValue = useMemo<LCDContextValue>(
     () => ({ theme: themeId, mode, portalContainer: screenElement, screen: screenElement }),
     [themeId, mode, screenElement],
   )
@@ -126,9 +118,9 @@ export function LcdScreen(props: LcdScreenProps): ReactElement {
       {...themeAttributes(themeId, mode)}
       style={screenStyle(props, pixelSize)}
     >
-      <LcdContext.Provider value={contextValue}>
+      <LCDContext.Provider value={contextValue}>
         <div className={cn("lcd-screen__content", props.contentClassName)}>{props.children}</div>
-      </LcdContext.Provider>
+      </LCDContext.Provider>
     </div>
   )
 

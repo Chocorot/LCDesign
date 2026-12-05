@@ -457,6 +457,52 @@ a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
 }
 .lcd-avatar > img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; filter: grayscale(1) contrast(4); mix-blend-mode: multiply; }
 
+/* ---- Image (LCDImage) ----
+ * Box sized in whole LCD pixels before the image loads (no layout shift).
+ * direct: the <img> standalone; inside a screen the component draws it as
+ * color. color / mono: LCD cells, same standalone and in a screen.
+ * mono: panel colour plus ink painted through a 1-bit mask, so it follows
+ * theme and mode in CSS alone and stays a positive in dark mode. */
+.lcd-image {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  overflow: hidden;
+  width: calc(var(--lcd-px) * var(--lcd-image-cols));
+  height: calc(var(--lcd-px) * var(--lcd-image-rows));
+  background-color: var(--lcd-ghost-cell);
+}
+.lcd-image[data-width="fill"] { display: block; width: 100%; width: round(down, 100%, var(--lcd-px)); }
+.lcd-image > img,
+.lcd-image > canvas { display: block; width: 100%; height: 100%; }
+.lcd-image > img { object-fit: cover; }
+.lcd-image[data-fit="contain"] > img { object-fit: contain; }
+.lcd-image > canvas { image-rendering: pixelated; }
+.lcd-image[data-mode="direct"][data-ready],
+.lcd-image[data-mode="color"][data-ready] { background-color: transparent; }
+.lcd-image[data-mode="mono"][data-ready] { background-color: var(--lcd-panel); }
+.lcd-image[data-mode="mono"][data-ready]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--lcd-ink);
+  mask: var(--lcd-image-mask) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+/* Outside a screen, LCD cells carry their own dot grid (same look as
+ * LCDScreen::after); inside a screen, the screen's grid covers them. */
+.lcd-image[data-lcd-grid="on"][data-ready]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--lcd-grid) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px),
+    linear-gradient(var(--lcd-grid) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px);
+}
+
 /* ---- Separator ---- */
 .lcd-separator { border: none; margin: 0; flex: none; }
 .lcd-separator[data-orientation="horizontal"] { border-top: var(--lcd-px) solid var(--lcd-on); width: 100%; }

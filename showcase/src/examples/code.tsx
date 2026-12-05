@@ -1,16 +1,16 @@
 import type { ReactElement } from "react"
 import { CodeBlock } from "@chocorot/lcdesign"
 
-const snippet = `import { LcdProvider, LcdScreen, Button } from "@chocorot/lcdesign"
+const snippet = `import { LCDProvider, LCDScreen, Button } from "@chocorot/lcdesign"
 import "@chocorot/lcdesign/lcd.css"
 
 export function App() {
   return (
-    <LcdProvider theme="green" mode="system">
-      <LcdScreen width={160} height={144} scale="fit-width">
+    <LCDProvider theme="green" mode="system">
+      <LCDScreen width={160} height={144} scale="fit-width">
         <Button isDefault>Start</Button>
-      </LcdScreen>
-    </LcdProvider>
+      </LCDScreen>
+    </LCDProvider>
   )
 }`
 

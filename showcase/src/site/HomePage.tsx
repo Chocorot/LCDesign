@@ -7,7 +7,7 @@ import {
   Card,
   Checkbox,
   CodeBlock,
-  LcdScreen,
+  LCDScreen,
   List,
   ListItem,
   Progress,
@@ -21,16 +21,16 @@ import {
 import { docsHref, githubHref } from "../routes"
 import type { SiteSettings } from "../settings"
 
-const quickStart = `import { LcdProvider, LcdScreen, Button } from "@chocorot/lcdesign"
+const quickStart = `import { LCDProvider, LCDScreen, Button } from "@chocorot/lcdesign"
 import "@chocorot/lcdesign/lcd.css"
 
 export function App() {
   return (
-    <LcdProvider theme="green" mode="system">
-      <LcdScreen size="flow" pixelSize={3}>
+    <LCDProvider theme="green" mode="system">
+      <LCDScreen size="flow" pixelSize={3}>
         <Button isDefault>Start</Button>
-      </LcdScreen>
-    </LcdProvider>
+      </LCDScreen>
+    </LCDProvider>
   )
 }`
 
@@ -57,7 +57,7 @@ function Device({ settings }: { settings: SiteSettings }): ReactElement {
           <span className="site-device__led" /> POWER
         </span>
       </div>
-      <LcdScreen width={160} height={144} grid="on" label="160 by 144 screen">
+      <LCDScreen width={160} height={144} grid="on" label="160 by 144 screen">
         <div className="site-device__screen">
           <Window title="Settings" onClose={() => undefined}>
             <List aria-label="Settings">
@@ -71,7 +71,7 @@ function Device({ settings }: { settings: SiteSettings }): ReactElement {
             </div>
           </Window>
         </div>
-      </LcdScreen>
+      </LCDScreen>
       <div className="site-device__label">
         <span>
           {themeLabel} · {settings.isDark ? "dark" : "light"}
@@ -127,7 +127,7 @@ function ThemeCards({ settings }: { settings: SiteSettings }): ReactElement {
             <Card key={theme.id} asChild interactive>
               <button type="button" className="site-theme-card" aria-pressed={isActive} onClick={() => settings.setTheme(theme.id)}>
                 <span className="site-theme-card__screen">
-                  <LcdScreen size="fill" theme={theme.id} mode={settings.isDark ? "dark" : "light"} grid="on">
+                  <LCDScreen size="fill" theme={theme.id} mode={settings.isDark ? "dark" : "light"} grid="on">
                     <span className="site-theme-card__inner">
                       <span className="site-spread">
                         {theme.label}
@@ -137,7 +137,7 @@ function ThemeCards({ settings }: { settings: SiteSettings }): ReactElement {
                         Button
                       </span>
                     </span>
-                  </LcdScreen>
+                  </LCDScreen>
                 </span>
                 <span className="site-theme-card__foot">
                   <span>{theme.panel}</span>
@@ -269,7 +269,7 @@ const gallery: readonly GalleryItem[] = [
     id: "code",
     name: "Code block",
     detail: "copy, highlight",
-    preview: <CodeBlock code={"<Button />\n<LcdScreen />"} highlightLines={[2]} copyable={false} className="site-full" />,
+    preview: <CodeBlock code={"<Button />\n<LCDScreen />"} highlightLines={[2]} copyable={false} className="site-full" />,
   },
 ]
 
@@ -286,9 +286,9 @@ function Gallery(): ReactElement {
           <Card key={item.id} asChild interactive>
             <a href={docsHref(item.id)} className="site-gallery-card">
               <span className="site-gallery-card__stage" inert>
-                <LcdScreen size="flow" grid="on">
+                <LCDScreen size="flow" grid="on">
                   <span className="site-gallery-card__inner">{item.preview}</span>
-                </LcdScreen>
+                </LCDScreen>
               </span>
               <span className="site-gallery-card__name">
                 <span>{item.name}</span>

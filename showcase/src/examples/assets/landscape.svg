@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+  <!-- Sample image for the LCDImage docs: smooth gradients show the dithering. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fa8d8"/>
+      <stop offset="0.65" stop-color="#e8eef6"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d6b80"/>
+      <stop offset="1" stop-color="#a9b4c2"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c4a2a"/>
+      <stop offset="1" stop-color="#050a06"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f6fa"/>
+      <stop offset="1" stop-color="#6f8fb0"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#sky)"/>
+  <circle cx="310" cy="150" r="60" fill="url(#sun)"/>
+  <path d="M0 190 L70 120 L120 160 L190 90 L260 165 L320 130 L400 175 L480 120 L480 230 L0 230 Z" fill="url(#far)"/>
+  <rect y="215" width="480" height="40" fill="url(#lake)"/>
+  <path d="M0 250 C80 225 160 240 240 250 C320 260 400 235 480 245 L480 320 L0 320 Z" fill="url(#near)"/>
+  <rect x="88" y="200" width="8" height="60" fill="#000"/>
+  <path d="M92 130 L120 210 L64 210 Z" fill="#000"/>
+  <path d="M92 160 L126 236 L58 236 Z" fill="#0b130c"/>
+</svg>

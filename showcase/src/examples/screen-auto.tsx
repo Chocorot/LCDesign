@@ -1,8 +1,8 @@
 import type { ReactElement } from "react"
-import { Badge, Card, CardBody, LcdScreen, useLcdResolution } from "@chocorot/lcdesign"
+import { Badge, Card, CardBody, LCDScreen, useLCDResolution } from "@chocorot/lcdesign"
 
 function ResolutionReadout(): ReactElement {
-  const resolution = useLcdResolution()
+  const resolution = useLCDResolution()
   if (!resolution) return <Badge>measuring</Badge>
   return (
     <Badge>
@@ -16,7 +16,7 @@ function ResolutionReadout(): ReactElement {
 export default function AutoScreenExample(): ReactElement {
   return (
     <div className="demo-resizable">
-      <LcdScreen size="fill" pixelSize={3} label="Auto screen">
+      <LCDScreen size="fill" pixelSize={3} label="Auto screen">
         <div className="demo-screen-pad demo-stack">
           <div className="demo-spread">
             Auto screen <ResolutionReadout />
@@ -33,7 +33,7 @@ export default function AutoScreenExample(): ReactElement {
             </Card>
           </div>
         </div>
-      </LcdScreen>
+      </LCDScreen>
     </div>
   )
 }

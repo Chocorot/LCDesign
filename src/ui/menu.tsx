@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { DropdownMenu as DropdownPrimitive, Menubar as MenubarPrimitive } from "radix-ui"
 import { cn } from "../lib/cn"
-import { useLcd } from "../lib/context"
+import { useLCD } from "../lib/context"
 
-/* Overlays portal into the nearest LcdScreen / LcdProvider, so they keep its
+/* Overlays portal into the nearest LCDScreen / LCDProvider, so they keep its
  * theme and pixel size instead of falling back to document.body. */
 
 const MENU_OFFSET = 2
@@ -23,7 +23,7 @@ export const DropdownMenu = DropdownPrimitive.Root
 export const DropdownMenuTrigger = DropdownPrimitive.Trigger
 
 export function DropdownMenuContent({ className, sideOffset = MENU_OFFSET, align = "start", ...props }: ComponentProps<typeof DropdownPrimitive.Content>): ReactElement {
-  const { portalContainer } = useLcd()
+  const { portalContainer } = useLCD()
   return (
     <DropdownPrimitive.Portal container={portalContainer}>
       <DropdownPrimitive.Content className={cn("lcd-menu", className)} sideOffset={sideOffset} align={align} {...props} />
@@ -63,7 +63,7 @@ export function MenubarTrigger({ className, ...props }: ComponentProps<typeof Me
 }
 
 export function MenubarContent({ className, sideOffset = 0, align = "start", ...props }: ComponentProps<typeof MenubarPrimitive.Content>): ReactElement {
-  const { portalContainer } = useLcd()
+  const { portalContainer } = useLCD()
   return (
     <MenubarPrimitive.Portal container={portalContainer}>
       <MenubarPrimitive.Content className={cn("lcd-menu", className)} sideOffset={sideOffset} align={align} {...props} />

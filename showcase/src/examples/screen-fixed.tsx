@@ -1,12 +1,12 @@
 import type { ReactElement } from "react"
-import { Button, Checkbox, LcdScreen, List, ListItem, Slider, Window } from "@chocorot/lcdesign"
+import { Button, Checkbox, LCDScreen, List, ListItem, Slider, Window } from "@chocorot/lcdesign"
 
 // A 160x144 handheld screen. scale="fit-width" picks the largest whole
 // scale that fits the parent's width, with CSS only.
 export default function FixedScreenExample(): ReactElement {
   return (
     <div className="demo-handheld">
-      <LcdScreen width={160} height={144} scale="fit-width" label="Handheld screen">
+      <LCDScreen width={160} height={144} scale="fit-width" label="Handheld screen">
         <div className="demo-screen-pad">
           <Window title="Settings">
             <List aria-label="Menu">
@@ -20,7 +20,7 @@ export default function FixedScreenExample(): ReactElement {
             </div>
           </Window>
         </div>
-      </LcdScreen>
+      </LCDScreen>
     </div>
   )
 }

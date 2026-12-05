@@ -50,6 +50,7 @@ const catalog: readonly CatalogEntry[] = [
   { id: "table", group: "Display", title: "Table", description: "Pixel borders and an inverted header.", tags: ["scrolls"] },
   { id: "feedback", group: "Display", title: "Feedback", description: "Alerts, segmented progress, spinner, skeleton.", tags: ["role=status"] },
   { id: "labels", group: "Display", title: "Badge & key", description: "Badge, tag and keyboard key.", tags: [] },
+  { id: "image", group: "Display", title: "Image", description: "Direct, or as a colour or two-colour LCD would show it. Switch to In screen: direct turns into screen pixels.", tags: ["canvas", "lazy", "cached"], note: "alt is required; pass \"\" for a decorative image. Cross-origin images need CORS headers for color and mono (and direct in a screen), or they fall back to direct." },
   { id: "typography", group: "Display", title: "Typography", description: "Headings, text, separators, avatars.", tags: ["Monocraft"] },
   { id: "code", group: "Display", title: "Code block", description: "Line numbers, highlighted lines, copy button.", tags: ["copy"] },
 ]

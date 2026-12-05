@@ -9,24 +9,24 @@ Monocraft type.
 - **Themes:** Green, Blue, Navy, Amber, Mono, or your own two colours. Dark
   mode swaps the two colours, like a reversed LCD.
 - **Two ways to use it:** components straight on a page (the "standalone"
-  LCD look), or inside an `LcdScreen`: a panel with a dot grid and unlit
+  LCD look), or inside an `LCDScreen`: a panel with a dot grid and unlit
   ghost pixels, either a fixed resolution (160x144) or auto-sized to the
   device.
 - **Components:** buttons, inputs, select, checkbox, radio, switch, slider,
   stepper, tabs, dropdown, menubar, collapse, cards, window, dialog, tooltip,
   toast, alert, progress, spinner, skeleton, badge, tag, kbd, table,
-  breadcrumb, pagination, list, nav bar, avatar, separator, code block, pixel
+  breadcrumb, pagination, list, nav bar, avatar, image (direct, colour LCD, dithered mono), separator, code block, pixel
   icons.
 
 ```tsx
-import { LcdProvider, LcdScreen, Button } from "@chocorot/lcdesign"
+import { LCDProvider, LCDScreen, Button } from "@chocorot/lcdesign"
 import "@chocorot/lcdesign/lcd.css"
 
-<LcdProvider theme="green" mode="system">
-  <LcdScreen width={160} height={144} scale="fit-width">
+<LCDProvider theme="green" mode="system">
+  <LCDScreen width={160} height={144} scale="fit-width">
     <Button isDefault>Start</Button>
-  </LcdScreen>
-</LcdProvider>
+  </LCDScreen>
+</LCDProvider>
 ```
 
 ## Commands
