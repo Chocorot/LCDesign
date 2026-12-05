@@ -17,6 +17,7 @@
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:
 - Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (look, theme, mode, pixel size), Dark/Light, live resolution (LCD screen look only).
 - Phones (<760px): brand | Dark/Light, Menu (pages, look, theme, every docs page).
+- Brand logo: `site/SiteLogo.tsx`, a 9x9 smiling face on a small screen (corner pixels cut), lit in `--lcd-on` over `--lcd-ghost-cell` glass, so it follows theme and mode. The same bitmap is in `showcase/public/favicon.svg` (favicon) and `docs/logo.svg` (README), both in fixed Green colours with a dark-mode swap. Change all three together.
 
 ## Adding a docs page
 1. Add `showcase/src/examples/<id>.tsx` (default export = the live demo; the file itself is shown on the Code tab via `?raw`).
