@@ -21,7 +21,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Collapse` | details/summary | Works without JS. Stack for an accordion. |
 | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogActions` | Radix Dialog | `title` required, optional `description`. |
 | `Tooltip` | Radix Tooltip | Needs `LCDProvider` (it mounts the Radix provider). |
-| `Toaster`, `toast()`, `dismissToast()` | module store | Mount one `Toaster`; `toast(message, durationMs)`; 0 = sticky. |
+| `Toaster`, `toast()`, `dismissToast()` | module store | Mount one `Toaster` (`position`: top/bottom + left/center/right, default bottom-right). `toast(message, { duration, position })`; `duration: 0` = sticky; `position` overrides the Toaster for one toast. Newest is nearest the edge. |
 | `Badge`, `Tag`, `Kbd` | span / kbd | |
 | `Heading`, `Text` | h1-h3 / p | `level` 1 (double), 2 (bold), 3 (muted). |
 | `Separator` | hr | `variant` solid/dotted/dither, `orientation`. |
