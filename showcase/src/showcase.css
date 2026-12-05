@@ -1,0 +1,77 @@
+/* Showcase layout only. Components come from the package. Sizes use LCD
+ * pixels so the layout follows the chosen pixel size. */
+
+body {
+  margin: 0;
+}
+
+.showcase-root {
+  min-height: 100dvh;
+  display: grid;
+}
+
+.showcase-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.showcase-brand {
+  font-weight: 700;
+  padding: 0 calc(var(--lcd-px) * 4);
+}
+
+.showcase-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(var(--lcd-px) * 8);
+  padding: calc(var(--lcd-px) * 6);
+}
+
+.showcase-nav {
+  flex: 1 1 calc(var(--lcd-px) * 100);
+  max-width: 100%;
+  border: var(--lcd-px) solid var(--lcd-on);
+  padding: var(--lcd-px) 0;
+}
+
+.showcase-article {
+  flex: 999 1 calc(var(--lcd-px) * 180);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--lcd-px) * 6);
+}
+
+.showcase-demo {
+  border: var(--lcd-px) dashed var(--lcd-mid);
+  padding: calc(var(--lcd-px) * 8);
+  min-width: 0;
+}
+
+/* ---- Helpers used by the examples ---- */
+.demo-stack { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 6); }
+.demo-stack-tight { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 2); }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 4); }
+.demo-end { justify-content: flex-end; }
+.demo-spread { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--lcd-px) * 4); }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--lcd-px) * 70), 1fr)); gap: calc(var(--lcd-px) * 6); }
+.demo-grid-small { grid-template-columns: repeat(auto-fill, minmax(calc(var(--lcd-px) * 64), 1fr)); }
+.demo-screen-pad { padding: calc(var(--lcd-px) * 2); }
+.demo-handheld { width: 100%; max-width: 504px; padding: calc(var(--lcd-px) * 3); background-color: var(--lcd-on); }
+.demo-resizable {
+  resize: both;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  height: calc(var(--lcd-px) * 120);
+  min-width: 160px;
+  min-height: 160px;
+  border: var(--lcd-px) solid var(--lcd-on);
+}
+
+/* Phones: the component list would fill the first screen. */
+@media (max-width: 700px) {
+  .showcase-nav { max-height: calc(var(--lcd-px) * 64); overflow-y: auto; }
+}

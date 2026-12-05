@@ -1,0 +1,69 @@
+/*
+ * @chocorot/lcdesign tokens. Read docs/tokens.md first.
+ *
+ * A theme is TWO colours (--lcd-panel, --lcd-ink). The mode decides which is
+ * the background and which is the lit pixel; dark mode swaps them. Every
+ * other shade is mixed from those two, so a custom theme only needs two
+ * values. Theme values must match src/lib/themes.ts (test/tokens.test.mjs).
+ */
+
+/* One LCD pixel in real px. Registered so it is computed (to px) where it is
+ * set and inherited as a length, even when set with cq units or round(). */
+@property --lcd-px {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 2px;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/Monocraft.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/Monocraft-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Themes: two colours each ---- */
+[data-lcd-theme="green"] { --lcd-panel: #a3c4a0; --lcd-ink: #0f2616; }
+[data-lcd-theme="blue"]  { --lcd-panel: #eef2ff; --lcd-ink: #2448d8; }
+[data-lcd-theme="navy"]  { --lcd-panel: #9fb4ff; --lcd-ink: #0c1434; }
+[data-lcd-theme="amber"] { --lcd-panel: #ffb12e; --lcd-ink: #1f1203; }
+[data-lcd-theme="mono"]  { --lcd-panel: #e9e6dc; --lcd-ink: #1b1b1b; }
+
+/* ---- Mode: which colour is background, which is lit ----
+ * Every element that carries data-lcd-theme also carries data-lcd-mode (the
+ * React components always write both), so these re-derive per element. */
+[data-lcd-mode="light"] { --lcd-bg: var(--lcd-panel); --lcd-on: var(--lcd-ink); }
+[data-lcd-mode="dark"]  { --lcd-bg: var(--lcd-ink);   --lcd-on: var(--lcd-panel); }
+[data-lcd-mode="system"] { --lcd-bg: var(--lcd-panel); --lcd-on: var(--lcd-ink); }
+@media (prefers-color-scheme: dark) {
+  [data-lcd-mode="system"] { --lcd-bg: var(--lcd-ink); --lcd-on: var(--lcd-panel); }
+}
+
+/* ---- Derived shades (mixed from the two colours) ---- */
+[data-lcd-mode] {
+  --lcd-mid: color-mix(in srgb, var(--lcd-on) 65%, var(--lcd-bg));
+  --lcd-hover: color-mix(in srgb, var(--lcd-on) 12%, var(--lcd-bg));
+  --lcd-ghost: color-mix(in srgb, var(--lcd-on) 7%, var(--lcd-bg));
+  --lcd-ghost-cell: color-mix(in srgb, var(--lcd-on) 16%, var(--lcd-bg));
+  --lcd-scrim: color-mix(in srgb, var(--lcd-on) 45%, transparent);
+  /* Dot grid gap strength. 22% keeps dark pixels dark when zoomed out
+   * (55% looked grey). */
+  --lcd-grid-strength: 22%;
+  --lcd-grid: color-mix(in srgb, var(--lcd-bg) var(--lcd-grid-strength), transparent);
+
+  --lcd-font: "Monocraft", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Text sizes in LCD pixels: 8 px glyph cell on a 10 px line. */
+  --lcd-text: calc(var(--lcd-px) * 8);
+  --lcd-line: calc(var(--lcd-px) * 10);
+  /* Slow STN pixel response: three visible steps. */
+  --lcd-response: 160ms steps(3);
+}

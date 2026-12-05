@@ -1,0 +1,39 @@
+# LcdProvider and LcdScreen
+
+## LcdProvider
+Root of every LCD UI. Writes `data-lcd-theme`, `data-lcd-mode`, `--lcd-px` (default 2px) and is the portal target for overlays used outside a screen. Also mounts the Radix tooltip provider.
+
+```tsx
+<LcdProvider theme="green" mode="system" pixelSize={2}>...</LcdProvider>
+```
+
+Components directly inside it are the **standalone** LCD look: LCD colours and borders, no dot grid.
+
+## LcdScreen
+The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components inside draw in its pixels. Inherits theme and mode; can override either (`theme`, `mode`, `colors`).
+
+| size | Props | Resolution | Use |
+| --- | --- | --- | --- |
+| `fixed` (default) | `width`, `height`, `scale` (number) | fixed | a 160x144 handheld at a known scale |
+| `fixed` | `scale="fit"` | fixed, largest whole scale that fits the parent (parent needs a height) | a device mockup in a box |
+| `fixed` | `scale="fit-width"` | fixed, fits the parent's width | a device mockup in a column |
+| `fill` | `pixelSize` | parent size / pixel size, rounded down | a panel filling a sized box |
+| `flow` | `pixelSize` | width / pixel size; height from content | a whole-site LCD (page scrolls) |
+
+### How sizing works (no JS)
+- Fit modes: the screen sits in `.lcd-screen-fit` (`container-type`), and sets `--lcd-px: round(down, min(100cqw / cols, 100cqh / rows), 1px)`.
+- fill/flow: `width: round(down, 100%, var(--lcd-px))`, so the right edge lands on a whole pixel.
+- All of this is correct on first paint and on the server. The first prototype measured with JS and rendered empty where scripts did not run.
+
+### Dot grid
+- `grid="auto"` (default): on when one LCD pixel is 3+ real px. Smaller than that, a 1 px gap is a third or more of each pixel and the colours go grey. Fit modes measure the pixel size after mount (on during SSR).
+- `grid="on" | "off"`, `gridStrength` (0-100, default 22).
+- The grid sits above everything in the screen (z-index 100), overlays included: it is part of the glass.
+
+### Overlays inside a screen
+- Dialog and toast stay inside `fixed` and `fill` screens (`position: absolute`). In `flow` screens and outside screens they cover the viewport.
+- Menus and tooltips portal into the screen and are positioned against the viewport (they can overflow the panel).
+
+## useLcd / useLcdResolution
+- `useLcd()`: `{ theme, mode, portalContainer, screen }` of the nearest provider or screen.
+- `useLcdResolution()`: live `{ cols, rows, pixelSize }` of the nearest screen (ResizeObserver), null until measured.

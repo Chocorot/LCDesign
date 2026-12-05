@@ -1,0 +1,31 @@
+# Design rules
+
+The look: an STN LCD panel (1602, Game Boy) drawn with classic 1-bit Mac UI
+(pixel borders, corner pixels removed, striped title bars, dithering), in
+Monocraft.
+
+## Colour
+- **A theme is two colours: panel and ink.** Light mode = ink pixels on the panel. Dark mode swaps them (a reversed LCD). There is no third colour.
+- Every other shade is mixed from the two (`tokens.md`): muted text, hover, ghost pixels, scrim.
+- Meaning never comes from colour (there is none to spare). Use shape: border weight, dashed border, icon, inversion.
+  - Selected / active / pressed = inverted (ink background, panel text).
+  - Alert variants: info = 1 px border, warning = 2 px, error = 2 px dashed, each with its own icon.
+  - Invalid input = dashed border.
+- Contrast: ink vs panel at least 4.5:1, muted at least 3:1, in both modes. `npm run contrast` checks every theme.
+
+## Pixels
+- Everything sits on the LCD pixel grid: sizes are whole multiples of `--lcd-px`.
+- Borders are 1 LCD pixel. Shadows are hard, 2 LCD pixels down-right, no blur.
+- Buttons lose their 4 corner pixels (`.lcd-corners`). The default button gets a second ring instead and stays square (clip-path would cut the ring off).
+- No smooth icons (lucide etc.). Use `PixelIcon` (7x7 bitmaps) or draw a new bitmap.
+- Text: Monocraft 8 LCD px on a 10 px line. Heading 1 is double size; heading 2 is bold; heading 3 is muted. No other sizes (non-integer scaling blurs the glyphs).
+
+## Motion
+- Only one motion: **slow pixel response** (colour changes in 3 steps over 160 ms), plus the blinking spinner.
+- Hover lift on interactive cards moves 1 LCD pixel; press moves 2. No easing curves, no springs.
+- `prefers-reduced-motion` turns all of it off. `response={false}` on a provider or screen turns it off locally.
+
+## Accessibility
+- Real elements: `<button>`, `<input>`, native `<select>`, `<details>`. Menus, tabs, dialog and tooltip use Radix for keyboard and ARIA.
+- Focus ring: 1 LCD px dashed outline, everywhere.
+- Icon-only buttons need a label (`IconButton` requires one).

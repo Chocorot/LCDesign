@@ -1,0 +1,4 @@
+/* @chocorot/lcdesign: import this once in the app. */
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";

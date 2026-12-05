@@ -1,0 +1,522 @@
+/*
+ * Component styles. Every size is a whole number of LCD pixels:
+ * calc(var(--lcd-px) * n). Never a raw px value (it would break the grid).
+ * Colours: only --lcd-bg, --lcd-on and the shades mixed from them.
+ * Read docs/design-rules.md before adding a component.
+ */
+
+/* ---- Typography ---- */
+.lcd-heading { margin: 0; font-weight: 400; }
+.lcd-heading[data-level="1"] { font-size: calc(var(--lcd-px) * 16); line-height: calc(var(--lcd-px) * 18); }
+.lcd-heading[data-level="2"] { font-weight: 700; }
+.lcd-heading[data-level="3"] { color: var(--lcd-mid); }
+.lcd-text { margin: 0; }
+
+/* ---- Button ---- */
+.lcd-btn {
+  font: inherit;
+  color: var(--lcd-on);
+  background-color: var(--lcd-bg);
+  border: var(--lcd-px) solid var(--lcd-on);
+  border-radius: 0;
+  min-height: calc(var(--lcd-px) * 16);
+  padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--lcd-px) * 3);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.lcd-btn:hover { background-color: var(--lcd-hover); }
+.lcd-btn:active,
+.lcd-btn[data-pressed="true"],
+.lcd-btn[aria-pressed="true"],
+.lcd-btn[data-state="open"],
+.lcd-btn[data-variant="primary"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-btn[data-variant="primary"]:hover { background-color: var(--lcd-mid); }
+.lcd-btn[data-variant="ghost"] { border-color: transparent; }
+.lcd-btn[data-size="sm"] { min-height: calc(var(--lcd-px) * 12); padding: 0 calc(var(--lcd-px) * 3); }
+.lcd-btn[data-size="lg"] { min-height: calc(var(--lcd-px) * 20); padding: calc(var(--lcd-px) * 4) calc(var(--lcd-px) * 8); }
+.lcd-btn[data-icon="true"] { padding: 0; min-width: calc(var(--lcd-px) * 16); }
+.lcd-btn[data-size="sm"][data-icon="true"] { min-width: calc(var(--lcd-px) * 12); }
+/* The default action: a second ring, like the classic Mac OK button. */
+.lcd-btn[data-default="true"] {
+  box-shadow: 0 0 0 var(--lcd-px) var(--lcd-bg), 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-on);
+  margin: calc(var(--lcd-px) * 2);
+}
+.lcd-btn:disabled,
+.lcd-btn[aria-disabled="true"] {
+  color: var(--lcd-mid);
+  border-color: var(--lcd-mid);
+  background-color: var(--lcd-bg);
+  cursor: not-allowed;
+}
+
+.lcd-btn-group { display: inline-flex; }
+.lcd-btn-group > .lcd-btn + .lcd-btn,
+.lcd-btn-group > .lcd-stepper__value + .lcd-btn,
+.lcd-btn-group > .lcd-btn + .lcd-stepper__value { border-left: none; }
+.lcd-btn-group > .lcd-btn { clip-path: none; }
+
+/* ---- Form fields ---- */
+.lcd-field { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 2); }
+.lcd-field__hint { color: var(--lcd-mid); }
+.lcd-field__error::before { content: "! "; }
+
+.lcd-input {
+  font: inherit;
+  color: var(--lcd-on);
+  background-color: var(--lcd-bg);
+  border: var(--lcd-px) solid var(--lcd-on);
+  border-radius: 0;
+  width: 100%;
+  min-height: calc(var(--lcd-px) * 16);
+  padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 3);
+  outline: none;
+  caret-color: var(--lcd-on);
+  appearance: none;
+}
+.lcd-input::placeholder { color: var(--lcd-mid); opacity: 1; }
+.lcd-input:focus-visible { outline: none; box-shadow: inset 0 calc(var(--lcd-px) * -2) 0 var(--lcd-on); }
+.lcd-input:disabled { color: var(--lcd-mid); border-color: var(--lcd-mid); cursor: not-allowed; }
+.lcd-input[aria-invalid="true"] { border-style: dashed; }
+textarea.lcd-input { resize: vertical; }
+
+.lcd-select { position: relative; display: block; }
+.lcd-select > .lcd-input { padding-right: calc(var(--lcd-px) * 14); cursor: pointer; }
+.lcd-select > .lcd-pixel-icon {
+  position: absolute;
+  right: calc(var(--lcd-px) * 4);
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* ---- Checkbox, radio, switch ---- */
+.lcd-choice { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 4); cursor: pointer; }
+.lcd-choice:has(:disabled) { color: var(--lcd-mid); cursor: not-allowed; }
+
+.lcd-check,
+.lcd-radio,
+.lcd-switch {
+  appearance: none;
+  margin: 0;
+  flex: none;
+  border: var(--lcd-px) solid var(--lcd-on);
+  background-color: var(--lcd-bg);
+  cursor: inherit;
+}
+.lcd-check,
+.lcd-radio { width: calc(var(--lcd-px) * 9); height: calc(var(--lcd-px) * 9); }
+.lcd-check:checked,
+.lcd-radio:checked {
+  box-shadow: inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg), inset 0 0 0 calc(var(--lcd-px) * 7) var(--lcd-on);
+}
+.lcd-check:indeterminate {
+  box-shadow: inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg);
+  background: linear-gradient(var(--lcd-on), var(--lcd-on)) 50% / calc(var(--lcd-px) * 5) var(--lcd-px) no-repeat, var(--lcd-bg);
+}
+.lcd-radio { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.lcd-check:disabled,
+.lcd-radio:disabled,
+.lcd-switch:disabled { border-color: var(--lcd-mid); }
+
+.lcd-switch {
+  width: calc(var(--lcd-px) * 18);
+  height: calc(var(--lcd-px) * 9);
+  background: linear-gradient(var(--lcd-on), var(--lcd-on)) var(--lcd-px) 50% / calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 5) no-repeat, var(--lcd-bg);
+}
+.lcd-switch:checked {
+  background:
+    linear-gradient(var(--lcd-on), var(--lcd-on)) calc(100% - var(--lcd-px)) 50% / calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 5) no-repeat,
+    repeating-conic-gradient(var(--lcd-on) 0 25%, var(--lcd-bg) 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+}
+
+/* ---- Slider ---- */
+.lcd-slider {
+  appearance: none;
+  width: 100%;
+  height: calc(var(--lcd-px) * 9);
+  margin: 0;
+  background: linear-gradient(var(--lcd-on), var(--lcd-on)) 0 50% / 100% var(--lcd-px) no-repeat;
+  cursor: pointer;
+}
+.lcd-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: calc(var(--lcd-px) * 5);
+  height: calc(var(--lcd-px) * 9);
+  border: none;
+  border-radius: 0;
+  background: var(--lcd-on);
+  box-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-on), inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg);
+}
+.lcd-slider::-moz-range-thumb {
+  width: calc(var(--lcd-px) * 5);
+  height: calc(var(--lcd-px) * 9);
+  border: none;
+  border-radius: 0;
+  background: var(--lcd-on);
+}
+.lcd-slider:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Number stepper ---- */
+.lcd-stepper__value {
+  border: var(--lcd-px) solid var(--lcd-on);
+  min-width: calc(var(--lcd-px) * 20);
+  min-height: calc(var(--lcd-px) * 16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Progress, spinner, skeleton ---- */
+.lcd-progress { display: flex; gap: var(--lcd-px); border: var(--lcd-px) solid var(--lcd-on); padding: var(--lcd-px); }
+.lcd-progress__seg { flex: 1; height: calc(var(--lcd-px) * 4); background-color: var(--lcd-ghost-cell); }
+.lcd-progress__seg[data-on="true"] { background-color: var(--lcd-on); }
+
+.lcd-spinner { display: inline-flex; gap: var(--lcd-px); vertical-align: middle; }
+.lcd-spinner > span {
+  width: calc(var(--lcd-px) * 3);
+  height: calc(var(--lcd-px) * 3);
+  background-color: var(--lcd-on);
+  animation: lcd-blink 0.9s steps(1) infinite;
+}
+.lcd-spinner > span:nth-child(2) { animation-delay: 0.3s; }
+.lcd-spinner > span:nth-child(3) { animation-delay: 0.6s; }
+@keyframes lcd-blink { 50% { background-color: var(--lcd-ghost-cell); } }
+
+.lcd-skeleton { background-color: var(--lcd-ghost-cell); min-height: calc(var(--lcd-px) * 6); }
+
+/* ---- Card ---- */
+.lcd-card {
+  background-color: var(--lcd-bg);
+  border: var(--lcd-px) solid var(--lcd-on);
+  box-shadow: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2) 0 var(--lcd-on);
+  margin: 0 calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2) 0;
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+.lcd-card[data-flat="true"] { box-shadow: none; margin: 0; }
+.lcd-card__body { padding: calc(var(--lcd-px) * 4) calc(var(--lcd-px) * 5); display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 3); }
+.lcd-card[data-interactive="true"] { cursor: pointer; }
+.lcd-card[data-interactive="true"]:hover {
+  translate: calc(var(--lcd-px) * -1) calc(var(--lcd-px) * -1);
+  box-shadow: calc(var(--lcd-px) * 3) calc(var(--lcd-px) * 3) 0 var(--lcd-on);
+}
+.lcd-card[data-interactive="true"]:active {
+  translate: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+  box-shadow: none;
+}
+
+/* ---- Window: Mac-style title bar ---- */
+.lcd-window { display: flex; flex-direction: column; }
+.lcd-titlebar {
+  height: calc(var(--lcd-px) * 11);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lcd-px) * 2);
+  padding: 0 calc(var(--lcd-px) * 2);
+  border-bottom: var(--lcd-px) solid var(--lcd-on);
+  background:
+    repeating-linear-gradient(var(--lcd-bg) 0 var(--lcd-px), var(--lcd-on) var(--lcd-px) calc(var(--lcd-px) * 2)) 0 calc(var(--lcd-px) * 2) / 100% calc(100% - var(--lcd-px) * 4) no-repeat,
+    var(--lcd-bg);
+}
+.lcd-titlebar__title {
+  margin: 0 auto;
+  padding: 0 calc(var(--lcd-px) * 2);
+  background-color: var(--lcd-bg);
+  font: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lcd-titlebar__spacer { width: calc(var(--lcd-px) * 7); flex: none; }
+.lcd-closebox {
+  width: calc(var(--lcd-px) * 7);
+  height: calc(var(--lcd-px) * 7);
+  flex: none;
+  padding: 0;
+  border: var(--lcd-px) solid var(--lcd-on);
+  background-color: var(--lcd-bg);
+  cursor: pointer;
+}
+.lcd-closebox:hover,
+.lcd-closebox:active { background-color: var(--lcd-on); }
+.lcd-window__body { padding: calc(var(--lcd-px) * 4) calc(var(--lcd-px) * 5); display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 4); min-height: 0; overflow: auto; }
+
+/* ---- Tabs ---- */
+.lcd-tabs { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 4); }
+.lcd-tabs__list { display: flex; border-bottom: var(--lcd-px) solid var(--lcd-on); overflow-x: auto; }
+.lcd-tab {
+  font: inherit;
+  color: var(--lcd-on);
+  background-color: var(--lcd-bg);
+  border: var(--lcd-px) solid var(--lcd-on);
+  border-bottom: none;
+  margin-right: calc(var(--lcd-px) * -1);
+  padding: var(--lcd-px) calc(var(--lcd-px) * 4);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lcd-tab:hover { background-color: var(--lcd-hover); }
+.lcd-tab[data-state="active"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-tab:disabled { color: var(--lcd-mid); cursor: not-allowed; }
+
+/* ---- Menus (dropdown, menubar) ---- */
+.lcd-menu {
+  z-index: 60;
+  min-width: calc(var(--lcd-px) * 70);
+  padding: var(--lcd-px) 0;
+  background-color: var(--lcd-bg);
+  color: var(--lcd-on);
+  border: var(--lcd-px) solid var(--lcd-on);
+  box-shadow: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2) 0 var(--lcd-on);
+  font-family: var(--lcd-font);
+  font-size: var(--lcd-text);
+  line-height: var(--lcd-line);
+}
+.lcd-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--lcd-px) * 8);
+  padding: 0 calc(var(--lcd-px) * 4);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.lcd-menu__item[data-highlighted] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-menu__item[data-disabled] { color: var(--lcd-mid); cursor: not-allowed; }
+.lcd-menu__shortcut { color: inherit; opacity: 0.7; }
+.lcd-menu__label { padding: 0 calc(var(--lcd-px) * 4); color: var(--lcd-mid); }
+.lcd-menu__sep { border-top: var(--lcd-px) dotted var(--lcd-on); margin: var(--lcd-px) 0; }
+
+.lcd-menubar {
+  display: flex;
+  align-items: center;
+  border-bottom: var(--lcd-px) solid var(--lcd-on);
+  padding: 0 calc(var(--lcd-px) * 2);
+  background-color: var(--lcd-bg);
+}
+.lcd-menubar__trigger {
+  font: inherit;
+  color: var(--lcd-on);
+  background-color: var(--lcd-bg);
+  border: none;
+  padding: 0 calc(var(--lcd-px) * 4);
+  cursor: pointer;
+  outline: none;
+}
+.lcd-menubar__trigger[data-highlighted],
+.lcd-menubar__trigger[data-state="open"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-menubar__end { margin-left: auto; }
+
+/* ---- Collapse (native details) ---- */
+.lcd-collapse { border: var(--lcd-px) solid var(--lcd-on); }
+.lcd-collapse + .lcd-collapse { border-top: none; }
+.lcd-collapse > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--lcd-px) * 4);
+  padding: var(--lcd-px) calc(var(--lcd-px) * 3);
+}
+.lcd-collapse > summary::-webkit-details-marker { display: none; }
+.lcd-collapse > summary::after { content: "+"; }
+.lcd-collapse > summary:hover { background-color: var(--lcd-hover); }
+.lcd-collapse[open] > summary { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-collapse[open] > summary::after { content: "-"; }
+.lcd-collapse__body { padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 3); }
+
+/* ---- Dialog ---- */
+.lcd-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--lcd-px) * 4);
+  background: repeating-conic-gradient(var(--lcd-scrim) 0 25%, transparent 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+}
+/* Inside a fixed or fill screen the dialog stays inside the panel. */
+.lcd-screen[data-lcd-size="fixed"] .lcd-dialog-overlay,
+.lcd-screen[data-lcd-size="fill"] .lcd-dialog-overlay { position: absolute; }
+.lcd-dialog {
+  width: min(100%, calc(var(--lcd-px) * 180));
+  max-height: 100%;
+  outline: none;
+}
+.lcd-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(var(--lcd-px) * 4); }
+
+/* ---- Tooltip ---- */
+.lcd-tooltip {
+  z-index: 80;
+  padding: 0 calc(var(--lcd-px) * 2);
+  background-color: var(--lcd-on);
+  color: var(--lcd-bg);
+  font-family: var(--lcd-font);
+  font-size: var(--lcd-text);
+  line-height: var(--lcd-line);
+  max-width: calc(var(--lcd-px) * 120);
+}
+
+/* ---- Toast ---- */
+.lcd-toaster {
+  position: fixed;
+  right: calc(var(--lcd-px) * 4);
+  bottom: calc(var(--lcd-px) * 4);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: calc(var(--lcd-px) * 3);
+  max-width: calc(100% - var(--lcd-px) * 8);
+  pointer-events: none;
+}
+.lcd-screen[data-lcd-size="fixed"] .lcd-toaster,
+.lcd-screen[data-lcd-size="fill"] .lcd-toaster { position: absolute; }
+.lcd-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lcd-px) * 4);
+  padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 4);
+}
+
+/* ---- Alert ---- */
+.lcd-alert {
+  display: flex;
+  gap: calc(var(--lcd-px) * 4);
+  align-items: flex-start;
+  padding: calc(var(--lcd-px) * 3) calc(var(--lcd-px) * 4);
+  border: var(--lcd-px) solid var(--lcd-on);
+}
+.lcd-alert[data-variant="warning"] { border-width: calc(var(--lcd-px) * 2); }
+.lcd-alert[data-variant="error"] { border-style: dashed; border-width: calc(var(--lcd-px) * 2); }
+.lcd-alert__icon { flex: none; padding: 0 calc(var(--lcd-px) * 2); background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-alert__title { font-weight: 700; }
+
+/* ---- Badge, tag, kbd ---- */
+.lcd-badge { display: inline-block; padding: 0 calc(var(--lcd-px) * 2); background-color: var(--lcd-on); color: var(--lcd-bg); white-space: nowrap; }
+.lcd-tag { display: inline-block; padding: 0 calc(var(--lcd-px) * 2); border: var(--lcd-px) solid var(--lcd-on); white-space: nowrap; }
+.lcd-kbd {
+  display: inline-block;
+  font: inherit;
+  padding: 0 calc(var(--lcd-px) * 2);
+  border: var(--lcd-px) solid var(--lcd-on);
+  box-shadow: 0 var(--lcd-px) 0 var(--lcd-on);
+  margin-bottom: var(--lcd-px);
+}
+
+/* ---- Table ---- */
+.lcd-table-wrap { overflow-x: auto; }
+.lcd-table { border-collapse: collapse; width: 100%; font: inherit; }
+.lcd-table th,
+.lcd-table td { text-align: left; padding: 0 calc(var(--lcd-px) * 2); border: var(--lcd-px) solid var(--lcd-on); white-space: nowrap; }
+.lcd-table th { background-color: var(--lcd-on); color: var(--lcd-bg); font-weight: 400; }
+.lcd-table tbody tr:hover td { background-color: var(--lcd-hover); }
+
+/* ---- Breadcrumb, pagination ---- */
+.lcd-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 3); margin: 0; padding: 0; list-style: none; }
+.lcd-breadcrumb a { color: inherit; text-underline-offset: calc(var(--lcd-px) * 2); }
+.lcd-breadcrumb [aria-current="page"] { background-color: var(--lcd-on); color: var(--lcd-bg); padding: 0 calc(var(--lcd-px) * 2); }
+
+/* ---- Avatar ---- */
+.lcd-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  border: var(--lcd-px) solid var(--lcd-on);
+  background-color: var(--lcd-bg);
+  image-rendering: pixelated;
+}
+.lcd-avatar > img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; filter: grayscale(1) contrast(4); mix-blend-mode: multiply; }
+
+/* ---- Separator ---- */
+.lcd-separator { border: none; margin: 0; flex: none; }
+.lcd-separator[data-orientation="horizontal"] { border-top: var(--lcd-px) solid var(--lcd-on); width: 100%; }
+.lcd-separator[data-orientation="vertical"] { border-left: var(--lcd-px) solid var(--lcd-on); align-self: stretch; }
+.lcd-separator[data-variant="dotted"] { border-style: dotted; }
+.lcd-separator[data-variant="dither"] {
+  border: none;
+  height: calc(var(--lcd-px) * 2);
+  background: repeating-conic-gradient(var(--lcd-on) 0 25%, transparent 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+}
+
+/* ---- List ---- */
+.lcd-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.lcd-list__item {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0 calc(var(--lcd-px) * 3);
+  display: flex;
+  gap: calc(var(--lcd-px) * 3);
+  width: 100%;
+  cursor: pointer;
+}
+.lcd-list__item::before { content: " "; white-space: pre; }
+.lcd-list__item:hover { background-color: var(--lcd-hover); }
+.lcd-list__item[aria-selected="true"],
+.lcd-list__item[aria-current="true"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-list__item[aria-selected="true"]::before,
+.lcd-list__item[aria-current="true"]::before { content: ">"; }
+
+/* ---- Code ---- */
+.lcd-code-inline {
+  font: inherit;
+  padding: 0 var(--lcd-px);
+  background-color: var(--lcd-ghost-cell);
+}
+.lcd-code { border: var(--lcd-px) solid var(--lcd-on); display: flex; flex-direction: column; min-width: 0; }
+.lcd-code__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--lcd-px) * 4);
+  padding: 0 0 0 calc(var(--lcd-px) * 3);
+  background-color: var(--lcd-on);
+  color: var(--lcd-bg);
+}
+.lcd-code__copy {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-left: var(--lcd-px) solid var(--lcd-bg);
+  padding: 0 calc(var(--lcd-px) * 3);
+  cursor: pointer;
+}
+.lcd-code__copy:hover { background-color: var(--lcd-bg); color: var(--lcd-on); }
+.lcd-code__pre {
+  margin: 0;
+  padding: calc(var(--lcd-px) * 2) 0;
+  overflow: auto;
+  font: inherit;
+  max-height: var(--lcd-code-max-height, none);
+}
+.lcd-code__line { display: block; padding-right: calc(var(--lcd-px) * 3); min-width: max-content; }
+.lcd-code__line[data-highlight="true"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-code__num {
+  display: inline-block;
+  min-width: calc(var(--lcd-px) * 16);
+  padding: 0 calc(var(--lcd-px) * 3);
+  margin-right: calc(var(--lcd-px) * 3);
+  text-align: right;
+  color: var(--lcd-mid);
+  border-right: var(--lcd-px) dotted var(--lcd-mid);
+  user-select: none;
+}
+.lcd-code__line[data-highlight="true"] .lcd-code__num { color: inherit; }
+.lcd-code__text { white-space: pre; padding-left: calc(var(--lcd-px) * 3); }
+.lcd-code__num + .lcd-code__text { padding-left: 0; }
