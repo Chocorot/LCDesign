@@ -21,10 +21,6 @@ import { lookChoices, modeChoices, pixelSizeChoices } from "../settings"
 import type { SiteSettings } from "../settings"
 import { SiteLogo } from "./SiteLogo"
 
-function go(href: string): void {
-  window.location.hash = href.slice(1)
-}
-
 /** Menu item with a ">" cursor on the current choice. */
 function ChoiceItem({ isCurrent, onSelect, children }: { isCurrent: boolean; onSelect: () => void; children: ReactNode }): ReactElement {
   return (
@@ -112,40 +108,6 @@ function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
   )
 }
 
-/** Phones: the links and display settings. Docs pages have their own Contents list on the page. */
-function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="lcd-menubar__trigger site-phone-only">
-        Menu <PixelIcon name="menu" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="site-phone-menu">
-        <ChoiceItem isCurrent={route.page === "home"} onSelect={() => go(homeHref)}>
-          Home
-        </ChoiceItem>
-        <ChoiceItem isCurrent={route.page === "docs"} onSelect={() => go(docsHref(docPages[0].id))}>
-          Docs
-        </ChoiceItem>
-        <DropdownMenuItem onSelect={() => window.open(githubHref, "_blank", "noopener")}>
-          <span>
-            <span className="site-cursor" aria-hidden="true" />
-            GitHub <PixelIcon name="external" label="(opens in a new tab)" />
-          </span>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>Look</DropdownMenuLabel>
-        <LookItems settings={settings} />
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>Theme</DropdownMenuLabel>
-        <ThemeItems settings={settings} />
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>Mode</DropdownMenuLabel>
-        <ModeItems settings={settings} />
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
 export interface SiteNavProps {
   route: Route
   settings: SiteSettings
@@ -153,7 +115,7 @@ export interface SiteNavProps {
 
 /**
  * One nav bar for every page: brand | Home Docs GitHub | Display,
- * resolution. Phones: brand | Menu (links and display settings).
+ * resolution. Narrow: NavBar folds the links into its own Menu button.
  */
 export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
   return (
@@ -167,13 +129,10 @@ export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
       }
       end={
         <>
-          <span className="site-desktop-only">
-            <DisplayMenu settings={settings} />
-          </span>
+          <DisplayMenu settings={settings} />
           <span className="site-desktop-only site-resolution">
             <ResolutionBadge />
           </span>
-          <PhoneMenu route={route} settings={settings} />
         </>
       }
     >

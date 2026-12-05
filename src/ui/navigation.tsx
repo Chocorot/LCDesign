@@ -1,4 +1,6 @@
-import type { ComponentProps, ReactElement, ReactNode } from "react"
+"use client"
+
+import type { ComponentProps, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from "react"
 import { Slot } from "radix-ui"
 import { cn } from "../lib/cn"
 import { Button, ButtonGroup } from "./button"
@@ -97,35 +99,75 @@ export function ListItem({ isCurrent = false, className, ...props }: ListItemPro
   )
 }
 
+/** auto = fold the links into a Menu button when the bar is narrow; never = always show them. */
+export type NavBarCollapse = "auto" | "never"
+
 export interface NavBarProps extends Omit<ComponentProps<"nav">, "children">, MenubarLookProps {
   /** Left: logo / site name (usually a NavBrand). */
   brand?: ReactNode
-  /** Middle: NavLinks. Hide them on phones with your own CSS if needed. */
+  /** Middle: NavLinks. Folded into the Menu button when the bar is narrow. */
   children?: ReactNode
-  /** Right: actions (theme switch, account, a menu button). */
+  /** Right: actions (theme switch, account, a menu button). Stays in the bar. */
   end?: ReactNode
   /** Stick to the top while the page scrolls. Default true. */
   sticky?: boolean
+  /**
+   * Default "auto": under 32em of bar width (256 LCD px at the default text
+   * size, about a 512 CSS px window at 2 px per LCD pixel) the links move
+   * into a Menu button. Follows the bar's own width, not the window's.
+   */
+  collapse?: NavBarCollapse
+  /** Text of the Menu button. Default "Menu". */
+  menuLabel?: string
   label?: string
+}
+
+function closeMenu(details: HTMLDetailsElement): void {
+  details.open = false
+  details.querySelector("summary")?.focus()
 }
 
 /**
  * Site navigation in the menubar look. Same three slots on every page
- * (brand, links, end), so the bar never shifts between pages.
+ * (brand, links, end), so the bar never shifts between pages. When narrow,
+ * the links move into a Menu button (native details: works without JS).
  */
-export function NavBar({ brand, children, end, sticky = true, size = "md", variant = "line", label = "Main", className, ...props }: NavBarProps): ReactElement {
+export function NavBar({
+  brand,
+  children,
+  end,
+  sticky = true,
+  collapse = "auto",
+  menuLabel = "Menu",
+  size = "md",
+  variant = "line",
+  label = "Main",
+  className,
+  ...props
+}: NavBarProps): ReactElement {
+  const hasMenu = collapse === "auto" && Boolean(children)
+  // A picked link closes the menu (client-side routers do not reload the page).
+  const closeOnLink = (event: MouseEvent<HTMLDetailsElement>): void => {
+    if (event.target instanceof Element && event.target.closest("a")) event.currentTarget.open = false
+  }
+  const closeOnEscape = (event: KeyboardEvent<HTMLDetailsElement>): void => {
+    if (event.key === "Escape" && event.currentTarget.open) closeMenu(event.currentTarget)
+  }
   return (
-    <nav
-      aria-label={label}
-      className={cn("lcd-menubar", className)}
-      data-sticky={sticky || undefined}
-      data-size={size}
-      data-variant={variant}
-      {...props}
-    >
-      {brand}
-      {children && <div className="lcd-menubar__links">{children}</div>}
-      {end && <div className="lcd-menubar__end">{end}</div>}
+    <nav aria-label={label} className={cn("lcd-navbar", className)} data-sticky={sticky || undefined} data-collapse={collapse} {...props}>
+      <div className="lcd-menubar" data-size={size} data-variant={variant}>
+        {brand}
+        {children && <div className="lcd-menubar__links">{children}</div>}
+        {end && <div className="lcd-menubar__end">{end}</div>}
+        {hasMenu && (
+          <details className="lcd-navbar__menu" onClick={closeOnLink} onKeyDown={closeOnEscape}>
+            <summary className="lcd-menubar__trigger">
+              {menuLabel} <PixelIcon name="menu" />
+            </summary>
+            <div className="lcd-navbar__panel">{children}</div>
+          </details>
+        )}
+      </div>
     </nav>
   )
 }

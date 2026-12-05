@@ -32,7 +32,7 @@
 ## Nav (`site/SiteNav.tsx`)
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:
 - Desktop: brand | Home, Docs, GitHub with an "external" icon (opens a new tab; the icon is labelled for screen readers) (current page inverted) | Display menu (look, theme, mode, pixel size), live resolution (LCD screen look only).
-- Phones (<760px): brand | Menu (Home, Docs, GitHub, look, theme, mode). The docs page list is not in that menu: docs pages show a "Contents" collapse under the breadcrumb instead (the sidebar is hidden on phones). Putting every page in the dropdown made one long, cramped menu.
+- Narrow (bar under 32em = 256 LCD px, i.e. phones): brand | Display | Menu. The Menu button is the package NavBar's own collapse (container query on the bar), not showcase code, so the Phone preview on the Nav bar docs page shows exactly what a phone shows. Display stays in the bar on phones (look, theme, mode, pixel size); the live resolution badge is desktop only. The docs page list is not in the Menu: docs pages show a "Contents" collapse under the breadcrumb instead (the sidebar is hidden on phones).
 - Home footer brand uses its own class (`site-foot__brand`), not `lcd-menubar__brand`: that class takes its padding from the menubar size vars.
 - The home "Menus" preview is a static `.lcd-menu`; it needs `z-index: auto` (`.site-static-menu`), or the menu's z-index 60 lifts it over the sticky nav (flex items honour z-index without `position`).
 - No separate Dark/Light button: mode lives in Display (and the phone Menu) with the other display settings.
