@@ -17,7 +17,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Window`, `TitleBar` | section | Striped Mac title bar, close box when `onClose` is set. |
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Radix Tabs | |
 | `DropdownMenu*` | Radix DropdownMenu | Item `shortcut`. Content portals into the current screen. |
-| `Menubar*` | Radix Menubar | App-style menus (File, Edit). For site links use `NavBar`. `size` sm / md / lg = 10 / 16 / 20 px tall items (default md, the height of a md Button); finer with `--lcd-menubar-pad-y` / `-x` in LCD pixels. `variant` line (default) / box / inverted. |
+| `Menubar*` | Radix Menubar | App-style menus (File, Edit). For site links use `NavBar`. `size` sm / md / lg = 10 / 16 / 20 px tall items (default md, the height of a md Button); finer with `--lcd-menubar-pad-y` / `-x` in LCD pixels. `variant` line (default) / box / inverted. `openOn` click (default) / hover: in hover mode menus open on mouse hover (150 ms grace to cross to the menu), a trigger's `onClick` runs on click and closes the menu, and touch and keyboard behave as in click mode. `MenubarMenu` gets a generated `value` when none is given. |
 | `Collapse` | details/summary | Works without JS. Stack for an accordion. |
 | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogActions` | Radix Dialog | `title` required, optional `description`. |
 | `Tooltip` | Radix Tooltip | Needs `LCDProvider` (it mounts the Radix provider). |

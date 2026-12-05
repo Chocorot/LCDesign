@@ -129,7 +129,7 @@ function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
         <DropdownMenuItem onSelect={() => window.open(githubHref, "_blank", "noopener")}>
           <span>
             <span className="site-cursor" aria-hidden="true" />
-            GitHub
+            GitHub <PixelIcon name="external" label="(opens in a new tab)" />
           </span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -184,7 +184,7 @@ export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
         Docs
       </NavLink>
       <NavLink href={githubHref} target="_blank" rel="noopener">
-        GitHub
+        GitHub <PixelIcon name="external" label="(opens in a new tab)" />
       </NavLink>
     </NavBar>
   )

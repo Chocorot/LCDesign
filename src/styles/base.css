@@ -175,6 +175,10 @@
   width: 100%;
   width: round(down, 100%, var(--lcd-px));
   min-height: 100%;
+  /* clip, not hidden: hidden makes the screen a scroll container, so a
+   * position: sticky bar inside (NavBar) stuck to the screen and scrolled
+   * away with the page. clip cuts the same way without that. */
+  overflow: clip;
 }
 
 .lcd-screen[data-lcd-size="flow"] > .lcd-screen__content {

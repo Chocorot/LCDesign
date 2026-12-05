@@ -1,12 +1,18 @@
 import type { ReactElement } from "react"
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger, toast } from "@chocorot/lcdesign"
-import type { MenubarLookProps } from "@chocorot/lcdesign"
+import type { MenubarLookProps, MenubarOpenOn } from "@chocorot/lcdesign"
 
-function DemoMenubar(props: MenubarLookProps): ReactElement {
+interface DemoMenubarProps extends MenubarLookProps {
+  openOn?: MenubarOpenOn
+  /** Clicking "File" itself (hover mode: the menu opened on hover). */
+  onFileClick?: () => void
+}
+
+function DemoMenubar({ onFileClick, ...props }: DemoMenubarProps): ReactElement {
   return (
     <Menubar {...props}>
       <MenubarMenu>
-        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarTrigger onClick={onFileClick}>File</MenubarTrigger>
         <MenubarContent>
           <MenubarItem shortcut="^N" onSelect={() => toast("New world")}>
             New world
@@ -35,7 +41,8 @@ function DemoMenubar(props: MenubarLookProps): ReactElement {
   )
 }
 
-const looks: readonly { caption: string; props: MenubarLookProps }[] = [
+const looks: readonly { caption: string; props: DemoMenubarProps }[] = [
+  { caption: 'openOn="hover" (click File to run its action)', props: { openOn: "hover", onFileClick: () => toast("File page") } },
   { caption: 'size="sm"', props: { size: "sm" } },
   { caption: 'size="lg"', props: { size: "lg" } },
   { caption: 'variant="box"', props: { variant: "box" } },

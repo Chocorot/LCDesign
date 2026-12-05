@@ -33,3 +33,4 @@ Monocraft.
 - Focus ring: 1 LCD px dashed outline, everywhere.
 - Icon-only buttons need a label (`IconButton` requires one).
 - Touch targets: on `pointer: coarse` menu and list rows grow to 16 LCD px (32 CSS px on a phone); one text line (10 LCD px) is too small for a finger. Menubar items are 16 at the default size.
+- `size="flow"` screens use `overflow: clip`, not `hidden`: hidden makes the screen a scroll container, and a sticky NavBar inside then sticks to the screen and scrolls away with the page.
