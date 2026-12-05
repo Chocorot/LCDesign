@@ -6,7 +6,7 @@ All in `src/styles/tokens.css`. Themes are repeated in `src/lib/themes.ts` (for 
 
 | Theme | Panel | Ink | Light mode | Dark mode |
 | --- | --- | --- | --- | --- |
-| green | `#a3c4a0` | `#0f2616` | dark green on pale green | pale green on dark green |
+| green | `#78b010` | `#18220a` | dark olive on yellow-green (backlit STN) | yellow-green on dark olive |
 | blue | `#eef2ff` | `#2448d8` | blue on white | white on blue (classic 1602) |
 | navy | `#9fb4ff` | `#0c1434` | navy on light blue | light blue on navy |
 | amber | `#ffb12e` | `#1f1203` | brown on amber | amber on brown |

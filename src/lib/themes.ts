@@ -24,7 +24,7 @@ export type LCDThemeId = "green" | "blue" | "navy" | "amber" | "mono"
 export type LCDMode = "light" | "dark" | "system"
 
 export const lcdThemes: readonly LCDThemeDefinition[] = [
-  { id: "green", label: "Green", panel: "#a3c4a0", ink: "#0f2616" },
+  { id: "green", label: "Green", panel: "#78b010", ink: "#18220a" },
   { id: "blue", label: "Blue", panel: "#eef2ff", ink: "#2448d8" },
   { id: "navy", label: "Navy", panel: "#9fb4ff", ink: "#0c1434" },
   { id: "amber", label: "Amber", panel: "#ffb12e", ink: "#1f1203" },
