@@ -40,4 +40,8 @@ import "@chocorot/lcdesign/lcd.css"
 
 Docs: [`docs/README.md`](docs/README.md). Rules first: [`docs/design-rules.md`](docs/design-rules.md).
 
-Status: v0.1.0, built, **not published**. Source-only package (no build step).
+Install: `npm i @chocorot/lcdesign radix-ui` (React 19). Source-only package (no build step); see [`docs/consuming.md`](docs/consuming.md).
+
+Showcase: https://chocorot.github.io/LCDesign/
+
+License: code MIT ([`LICENSE`](LICENSE)); Monocraft fonts SIL OFL 1.1 ([`src/fonts/FONT-LICENSE.md`](src/fonts/FONT-LICENSE.md)).

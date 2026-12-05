@@ -1,17 +1,30 @@
 {
   "name": "@chocorot/lcdesign",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "LCD / STN panel UI kit for React: two-colour themes, pixel-grid screens, Mac-style 1-bit components.",
-  "license": "UNLICENSED",
-  "private": false,
+  "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Chocorot/LCDesign.git"
   },
+  "homepage": "https://chocorot.github.io/LCDesign/",
+  "bugs": {
+    "url": "https://github.com/Chocorot/LCDesign/issues"
+  },
+  "keywords": [
+    "react",
+    "ui-kit",
+    "lcd",
+    "pixel",
+    "retro",
+    "radix",
+    "1-bit",
+    "components"
+  ],
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public",
+    "provenance": true
   },
   "files": [
     "src",
@@ -35,7 +48,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run contrast && npm test && npm run typecheck",
     "dev": "npm run dev -w showcase",
-    "build:showcase": "npm run build -w showcase"
+    "build:showcase": "npm run build -w showcase",
+    "prepublishOnly": "npm run check"
   },
   "peerDependencies": {
     "radix-ui": "^1.8.2",

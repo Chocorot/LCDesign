@@ -3,8 +3,7 @@
 Source-only package (TS/TSX + CSS, no build). The app's bundler compiles it.
 
 ## Install
-1. `.npmrc`: `@chocorot:registry=https://npm.pkg.github.com` plus a read token line (never commit the token).
-2. `npm i @chocorot/lcdesign radix-ui` (React 19 is a peer).
+`npm i @chocorot/lcdesign radix-ui` (React 19 is a peer). Public on npmjs, no `.npmrc` or token needed.
 
 ## Vite
 Works as is:
@@ -32,5 +31,9 @@ Verified 2026-12-05 with Next 16.2 (Turbopack), App Router, linked as `file:../L
 - Not using next-themes: theme and mode are LCD settings, not a `.dark` class.
 
 ## Publishing
-- GitHub Packages, scope `@chocorot`. Bump `version`, tag `vX.Y.Z` (must equal the version), CI publishes.
-- Not published yet (0.1.0).
+- npmjs.com, public, scope `@chocorot` (the npm user `chocorot` owns it; no org).
+- Release: `npm version patch|minor|major` (bumps and tags `vX.Y.Z`), then `git push && git push --tags`. CI checks that the tag equals the version and runs `npm publish`.
+- CI uses npm trusted publishing (OIDC): configured on npmjs.com under the package's Settings > Trusted Publisher (repo `Chocorot/LCDesign`, workflow `ci.yml`). No `NPM_TOKEN` secret. Needs npm >= 11.5.1, so the job runs Node 24 and updates npm.
+- `publishConfig.provenance` is on: provenance is only generated from a public repo in CI. A local `npm publish` must pass `--provenance=false`.
+- A trusted publisher can only be attached to a package that exists, so the very first version was published by hand: `npm login`, then `npm publish --provenance=false` from a clean working tree (a local publish packs uncommitted edits too).
+- `prepublishOnly` runs `npm run check`.
