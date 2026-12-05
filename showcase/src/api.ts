@@ -139,10 +139,18 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
   ],
   toast: [
     {
-      component: "toast(message, durationMs)",
+      component: "toast(message, options)",
       props: [
         { name: "message", type: "ReactNode", defaultValue: "required", description: "What to show." },
-        { name: "durationMs", type: "number", defaultValue: "4000", description: "0 = stays until dismissed." },
+        { name: "options.duration", type: "number", defaultValue: "4000", description: "ms; 0 = stays until dismissed." },
+        { name: "options.position", type: "ToastPosition", defaultValue: "Toaster's", description: "Show this toast somewhere else." },
+      ],
+    },
+    {
+      component: "Toaster",
+      props: [
+        { name: "position", type: '"top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right"', defaultValue: '"bottom-right"', description: "Default position. Newest toast is nearest the edge." },
+        { name: "label / closeLabel", type: "string", defaultValue: '"Notifications" / "Dismiss"', description: "Region name and close button label." },
       ],
     },
   ],
