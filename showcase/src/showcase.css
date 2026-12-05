@@ -5,6 +5,12 @@ body {
   margin: 0;
 }
 
+/* index.html puts the saved theme on <html> before first paint, and App keeps
+ * it in sync: the page (and overscroll) is the theme colour before React. */
+html[data-lcd-mode] {
+  background-color: var(--lcd-bg);
+}
+
 .site-root {
   min-height: 100dvh;
   display: grid;

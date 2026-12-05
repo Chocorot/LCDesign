@@ -13,6 +13,13 @@ import "@chocorot/lcdesign/lcd.css"
 import { LcdProvider } from "@chocorot/lcdesign"
 ```
 
+## Fast first load
+- Preload the body font so it arrives with the CSS, not after it (it is ~16 KB; the full Monocraft files only load if a page uses characters outside Latin-1, punctuation, arrows and box drawing):
+  - Vite `index.html`: `<link rel="preload" href="<path to>/src/fonts/Monocraft-core.woff2" as="font" type="font/woff2" crossorigin>` (Vite rewrites the href to the hashed file; see `showcase/index.html`).
+  - Any bundler: `import fontUrl from "@chocorot/lcdesign/fonts/Monocraft-core.woff2"` then `preload(fontUrl, { as: "font", type: "font/woff2", crossOrigin: "anonymous" })` from `react-dom` in the root layout.
+- If the theme is user-chosen and saved, set `data-lcd-theme` and `data-lcd-mode` on `<html>` from a tiny inline script before first paint and give `html[data-lcd-mode]` `background-color: var(--lcd-bg)`, so the page is never drawn in the wrong colours (`showcase/index.html` does this).
+- Theme switches are already instant (see design-rules.md, Motion); don't add your own transitions on `.lcd-root` containers.
+
 ## Next.js (chocorot-site)
 - `next.config.ts`: `transpilePackages: ["@chocorot/lcdesign"]`.
 - Import `@chocorot/lcdesign/lcd.css` once in the root layout (or from `globals.css` with `@import`).

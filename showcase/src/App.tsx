@@ -1,15 +1,25 @@
-import { useEffect, useState } from "react"
+import { Suspense, lazy, useEffect, useState } from "react"
 import type { ReactElement } from "react"
 import { LcdProvider, LcdScreen, Toaster } from "@chocorot/lcdesign"
 import { findDocPage } from "./catalog"
 import { parseRoute } from "./routes"
 import { loadSettings, saveSettings } from "./settings"
 import type { SiteSettings, StoredSettings } from "./settings"
-import { DocsPage } from "./site/DocsPage"
 import { HomePage } from "./site/HomePage"
 import { SiteNav } from "./site/SiteNav"
 import { useHashRoute } from "./use-hash-route"
 import { useMediaQuery } from "./use-media-query"
+
+/** The docs page and its 23 examples are a separate chunk: Home doesn't need them. */
+const loadDocsPage = (): Promise<typeof import("./site/DocsPage")> => import("./site/DocsPage")
+const DocsPage = lazy(() => loadDocsPage().then((docsModule) => ({ default: docsModule.DocsPage })))
+
+/** Fetch the docs chunk once the browser is idle, so opening Docs is instant. */
+function prefetchDocsPage(): void {
+  // Safari has no requestIdleCallback.
+  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(() => void loadDocsPage())
+  else setTimeout(() => void loadDocsPage(), 1500)
+}
 
 /** Big pixels on wide screens, small on phones. */
 const WIDE_SCREEN_QUERY = "(min-width: 900px)"
@@ -25,8 +35,13 @@ export function App(): ReactElement {
     window.scrollTo(0, 0)
   }, [routeKey])
 
+  useEffect(prefetchDocsPage, [])
+
   useEffect(() => {
     saveSettings(stored)
+    // Same attributes index.html sets before first paint.
+    document.documentElement.setAttribute("data-lcd-theme", stored.theme)
+    document.documentElement.setAttribute("data-lcd-mode", stored.mode)
   }, [stored])
 
   const update = (change: Partial<StoredSettings>): void => setStored((previous) => ({ ...previous, ...change }))
@@ -43,7 +58,11 @@ export function App(): ReactElement {
   const site = (
     <>
       <SiteNav route={route} settings={settings} />
-      {route.page === "home" ? <HomePage settings={settings} /> : <DocsPage page={findDocPage(route.id)} siteLook={stored.look} />}
+      {route.page === "home" ? <HomePage settings={settings} /> : (
+        <Suspense fallback={null}>
+          <DocsPage page={findDocPage(route.id)} siteLook={stored.look} />
+        </Suspense>
+      )}
       <Toaster />
     </>
   )

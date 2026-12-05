@@ -3,8 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>LCDesign showcase</title>
+    <!-- Before first paint: put the saved theme on <html>, so the page is
+         drawn in it (tokens.css + showcase.css) before any JS runs. Ids and
+         defaults must match src/settings.ts (test/showcase.test.mjs). -->
+    <script>
+      (function () {
+        var theme = "green", mode = "system"
+        try {
+          var saved = JSON.parse(localStorage.getItem("lcdesign-showcase:settings") || "{}") || {}
+          if (["green", "blue", "navy", "amber", "mono"].indexOf(saved.theme) >= 0) theme = saved.theme
+          if (["light", "dark", "system"].indexOf(saved.mode) >= 0) mode = saved.mode
+        } catch (error) {}
+        document.documentElement.setAttribute("data-lcd-theme", theme)
+        document.documentElement.setAttribute("data-lcd-mode", mode)
+      })()
+    </script>
+    <!-- Body font: fetched with the HTML instead of after the CSS. -->
+    <link rel="preload" href="../src/fonts/Monocraft-core.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

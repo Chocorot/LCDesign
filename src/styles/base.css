@@ -22,20 +22,43 @@
   box-sizing: border-box;
 }
 
-/* ---- Slow pixel response ---- */
-.lcd-root,
-.lcd-root * {
+/* Browsers give these font-family: monospace, which beat the inherited
+ * Monocraft (code blocks rendered in Courier). */
+.lcd-root :is(code, kbd, pre, samp) {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ---- Slow pixel response ----
+ * Only on controls that change state under the pointer (hover, press,
+ * check, open). Never on containers or text: a transition on every element
+ * made theme changes run hundreds of transitions, and inherited colour
+ * restarted each child's fade, so text lagged behind backgrounds.
+ * Theme and mode changes are instant: the provider and screen add
+ * .lcd-switching for one frame (src/lib/use-instant-switch.ts). */
+.lcd-btn,
+.lcd-check,
+.lcd-radio,
+.lcd-tab,
+.lcd-menu__item,
+.lcd-menubar__trigger,
+.lcd-list__item,
+.lcd-closebox,
+.lcd-code__copy,
+.lcd-collapse > summary,
+.lcd-card[data-interactive="true"] {
   transition:
     background-color var(--lcd-response),
     color var(--lcd-response),
-    border-color var(--lcd-response),
     box-shadow var(--lcd-response),
     translate var(--lcd-response);
 }
 
-[data-lcd-response="off"],
-[data-lcd-response="off"] * {
-  transition: none;
+[data-lcd-response="off"] *,
+.lcd-switching *,
+.lcd-switching *::before,
+.lcd-switching *::after {
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,6 +4,7 @@ import { cn } from "../lib/cn"
 import { LcdContext, useLcd } from "../lib/context"
 import type { LcdContextValue } from "../lib/context"
 import { themeAttributes, themeStyle } from "../lib/theme-attributes"
+import { themeKeyOf, useInstantThemeSwitch } from "../lib/use-instant-switch"
 import { useElementResolution } from "../lib/use-lcd-resolution"
 import type { LcdMode, LcdThemeColors, LcdThemeId } from "../lib/themes"
 
@@ -104,6 +105,7 @@ export function LcdScreen(props: LcdScreenProps): ReactElement {
   const fit = fitMode(props)
   const size = props.size ?? "fixed"
   const grid = resolveGrid(props.grid ?? "auto", pixelSize ?? measured?.pixelSize)
+  useInstantThemeSwitch(screenElement, themeKeyOf(themeId, props.colors), mode)
 
   const contextValue = useMemo<LcdContextValue>(
     () => ({ theme: themeId, mode, portalContainer: screenElement, screen: screenElement }),

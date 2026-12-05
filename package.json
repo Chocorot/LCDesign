@@ -23,7 +23,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./lcd.css": "./src/styles/lcd.css",
-    "./themes": "./src/lib/themes.ts"
+    "./themes": "./src/lib/themes.ts",
+    "./fonts/Monocraft-core.woff2": "./src/fonts/Monocraft-core.woff2"
   },
   "workspaces": [
     "showcase"

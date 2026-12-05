@@ -8,6 +8,13 @@
 - Settings (look, theme, mode, pixel size) are saved in `localStorage` under `lcdesign-showcase:settings` (`showcase/src/settings.ts`). Every field is checked on load; bad JSON or unknown values fall back to the defaults, and blocked storage just means nothing is saved.
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 
+## First load
+- `index.html` has a small inline script that reads the saved settings and puts `data-lcd-theme` / `data-lcd-mode` on `<html>` before first paint; `html[data-lcd-mode]` in `showcase.css` paints the theme background, so there is no white flash before React. `App` keeps those attributes in sync. Its theme ids and defaults must match `settings.ts` (`test/showcase.test.mjs`).
+- `index.html` preloads `Monocraft-core.woff2` so the font arrives with the CSS, not after it.
+- `catalog.ts` is page metadata only (the nav needs it everywhere). Example components, props tables and sources are in `examples.ts`, imported only by `DocsPage`, which `App` loads with `React.lazy` and prefetches when the browser is idle. Each example's source (`?raw`) is its own chunk, fetched when its Code tab opens.
+- `DocsPage` is memoised: a theme change re-renders the nav and provider; CSS repaints the rest.
+- Measured 2026-12-05 (4x CPU, ~1.6 Mbps, 150 ms): home JS 400 KB to 354 KB (react-dom alone is ~200 KB of it), fonts 103 KB to 32 KB, layout shift 0.15-0.2 to 0.
+
 ## Routes (hash)
 - `#/` home (`site/HomePage.tsx`): hero with a 160x144 device, theme cards, why, component gallery, quick start.
 - `#/docs/<id>` docs page (`site/DocsPage.tsx`): sidebar with search, example frame (Preview / Code tabs, In screen / Standalone), props tables, notes, previous / next.
@@ -20,7 +27,7 @@ One bar on every page, built from the package's `NavBar`, so nothing moves betwe
 - Brand logo: `site/SiteLogo.tsx`, a 9x9 smiling face on a small screen (corner pixels cut), lit in `--lcd-on` over `--lcd-ghost-cell` glass, so it follows theme and mode. The same bitmap is in `showcase/public/favicon.svg` (favicon) and `docs/logo.svg` (README), both in fixed Green colours with a dark-mode swap. Change all three together.
 
 ## Adding a docs page
-1. Add `showcase/src/examples/<id>.tsx` (default export = the live demo; the file itself is shown on the Code tab via `?raw`).
+1. Add `showcase/src/examples/<id>.tsx` (default export = the live demo; the file itself is shown on the Code tab via `?raw`, loaded through `examples.ts`).
 2. Add a line to `catalog` in `showcase/src/catalog.ts` (group, title, description, tags, optional note).
 3. Add its props to `showcase/src/api.ts` (keep in step with the component).
 

@@ -5,6 +5,7 @@ import { cn } from "../lib/cn"
 import { LcdContext } from "../lib/context"
 import type { LcdContextValue } from "../lib/context"
 import { themeAttributes, themeStyle } from "../lib/theme-attributes"
+import { themeKeyOf, useInstantThemeSwitch } from "../lib/use-instant-switch"
 import { defaultLcdTheme } from "../lib/themes"
 import type { LcdMode, LcdThemeColors, LcdThemeId } from "../lib/themes"
 
@@ -39,6 +40,7 @@ export function LcdProvider({
 }: LcdProviderProps): ReactElement {
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const themeId = colors ? null : theme
+  useInstantThemeSwitch(rootElement, themeKeyOf(themeId, colors), mode)
 
   const contextValue = useMemo<LcdContextValue>(
     () => ({ theme: themeId, mode, portalContainer: rootElement, screen: null }),
