@@ -42,8 +42,6 @@ html[data-lcd-mode] {
 .site-logo__lit { fill: var(--lcd-on); }
 .site-nav .lcd-menubar__trigger { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
 .site-resolution { padding: 0 calc(var(--lcd-px) * 2); }
-.site-nav .site-phone-only { display: none; }
-.site-phone-menu { max-height: 70dvh; overflow-y: auto; }
 .site-cursor { display: inline-block; width: calc(var(--lcd-px) * 7); }
 
 /* ---- Home ---- */
@@ -120,9 +118,7 @@ html[data-lcd-mode] {
 }
 
 @media (max-width: 760px) {
-  .site-nav .lcd-menubar__links,
   .site-desktop-only { display: none; }
-  .site-nav .site-phone-only { display: inline-flex; }
   .site-docs { grid-template-columns: minmax(0, 1fr); padding: calc(var(--lcd-px) * 5); }
   .site-docs__side { display: none; }
   .site-docs__contents { display: block; }

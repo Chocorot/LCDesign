@@ -410,9 +410,42 @@ textarea.lcd-input { resize: vertical; }
 .lcd-menubar[data-variant="inverted"] :focus-visible { outline-color: var(--lcd-bg); }
 .lcd-menubar__end { margin-left: auto; display: flex; align-items: center; }
 
-/* NavBar: the menubar look for site navigation (links, not menus). */
-.lcd-menubar[data-sticky="true"] { position: sticky; top: 0; z-index: 40; }
+/* NavBar: the menubar look for site navigation (links, not menus).
+ * The <nav> is a size container, so the collapse follows the bar's own width
+ * (a narrow column or a phone preview collapses too, not only a phone).
+ * Container query lengths cannot use var(); em is the LCD text size (8 LCD
+ * px), so 32em = 256 LCD px: a phone (about 195) folds, a narrow desktop
+ * column (the docs preview, about 266) still fits a brand, three links and an
+ * action. */
+.lcd-navbar { position: relative; container: lcd-navbar / inline-size; }
+.lcd-navbar[data-sticky="true"] { position: sticky; top: 0; z-index: 40; }
+/* The open menu hangs below the bar: lift the bar over what follows (a later
+ * positioned sibling painted over the panel). */
+.lcd-navbar:has(> .lcd-menubar > .lcd-navbar__menu[open]) { z-index: 45; }
 a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
+.lcd-navbar__menu { display: none; }
+.lcd-menubar__end + .lcd-navbar__menu { margin-left: 0; }
+.lcd-navbar__menu > summary { list-style: none; display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
+.lcd-navbar__menu > summary::-webkit-details-marker { display: none; }
+.lcd-navbar__menu[open] > summary { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-navbar__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--lcd-px) 0;
+  background-color: var(--lcd-bg);
+  color: var(--lcd-on);
+  border-bottom: var(--lcd-px) solid var(--lcd-on);
+  box-shadow: 0 calc(var(--lcd-px) * 2) 0 var(--lcd-on);
+}
+.lcd-navbar__panel > .lcd-menubar__trigger { display: flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
+@container lcd-navbar (max-width: 32em) {
+  .lcd-navbar[data-collapse="auto"] .lcd-menubar__links { display: none; }
+  .lcd-navbar__menu { display: block; margin-left: auto; }
+}
 .lcd-menubar__brand {
   display: inline-flex;
   align-items: center;

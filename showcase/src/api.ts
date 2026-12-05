@@ -184,6 +184,19 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
       ],
     },
   ],
+  navbar: [
+    {
+      component: "NavBar",
+      props: [
+        { name: "brand / children / end", type: "ReactNode", defaultValue: "-", description: "Left, middle (NavLinks) and right slots." },
+        { name: "collapse", type: '"auto" | "never"', defaultValue: '"auto"', description: "auto: under 32em (256 LCD px) of bar width the links move into a Menu button. Follows the bar's width, not the window's." },
+        { name: "menuLabel", type: "string", defaultValue: '"Menu"', description: "Text of the Menu button." },
+        { name: "sticky", type: "boolean", defaultValue: "true", description: "Stick to the top while the page scrolls." },
+        { name: "size / variant", type: "as Menubar", defaultValue: '"md" / "line"', description: "Same look options as Menubar." },
+      ],
+    },
+    { component: "NavLink", props: [{ name: "isCurrent", type: "boolean", defaultValue: "false", description: "Inverted, aria-current=\"page\"." }, { name: "asChild", type: "boolean", defaultValue: "false", description: "Wrap a router link (Next.js Link)." }] },
+  ],
   navigation: [
     {
       component: "Pagination",

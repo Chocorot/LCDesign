@@ -43,6 +43,7 @@ const catalog: readonly CatalogEntry[] = [
   { id: "menubar", group: "Overlays", title: "Menubar", description: "Classic Mac menu bar.", tags: ["Radix"] },
   { id: "tooltip", group: "Overlays", title: "Tooltip", description: "Inverted label on hover or focus.", tags: ["Radix"] },
   { id: "toast", group: "Overlays", title: "Toast", description: "Short messages at any edge: 6 positions, set on the Toaster or per toast.", tags: ["aria-live", "6 positions"] },
+  { id: "navbar", group: "Navigation", title: "Nav bar", description: "Site navigation in the menubar look. Narrow bars fold the links into a Menu button: switch the preview to Phone.", tags: ["container query", "no JS menu"] },
   { id: "tabs", group: "Navigation", title: "Tabs", description: "Arrow keys move between tabs.", tags: ["Radix Tabs"] },
   { id: "navigation", group: "Navigation", title: "Breadcrumb", description: "Breadcrumb, pagination and a selectable list.", tags: ["nav"] },
   { id: "collapse", group: "Navigation", title: "Collapse", description: "Expandable sections; stack them for an accordion.", tags: ["no JS"] },
