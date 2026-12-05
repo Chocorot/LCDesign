@@ -61,6 +61,30 @@ function LookItems({ settings }: { settings: SiteSettings }): ReactElement {
   )
 }
 
+function ThemeItems({ settings }: { settings: SiteSettings }): ReactElement {
+  return (
+    <>
+      {lcdThemes.map((theme) => (
+        <ChoiceItem key={theme.id} isCurrent={theme.id === settings.theme} onSelect={() => settings.setTheme(theme.id)}>
+          {theme.label}
+        </ChoiceItem>
+      ))}
+    </>
+  )
+}
+
+function ModeItems({ settings }: { settings: SiteSettings }): ReactElement {
+  return (
+    <>
+      {modeChoices.map((mode) => (
+        <ChoiceItem key={mode} isCurrent={mode === settings.mode} onSelect={() => settings.setMode(mode)}>
+          {mode}
+        </ChoiceItem>
+      ))}
+    </>
+  )
+}
+
 function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
   return (
     <DropdownMenu>
@@ -72,18 +96,10 @@ function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
         <LookItems settings={settings} />
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Theme</DropdownMenuLabel>
-        {lcdThemes.map((theme) => (
-          <ChoiceItem key={theme.id} isCurrent={theme.id === settings.theme} onSelect={() => settings.setTheme(theme.id)}>
-            {theme.label}
-          </ChoiceItem>
-        ))}
+        <ThemeItems settings={settings} />
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Mode</DropdownMenuLabel>
-        {modeChoices.map((mode) => (
-          <ChoiceItem key={mode} isCurrent={mode === settings.mode} onSelect={() => settings.setMode(mode)}>
-            {mode}
-          </ChoiceItem>
-        ))}
+        <ModeItems settings={settings} />
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Pixel size</DropdownMenuLabel>
         {pixelSizeChoices.map((size) => (
@@ -119,11 +135,10 @@ function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
         <LookItems settings={settings} />
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Theme</DropdownMenuLabel>
-        {lcdThemes.map((theme) => (
-          <ChoiceItem key={theme.id} isCurrent={theme.id === settings.theme} onSelect={() => settings.setTheme(theme.id)}>
-            {theme.label}
-          </ChoiceItem>
-        ))}
+        <ThemeItems settings={settings} />
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Mode</DropdownMenuLabel>
+        <ModeItems settings={settings} />
         {groupOrder.map((group) => (
           <div key={group}>
             <DropdownMenuSeparator />
@@ -148,8 +163,8 @@ export interface SiteNavProps {
 }
 
 /**
- * One nav bar for every page: brand | Home Docs GitHub | Display, swap,
- * resolution. Phones keep brand and swap; links move into Menu.
+ * One nav bar for every page: brand | Home Docs GitHub | Display,
+ * resolution. Phones: brand | Menu (links and display settings).
  */
 export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
   return (
@@ -166,9 +181,6 @@ export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
           <span className="site-desktop-only">
             <DisplayMenu settings={settings} />
           </span>
-          <button type="button" className="lcd-menubar__trigger" onClick={() => settings.setMode(settings.isDark ? "light" : "dark")}>
-            <PixelIcon name={settings.isDark ? "sun" : "moon"} /> {settings.isDark ? "Light" : "Dark"}
-          </button>
           <span className="site-desktop-only site-resolution">
             <ResolutionBadge />
           </span>
