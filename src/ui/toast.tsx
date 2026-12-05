@@ -1,3 +1,5 @@
+"use client"
+
 import { useSyncExternalStore } from "react"
 import type { ReactElement, ReactNode } from "react"
 

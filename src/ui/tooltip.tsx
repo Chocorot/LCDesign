@@ -1,3 +1,5 @@
+"use client"
+
 import type { ReactElement, ReactNode } from "react"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
 import { useLCD } from "../lib/context"

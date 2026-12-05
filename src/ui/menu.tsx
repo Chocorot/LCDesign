@@ -1,3 +1,5 @@
+"use client"
+
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { DropdownMenu as DropdownPrimitive, Menubar as MenubarPrimitive } from "radix-ui"
 import { cn } from "../lib/cn"

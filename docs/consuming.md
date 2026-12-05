@@ -21,11 +21,15 @@ import { LCDProvider } from "@chocorot/lcdesign"
 - Theme switches are already instant (see design-rules.md, Motion); don't add your own transitions on `.lcd-root` containers.
 
 ## Next.js (chocorot-site)
+Verified 2026-12-05 with Next 16.2 (Turbopack), App Router, linked as `file:../LCDesign`.
 - `next.config.ts`: `transpilePackages: ["@chocorot/lcdesign"]`.
-- Import `@chocorot/lcdesign/lcd.css` once in the root layout (or from `globals.css` with `@import`).
-- The components are client components (state, Radix). Use them from `"use client"` files or wrap the tree once.
-- No Tailwind needed: styles are plain CSS classes prefixed `lcd-`. Tailwind classes for layout can sit next to them.
-- next-themes: pass its `resolvedTheme` as `mode` (`"light" | "dark"`), or use `mode="system"`.
+- Linked package (`file:` / `npm link`): set `turbopack.root` to the folder that holds both repos, or Turbopack won't resolve files outside the app. No React aliases are needed: the App Router bundles its own React, so LCDesign's `node_modules/react` is never loaded.
+- Import `@chocorot/lcdesign/lcd.css` once in the root layout, from TS (not with `@import` in a Tailwind CSS file, which doesn't rebase the font urls).
+- Server components can import the package. Modules with hooks, context or internal handlers carry `"use client"` (provider, screen, menus, dialog, toast, tooltip, choice, slider, image, code block, number stepper, `useLCD`); pure ones (`Heading`, `Text`, `Card`, `Window`, `Button`, `PixelIcon`, ...) render on the server with no JS. Keep that split when adding a component.
+- Font preload: `import fontUrl from "@chocorot/lcdesign/fonts/Monocraft-core.woff2"` works without config (Turbopack treats `.woff2` as an asset; declare `*.woff2` as a `string` module for TS). **Don't** add a `turbopack.rules` `'*.woff2': { type: 'asset' }` rule: it makes the CSS font urls 404.
+- Saved theme with SSR: the provider and screen are server-rendered with the default theme, so a script on `<html>` alone is not enough. Render an inline script as the screen's first child that sets `data-lcd-theme` / `data-lcd-mode` on `<html>`, the screen and the provider, and pass `suppressHydrationWarning` to `LCDProvider` (spread to its div) and `LCDScreen`. chocorot-site: `src/lib/display-settings.ts`.
+- Tailwind v4: `@theme inline { --spacing: var(--lcd-px); }` makes `p-4` four LCD pixels. lcd.css is unlayered, so it beats Tailwind utilities on the same element.
+- Not using next-themes: theme and mode are LCD settings, not a `.dark` class.
 
 ## Publishing
 - GitHub Packages, scope `@chocorot`. Bump `version`, tag `vX.Y.Z` (must equal the version), CI publishes.
