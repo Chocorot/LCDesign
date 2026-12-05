@@ -1,6 +1,5 @@
-import type { ComponentType } from "react"
-import { apiByPage } from "./api"
-import type { ComponentApi } from "./api"
+// Page metadata only: the nav and sidebar need it on every page, so it must
+// not import the examples (those live in examples.ts, in the docs chunk).
 
 export type GroupName = "Start" | "Screens" | "Inputs" | "Overlays" | "Navigation" | "Display"
 
@@ -16,10 +15,6 @@ export interface DocPage {
   note?: string
   /** Show the Code tab (off for pages whose demo is code already). */
   showCode: boolean
-  Component: ComponentType
-  /** The example file's own source. */
-  source: string
-  api: readonly ComponentApi[]
 }
 
 interface CatalogEntry {
@@ -59,23 +54,11 @@ const catalog: readonly CatalogEntry[] = [
   { id: "code", group: "Display", title: "Code block", description: "Line numbers, highlighted lines, copy button.", tags: ["copy"] },
 ]
 
-const modules = import.meta.glob<{ default: ComponentType }>("./examples/*.tsx", { eager: true })
-const sources = import.meta.glob<string>("./examples/*.tsx", { eager: true, query: "?raw", import: "default" })
-
-export const docPages: readonly DocPage[] = catalog.map((entry) => {
-  const path = `./examples/${entry.id}.tsx`
-  const exampleModule = modules[path]
-  const source = sources[path]
-  if (!exampleModule || source === undefined) throw new Error(`Missing example file ${path}`)
-  return {
-    ...entry,
-    tags: entry.tags ?? [],
-    showCode: entry.showCode ?? true,
-    Component: exampleModule.default,
-    source,
-    api: apiByPage[entry.id] ?? [],
-  }
-})
+export const docPages: readonly DocPage[] = catalog.map((entry) => ({
+  ...entry,
+  tags: entry.tags ?? [],
+  showCode: entry.showCode ?? true,
+}))
 
 export function findDocPage(id: string | undefined): DocPage {
   return docPages.find((page) => page.id === id) ?? docPages[0]

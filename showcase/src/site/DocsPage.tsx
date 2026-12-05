@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { memo, useEffect, useState } from "react"
 import type { ReactElement } from "react"
 import {
   Alert,
@@ -25,6 +25,7 @@ import {
 import { docPages, groupOrder } from "../catalog"
 import type { DocPage } from "../catalog"
 import type { ComponentApi } from "../api"
+import { exampleApi, exampleComponent, loadExampleSource } from "../examples"
 import { docsHref } from "../routes"
 import type { SiteLook } from "../settings"
 
@@ -65,11 +66,26 @@ function Sidebar({ current }: { current: DocPage }): ReactElement {
   )
 }
 
+/** The example's source, fetched when the Code tab first opens. */
+function ExampleSource({ id }: { id: string }): ReactElement {
+  const [source, setSource] = useState<string | null>(null)
+  useEffect(() => {
+    let isCurrent = true
+    loadExampleSource(id).then((text) => {
+      if (isCurrent) setSource(text)
+    })
+    return () => {
+      isCurrent = false
+    }
+  }, [id])
+  return <CodeBlock code={source ?? "Loading_"} title={`examples/${id}.tsx`} maxHeight={240} className="site-frame__code" />
+}
+
 /** The example, live, in a screen or standalone, with its source on the Code tab. */
 function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook }): ReactElement {
   // Starts in the site's look; the switch only changes this example.
   const [isInScreen, setIsInScreen] = useState<boolean>(siteLook === "screen")
-  const { Component } = page
+  const Component = exampleComponent(page.id)
   const preview = <Component />
   return (
     <Tabs defaultValue="preview" className="site-frame" id="example">
@@ -102,7 +118,7 @@ function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook })
       </TabsContent>
       {page.showCode && (
         <TabsContent value="code">
-          <CodeBlock code={page.source} title={`examples/${page.id}.tsx`} maxHeight={240} className="site-frame__code" />
+          <ExampleSource id={page.id} />
         </TabsContent>
       )}
     </Tabs>
@@ -188,9 +204,16 @@ function Rail({ sections }: { sections: readonly RailSection[] }): ReactElement 
   )
 }
 
-export function DocsPage({ page, siteLook }: { page: DocPage; siteLook: SiteLook }): ReactElement {
+interface DocsPageProps {
+  page: DocPage
+  siteLook: SiteLook
+}
+
+/** Memoised: a theme change re-renders only the nav; CSS repaints the rest. */
+export const DocsPage = memo(function DocsPage({ page, siteLook }: DocsPageProps): ReactElement {
+  const api = exampleApi(page.id)
   const sections: RailSection[] = [{ id: "example", label: "Example" }]
-  if (page.api.length > 0) sections.push({ id: "props", label: "Props" })
+  if (api.length > 0) sections.push({ id: "props", label: "Props" })
   if (page.note) sections.push({ id: "notes", label: "Notes" })
 
   return (
@@ -211,11 +234,11 @@ export function DocsPage({ page, siteLook }: { page: DocPage; siteLook: SiteLook
         </div>
         {/* key: a new page starts on the Preview tab, in the site's look */}
         <ExampleFrame key={page.id} page={page} siteLook={siteLook} />
-        {page.api.length > 0 && (
+        {api.length > 0 && (
           <section id="props" className="site-stack">
             <Heading level={2}>Props</Heading>
-            {page.api.map((api) => (
-              <ApiTable key={api.component} api={api} />
+            {api.map((componentApi) => (
+              <ApiTable key={componentApi.component} api={componentApi} />
             ))}
           </section>
         )}
@@ -231,4 +254,4 @@ export function DocsPage({ page, siteLook }: { page: DocPage; siteLook: SiteLook
       <Rail sections={sections} />
     </div>
   )
-}
+})

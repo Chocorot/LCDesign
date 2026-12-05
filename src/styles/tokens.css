@@ -15,12 +15,48 @@
   initial-value: 2px;
 }
 
+/* Colour tokens registered as <color>: each color-mix() below resolves to a
+ * plain colour once, on the [data-lcd-mode] element, and descendants inherit
+ * that value instead of re-resolving a var() chain at every use.
+ * --lcd-scrim stays unregistered (only the dialog overlay uses it). */
+@property --lcd-bg { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --lcd-on { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --lcd-mid { syntax: "<color>"; inherits: true; initial-value: #595959; }
+@property --lcd-hover { syntax: "<color>"; inherits: true; initial-value: #e0e0e0; }
+@property --lcd-ghost { syntax: "<color>"; inherits: true; initial-value: #eee; }
+@property --lcd-ghost-cell { syntax: "<color>"; inherits: true; initial-value: #d6d6d6; }
+@property --lcd-grid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
+/* Monocraft in two files per weight. "-core" (~16 KB, Latin-1, punctuation,
+ * arrows, box drawing) is all a page normally downloads; the full file is
+ * fetched only when a character outside that range is on the page.
+ * Regenerate the core files with scripts/subset-fonts.sh. fallback: if the
+ * font is slow, keep the system monospace instead of reflowing late. */
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/Monocraft-core.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: fallback;
+  unicode-range: U+0000-00FF, U+2010-205E, U+20AC, U+2122, U+2190-21FF, U+2500-25FF;
+}
+
 @font-face {
   font-family: "Monocraft";
   src: url("../fonts/Monocraft.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
+  unicode-range: U+0100-200F, U+205F-20AB, U+20AD-2121, U+2123-218F, U+2200-24FF, U+2600-FFFF;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("../fonts/Monocraft-Bold-core.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: fallback;
+  unicode-range: U+0000-00FF, U+2010-205E, U+20AC, U+2122, U+2190-21FF, U+2500-25FF;
 }
 
 @font-face {
@@ -28,7 +64,8 @@
   src: url("../fonts/Monocraft-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
+  unicode-range: U+0100-200F, U+205F-20AB, U+20AD-2121, U+2123-218F, U+2200-24FF, U+2600-FFFF;
 }
 
 /* ---- Themes: two colours each ---- */

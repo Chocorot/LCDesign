@@ -33,6 +33,8 @@ Custom theme: `<LcdProvider colors={{ panel: "#f2d7ee", ink: "#5b1048" }}>` (or 
 | `--lcd-scrim` | 45% on, transparent | dialog dither |
 | `--lcd-grid-strength` | 22% | dot-grid gaps over lit pixels. 55% turned dark pixels grey when zoomed out. |
 
+`--lcd-bg`, `--lcd-on`, `--lcd-mid`, `--lcd-hover`, `--lcd-ghost`, `--lcd-ghost-cell` and `--lcd-grid` are registered with `@property` (`<color>`, inherits). Each `color-mix()` is then computed once on the `[data-lcd-mode]` element and children inherit a plain colour, instead of every `var()` use re-resolving the mix. A value that is not a colour is ignored (the property falls back to the inherited value).
+
 ## Size
 - `--lcd-px`: one LCD pixel in real px. Registered with `@property` (`<length>`, inherits), so `round()` and container units resolve where it is set and children inherit plain px.
 - `--lcd-text` = 8 LCD px, `--lcd-line` = 10 LCD px.
@@ -40,3 +42,9 @@ Custom theme: `<LcdProvider colors={{ panel: "#f2d7ee", ink: "#5b1048" }}>` (or 
 
 ## Font
 Monocraft regular and bold, `src/fonts/` (OFL 1.1, see `FONT-LICENSE.md`), loaded by `tokens.css` with relative urls. Bundlers (Vite, Next) copy them.
+
+- Two files per weight. `Monocraft-core.woff2` / `Monocraft-Bold-core.woff2` (~16 KB each: Latin-1, punctuation, arrows, box drawing) are what a page normally downloads. The full files (~53 KB) carry the rest and are fetched only when a character outside the core range is on the page (`unicode-range`).
+- Regenerate the core files with `scripts/subset-fonts.sh` (needs fonttools + brotli; see the script). `test/fonts.test.mjs` checks the script's range matches the `unicode-range` in `tokens.css`.
+- `font-display: fallback`: if the font is slow, the system monospace stays instead of the text reflowing seconds later.
+- Apps should preload the regular core file (`<link rel="preload" as="font" type="font/woff2" crossorigin>`); see `consuming.md`.
+- `code`, `kbd`, `pre`, `samp` inside `.lcd-root` inherit the font (browsers default them to `monospace`, which showed code blocks in Courier).
