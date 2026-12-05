@@ -37,6 +37,7 @@ import "@chocorot/lcdesign/lcd.css"
 | `npm run check` | Contrast of every theme, tests, typecheck. Must stay green. |
 | `npm run build:showcase` | Production build of the showcase into `showcase/dist`. |
 | `node scripts/screenshots.mjs <dir> [route ...]` | Screenshots of the built showcase, light + dark, desktop + phone. |
+| `node scripts/favicon-png.mjs` | Regenerates the showcase PNG favicon and iOS touch icon from `showcase/public/favicon.svg`. |
 
 Docs: [`docs/README.md`](docs/README.md). Rules first: [`docs/design-rules.md`](docs/design-rules.md).
 

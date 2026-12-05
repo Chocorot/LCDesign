@@ -31,7 +31,7 @@ One bar on every page, built from the package's `NavBar`, so nothing moves betwe
 - Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (look, theme, mode, pixel size), live resolution (LCD screen look only).
 - Phones (<760px): brand | Menu (pages, look, theme, mode, every docs page).
 - No separate Dark/Light button: mode lives in Display (and the phone Menu) with the other display settings.
-- Brand logo: `site/SiteLogo.tsx`, a 9x9 smiling face on a small screen (corner pixels cut), lit in `--lcd-on` over `--lcd-ghost-cell` glass, so it follows theme and mode. The same bitmap is in `showcase/public/favicon.svg` (favicon) and `docs/logo.svg` (README), both in fixed Green colours with a dark-mode swap. Change all three together.
+- Brand logo: `site/SiteLogo.tsx`, a 9x9 smiling face on a small screen (corner pixels cut), lit in `--lcd-on` over `--lcd-ghost-cell` glass, so it follows theme and mode. The same bitmap is in `showcase/public/favicon.svg` (favicon) and `docs/logo.svg` (README), both in fixed Green colours with a dark-mode swap. Change all three together, then run `node scripts/favicon-png.mjs` to regenerate `favicon.png` (36px, for browsers without SVG favicons, e.g. older Safari) and `apple-touch-icon.png` (180px, opaque) from `favicon.svg`. `index.html` links all three; without those `<link>` tags browsers ask for `/favicon.ico` and show a letter placeholder.
 
 ## Adding a docs page
 1. Add `showcase/src/examples/<id>.tsx` (default export = the live demo; the file itself is shown on the Code tab via `?raw`, loaded through `examples.ts`).
