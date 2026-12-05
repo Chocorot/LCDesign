@@ -20,4 +20,9 @@ export default defineConfig({
     ],
     dedupe: ["react", "react-dom", "radix-ui"],
   },
+  server: {
+    host: true, // Listens on all local network interfaces (0.0.0.0)
+    port: 5173, // Optional: specify a fixed port
+  },
+
 })
