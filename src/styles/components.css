@@ -115,6 +115,14 @@ textarea.lcd-input { resize: vertical; }
 .lcd-radio:checked {
   box-shadow: inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg), inset 0 0 0 calc(var(--lcd-px) * 7) var(--lcd-on);
 }
+/* check / cross marks: a 7x7 PixelIcon over the 7x7 inside of the box. */
+.lcd-check-box { display: inline-grid; flex: none; }
+.lcd-check-box > * { grid-area: 1 / 1; }
+.lcd-check__mark { place-self: center; pointer-events: none; visibility: hidden; }
+.lcd-check:checked:not(:indeterminate) + .lcd-check__mark { visibility: visible; }
+.lcd-check:disabled + .lcd-check__mark { color: var(--lcd-mid); }
+.lcd-check[data-mark="check"]:checked,
+.lcd-check[data-mark="cross"]:checked { box-shadow: none; }
 .lcd-check:indeterminate {
   box-shadow: inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg);
   background: linear-gradient(var(--lcd-on), var(--lcd-on)) 50% / calc(var(--lcd-px) * 5) var(--lcd-px) no-repeat, var(--lcd-bg);
@@ -135,31 +143,93 @@ textarea.lcd-input { resize: vertical; }
     repeating-conic-gradient(var(--lcd-on) 0 25%, var(--lcd-bg) 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
 }
 
-/* ---- Slider ---- */
+/* ---- Slider ----
+ * variant = track (fader / fill / segments), data-thumb = knob. The knob is
+ * drawn from variables so one rule serves WebKit and Firefox, and apps can
+ * resize it: --lcd-slider-thumb-w / -h are in LCD pixels. fill and segments
+ * read --lcd-slider-value (0-1), set by the component on input. */
 .lcd-slider {
+  --lcd-slider-thumb-w: 5;
+  --lcd-slider-thumb-h: 9;
+  --lcd-slider-thumb-bg: var(--lcd-on);
+  --lcd-slider-thumb-shadow: none;
+  /* Filled length: from the start to the knob's centre, whole LCD pixels. */
+  --lcd-slider-fill: round(down, calc(var(--lcd-px) * var(--lcd-slider-thumb-w) / 2 + (100% - var(--lcd-px) * var(--lcd-slider-thumb-w)) * var(--lcd-slider-value, 0)), var(--lcd-px));
   appearance: none;
   width: 100%;
-  height: calc(var(--lcd-px) * 9);
+  /* At least 9 LCD px; taller knobs make the slider taller. */
+  height: calc(var(--lcd-px) * max(9, var(--lcd-slider-thumb-h)));
   margin: 0;
   background: linear-gradient(var(--lcd-on), var(--lcd-on)) 0 50% / 100% var(--lcd-px) no-repeat;
   cursor: pointer;
 }
+.lcd-slider[data-variant="fill"] {
+  background:
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 0 50% / var(--lcd-slider-fill) calc(var(--lcd-px) * 5) no-repeat,
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 0 50% / 100% var(--lcd-px) no-repeat;
+}
+.lcd-slider[data-variant="segments"] {
+  background:
+    repeating-linear-gradient(90deg, var(--lcd-on) 0 calc(var(--lcd-px) * 3), transparent 0 calc(var(--lcd-px) * 4)) 0 50% / round(var(--lcd-slider-fill), calc(var(--lcd-px) * 4)) calc(var(--lcd-px) * 7) no-repeat,
+    repeating-linear-gradient(90deg, var(--lcd-ghost-cell) 0 calc(var(--lcd-px) * 3), transparent 0 calc(var(--lcd-px) * 4)) 0 50% / 100% calc(var(--lcd-px) * 7) no-repeat;
+}
+.lcd-slider[data-thumb="block"] {
+  --lcd-slider-thumb-w: 9;
+  --lcd-slider-thumb-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-on), inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg), 0 0 0 var(--lcd-px) var(--lcd-bg);
+}
+.lcd-slider[data-thumb="fader"] {
+  --lcd-slider-thumb-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-on), inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg);
+}
+.lcd-slider[data-thumb="bar"] {
+  --lcd-slider-thumb-w: 2;
+  --lcd-slider-thumb-shadow: 0 0 0 var(--lcd-px) var(--lcd-bg);
+}
+/* round: a 13x13 pixel circle built from centred rectangles, top layer
+ * first: 3x3 dot, hollow centre (bg, rows 3,7,7,9,9,9,7,7,3 so the ring
+ * steps by 2 at top and bottom and never breaks), 11 circle ring (on), 13 gap
+ * (bg) that keeps a filled track from running into the knob. Each circle's
+ * rows come from its rectangles, e.g. 13 = 5x13 + 9x11 + 11x9 + 13x5. */
+.lcd-slider[data-thumb="round"] {
+  --lcd-slider-thumb-w: 13;
+  --lcd-slider-thumb-h: 13;
+  --lcd-slider-thumb-bg:
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 50% 50% / calc(var(--lcd-px) * 3) calc(var(--lcd-px) * 3) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 3) calc(var(--lcd-px) * 9) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 7) calc(var(--lcd-px) * 7) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 9) calc(var(--lcd-px) * 3) no-repeat,
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 50% 50% / calc(var(--lcd-px) * 3) calc(var(--lcd-px) * 11) no-repeat,
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 50% 50% / calc(var(--lcd-px) * 7) calc(var(--lcd-px) * 9) no-repeat,
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 50% 50% / calc(var(--lcd-px) * 9) calc(var(--lcd-px) * 7) no-repeat,
+    linear-gradient(var(--lcd-on), var(--lcd-on)) 50% 50% / calc(var(--lcd-px) * 11) calc(var(--lcd-px) * 3) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 5) calc(var(--lcd-px) * 13) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 9) calc(var(--lcd-px) * 11) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 11) calc(var(--lcd-px) * 9) no-repeat,
+    linear-gradient(var(--lcd-bg), var(--lcd-bg)) 50% 50% / calc(var(--lcd-px) * 13) calc(var(--lcd-px) * 5) no-repeat;
+}
+/* No visible knob (segments): keep a 1 px wide hit target. */
+.lcd-slider[data-thumb="none"] {
+  --lcd-slider-thumb-w: 1;
+  --lcd-slider-thumb-bg: transparent;
+}
 .lcd-slider::-webkit-slider-thumb {
   appearance: none;
-  width: calc(var(--lcd-px) * 5);
-  height: calc(var(--lcd-px) * 9);
+  width: calc(var(--lcd-px) * var(--lcd-slider-thumb-w));
+  height: calc(var(--lcd-px) * var(--lcd-slider-thumb-h));
   border: none;
   border-radius: 0;
-  background: var(--lcd-on);
-  box-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-on), inset 0 0 0 calc(var(--lcd-px) * 2) var(--lcd-bg);
+  background: var(--lcd-slider-thumb-bg);
+  box-shadow: var(--lcd-slider-thumb-shadow);
 }
 .lcd-slider::-moz-range-thumb {
-  width: calc(var(--lcd-px) * 5);
-  height: calc(var(--lcd-px) * 9);
+  width: calc(var(--lcd-px) * var(--lcd-slider-thumb-w));
+  height: calc(var(--lcd-px) * var(--lcd-slider-thumb-h));
   border: none;
   border-radius: 0;
-  background: var(--lcd-on);
+  background: var(--lcd-slider-thumb-bg);
+  box-shadow: var(--lcd-slider-thumb-shadow);
 }
+.lcd-slider::-moz-range-track,
+.lcd-slider::-moz-range-progress { background: transparent; }
 .lcd-slider:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ---- Number stepper ---- */

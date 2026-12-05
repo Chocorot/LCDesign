@@ -24,6 +24,11 @@ interface LCDScreenBaseProps {
   response?: boolean
   /** Accessible name of the screen region. */
   label?: string
+  /**
+   * SSR apps whose pre-paint script rewrites the theme attributes before
+   * hydration (a saved theme) set this, so React doesn't flag the mismatch.
+   */
+  suppressHydrationWarning?: boolean
   className?: string
   contentClassName?: string
   style?: CSSProperties
@@ -117,6 +122,7 @@ export function LCDScreen(props: LCDScreenProps): ReactElement {
       data-lcd-response={responseAttribute}
       {...themeAttributes(themeId, mode)}
       style={screenStyle(props, pixelSize)}
+      suppressHydrationWarning={props.suppressHydrationWarning}
     >
       <LCDContext.Provider value={contextValue}>
         <div className={cn("lcd-screen__content", props.contentClassName)}>{props.children}</div>

@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react"
+import { Slot } from "radix-ui"
 import { cn } from "../lib/cn"
 import { Button, ButtonGroup } from "./button"
 import { PixelIcon } from "../icons/pixel-icon"
@@ -121,15 +122,24 @@ export function NavBar({ brand, children, end, sticky = true, label = "Main", cl
   )
 }
 
-export function NavBrand({ className, ...props }: ComponentProps<"a">): ReactElement {
-  return <a className={cn("lcd-menubar__brand", className)} {...props} />
+export interface NavBrandProps extends ComponentProps<"a"> {
+  /** Render the child (a router link) instead of an `<a>`. */
+  asChild?: boolean
+}
+
+export function NavBrand({ asChild = false, className, ...props }: NavBrandProps): ReactElement {
+  const Component = asChild ? Slot.Root : "a"
+  return <Component className={cn("lcd-menubar__brand", className)} {...props} />
 }
 
 export interface NavLinkProps extends ComponentProps<"a"> {
   /** The current page: drawn inverted, aria-current="page". */
   isCurrent?: boolean
+  /** Render the child (a router link) instead of an `<a>`. */
+  asChild?: boolean
 }
 
-export function NavLink({ isCurrent = false, className, ...props }: NavLinkProps): ReactElement {
-  return <a className={cn("lcd-menubar__trigger", className)} aria-current={isCurrent ? "page" : undefined} {...props} />
+export function NavLink({ isCurrent = false, asChild = false, className, ...props }: NavLinkProps): ReactElement {
+  const Component = asChild ? Slot.Root : "a"
+  return <Component className={cn("lcd-menubar__trigger", className)} aria-current={isCurrent ? "page" : undefined} {...props} />
 }

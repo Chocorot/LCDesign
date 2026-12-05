@@ -37,7 +37,7 @@ const catalog: readonly CatalogEntry[] = [
   { id: "buttons", group: "Inputs", title: "Button", description: "Default, primary and ghost. The default action gets a second ring, like the classic Mac OK button.", tags: ["Radix Slot", "asChild", "3 sizes"], note: "Icon-only buttons need a label: IconButton requires one and uses it as aria-label and title." },
   { id: "inputs", group: "Inputs", title: "Input & select", description: "Text, select and textarea, with labels, hints and errors.", tags: ["native"], note: "Field wraps the control in its label, so clicking the label focuses it." },
   { id: "toggles", group: "Inputs", title: "Toggles", description: "Checkbox, radio and switch.", tags: ["native"] },
-  { id: "slider", group: "Inputs", title: "Slider & stepper", description: "Range input and a number stepper.", tags: ["native"] },
+  { id: "slider", group: "Inputs", title: "Slider & stepper", description: "Three track styles, five knobs, and a number stepper.", tags: ["native", "fader", "fill", "segments"] },
   { id: "dialog", group: "Overlays", title: "Dialog", description: "A modal window over a dithered scrim.", tags: ["Radix Dialog"], note: "Focus moves into the dialog and back to the trigger on close. Esc closes it." },
   { id: "dropdown", group: "Overlays", title: "Dropdown", description: "A menu on a button.", tags: ["Radix"] },
   { id: "menubar", group: "Overlays", title: "Menubar", description: "Classic Mac menu bar.", tags: ["Radix"] },
