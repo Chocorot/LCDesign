@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useRef } from "react"
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { PixelIcon } from "../icons/pixel-icon"

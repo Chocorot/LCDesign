@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react"
 import type { ReactElement } from "react"
 import { Button, ButtonGroup } from "./button"

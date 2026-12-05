@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useLayoutEffect, useState } from "react"
 import type { CSSProperties, ReactElement } from "react"
 import { cn } from "../lib/cn"

@@ -1,3 +1,5 @@
+"use client"
+
 import { useState } from "react"
 import type { ComponentProps, ReactElement } from "react"
 import { cn } from "../lib/cn"

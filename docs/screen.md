@@ -30,6 +30,9 @@ The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components insi
 - `grid="on" | "off"`, `gridStrength` (0-100, default 22).
 - The grid sits above everything in the screen (z-index 100), overlays included: it is part of the glass.
 
+### SSR with a saved theme
+`suppressHydrationWarning` on `LCDScreen` (and on `LCDProvider`, which spreads it to its div) is for apps whose pre-paint script rewrites `data-lcd-theme` / `data-lcd-mode` before hydration; see `consuming.md`, Next.js.
+
 ### Overlays inside a screen
 - Dialog and toast stay inside `fixed` and `fill` screens (`position: absolute`). In `flow` screens and outside screens they cover the viewport.
 - Menus and tooltips portal into the screen and are positioned against the viewport (they can overflow the panel).

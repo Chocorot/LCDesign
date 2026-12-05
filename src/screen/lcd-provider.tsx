@@ -1,3 +1,5 @@
+"use client"
+
 import { useMemo, useState } from "react"
 import type { ComponentPropsWithoutRef, ReactElement } from "react"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
