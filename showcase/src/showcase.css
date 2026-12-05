@@ -68,7 +68,10 @@ html[data-lcd-mode] {
 .site-gallery-card__stage { display: block; height: calc(var(--lcd-px) * 44); border-bottom: var(--lcd-px) solid var(--lcd-on); overflow: hidden; }
 .site-gallery-card__inner { display: grid; place-items: center; min-height: calc(var(--lcd-px) * 44); padding: calc(var(--lcd-px) * 6); }
 .site-gallery-card__name { display: flex; justify-content: space-between; gap: calc(var(--lcd-px) * 3); padding: 0 calc(var(--lcd-px) * 3); }
-.site-static-menu { position: static; }
+/* z-index: auto: .lcd-menu has z-index 60, which a flex item honours even
+ * unpositioned, so the preview painted over the sticky nav. */
+.site-static-menu { position: static; z-index: auto; }
+.site-foot__brand { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 3); font-weight: 700; }
 .site-foot { padding-top: calc(var(--lcd-px) * 8); padding-bottom: calc(var(--lcd-px) * 12); display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 6); }
 
 /* ---- Docs ---- */
@@ -83,6 +86,7 @@ html[data-lcd-mode] {
 .site-docs__rail { position: sticky; top: calc(var(--lcd-px) * 16); display: flex; flex-direction: column; }
 .site-docs__side { gap: calc(var(--lcd-px) * 6); max-height: calc(100dvh - var(--lcd-px) * 24); overflow-y: auto; }
 .site-docs__rail { gap: calc(var(--lcd-px) * 2); }
+.site-docs__contents { display: none; }
 .site-docs__group { padding: 0 calc(var(--lcd-px) * 3); color: var(--lcd-mid); }
 .site-docs__main { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 10); min-width: 0; }
 .site-rail-link {
@@ -117,6 +121,7 @@ html[data-lcd-mode] {
   .site-nav .site-phone-only { display: inline-flex; }
   .site-docs { grid-template-columns: minmax(0, 1fr); padding: calc(var(--lcd-px) * 5); }
   .site-docs__side { display: none; }
+  .site-docs__contents { display: block; }
   .site-wrap { padding: 0 calc(var(--lcd-px) * 5); }
   .site-big { font-size: calc(var(--lcd-px) * 16); line-height: calc(var(--lcd-px) * 18); }
   .site-frame__stage { padding: calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 4); }

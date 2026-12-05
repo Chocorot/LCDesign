@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react"
+import { memo, useEffect, useRef, useState } from "react"
 import type { ReactElement } from "react"
 import {
   Alert,
@@ -8,6 +8,7 @@ import {
   Card,
   CardBody,
   CodeBlock,
+  Collapse,
   Heading,
   Input,
   LCDScreen,
@@ -63,6 +64,33 @@ function Sidebar({ current }: { current: DocPage }): ReactElement {
       })}
       {visiblePages.length === 0 && <span className="lcd-muted">No match.</span>}
     </aside>
+  )
+}
+
+/** Phones: every docs page in a list that opens under the breadcrumb (the sidebar is hidden there). */
+function PhoneContents({ current }: { current: DocPage }): ReactElement {
+  const detailsRef = useRef<HTMLDetailsElement>(null)
+  // Picking a page closes the list (one element, so no remount on navigation).
+  useEffect(() => {
+    if (detailsRef.current) detailsRef.current.open = false
+  }, [current.id])
+  return (
+    <Collapse ref={detailsRef} className="site-docs__contents" title={`Contents: ${current.title}`}>
+      {groupOrder.map((group) => (
+        <div key={group}>
+          <div className="site-docs__group">{group}</div>
+          <List aria-label={group}>
+            {docPages
+              .filter((page) => page.group === group)
+              .map((page) => (
+                <ListItem key={page.id} isCurrent={page.id === current.id} onClick={() => go(page.id)}>
+                  {page.title}
+                </ListItem>
+              ))}
+          </List>
+        </div>
+      ))}
+    </Collapse>
   )
 }
 
@@ -221,6 +249,7 @@ export const DocsPage = memo(function DocsPage({ page, siteLook }: DocsPageProps
       <Sidebar current={page} />
       <main className="site-docs__main">
         <Breadcrumb items={[{ label: "Docs", href: docsHref(docPages[0].id) }, { label: page.group }, { label: page.title }]} />
+        <PhoneContents current={page} />
         <div className="site-stack site-stack-tight">
           <h1 className="site-big">{page.title}</h1>
           <Text className="site-lead">{page.description}</Text>

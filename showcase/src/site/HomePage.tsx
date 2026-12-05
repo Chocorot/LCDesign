@@ -20,6 +20,7 @@ import {
 } from "@chocorot/lcdesign"
 import { docsHref, githubHref, npmHref, packageVersion } from "../routes"
 import type { SiteSettings } from "../settings"
+import { SiteLogo } from "./SiteLogo"
 
 const quickStart = `import { LCDProvider, LCDScreen, Button } from "@chocorot/lcdesign"
 import "@chocorot/lcdesign/lcd.css"
@@ -321,8 +322,8 @@ export function HomePage({ settings }: { settings: SiteSettings }): ReactElement
       <Separator variant="dither" />
       <footer className="site-wrap site-foot">
         <div className="site-spread">
-          <span className="lcd-menubar__brand">
-            <span className="site-logo" aria-hidden="true" />
+          <span className="site-foot__brand">
+            <SiteLogo />
             LCDesign
           </span>
           <span className="site-row">
