@@ -26,7 +26,7 @@
 
 ## Routes (hash)
 - `#/` home (`site/HomePage.tsx`): hero with a 160x144 device, theme cards, why, component gallery, quick start.
-- `#/docs/<id>` docs page (`site/DocsPage.tsx`): sidebar with search, example frame (Preview / Code tabs, In screen / Standalone), props tables, notes, previous / next.
+- `#/docs/<id>` docs page (`site/DocsPage.tsx`): sidebar with search (the sidebar is pinned at `--site-docs-top`, its own scroll area with `overscroll-behavior: contain`, and the search box sticks to its top; the "On this page" rail is pinned the same way, so neither shifts while the page scrolls; change `--site-docs-top` if the nav height changes), example frame (Preview / Code tabs, In screen / Standalone), props tables, notes, previous / next.
 - Never use `#anchor` links inside the site: the hash is the router. In-page jumps are buttons that call `scrollIntoView` (the "On this page" rail).
 
 ## Nav (`site/SiteNav.tsx`)

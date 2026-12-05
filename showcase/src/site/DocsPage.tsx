@@ -45,7 +45,7 @@ function Sidebar({ current }: { current: DocPage }): ReactElement {
   const visiblePages = docPages.filter((page) => matchesSearch(page, query))
   return (
     <aside className="site-docs__side" aria-label="Components">
-      <Input type="search" placeholder="Search_" aria-label="Search components" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <Input type="search" className="site-docs__search" placeholder="Search_" aria-label="Search components" value={query} onChange={(event) => setQuery(event.target.value)} />
       {groupOrder.map((group) => {
         const pages = visiblePages.filter((page) => page.group === group)
         if (pages.length === 0) return null
