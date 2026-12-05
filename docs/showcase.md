@@ -9,7 +9,8 @@
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 
 ## Deploy
-- GitHub Pages, https://chocorot.github.io/LCDesign/. The `check` job in `.github/workflows/ci.yml` builds `showcase/dist` and, on a push to `main`, uploads it; the `pages` job deploys it. Repo setting: Settings > Pages > Source: GitHub Actions.
+- GitHub Pages, https://lcdesign.chocorot.net/ (custom domain; https://chocorot.github.io/LCDesign/ redirects there). The `check` job in `.github/workflows/ci.yml` builds `showcase/dist` and, on a push to `main`, uploads it; the `pages` job deploys it. Repo setting: Settings > Pages > Source: GitHub Actions.
+- Custom domain: set in Settings > Pages > Custom domain, with Enforce HTTPS on. DNS is on Cloudflare: `CNAME lcdesign -> chocorot.github.io`, **DNS only** (grey cloud). Proxied hides GitHub's IPs, so the domain check and the HTTPS certificate fail. With Actions deploys no `CNAME` file is needed in the build. The Cloudflare warning icon on the record only means "not proxied".
 - It works under the `/LCDesign/` subpath (or any host or custom domain) because `vite.config.ts` has `base: "./"` and the router uses the hash. Keep both, or Pages breaks.
 
 ## First load
