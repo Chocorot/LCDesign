@@ -1,6 +1,6 @@
 {
   "name": "@chocorot/lcdesign",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "LCD / STN panel UI kit for React: two-colour themes, pixel-grid screens, Mac-style 1-bit components.",
   "license": "MIT",
   "type": "module",
