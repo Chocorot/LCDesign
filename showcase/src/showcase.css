@@ -74,15 +74,29 @@ html[data-lcd-mode] {
 
 /* ---- Docs ---- */
 .site-docs {
+  --site-docs-top: calc(var(--lcd-px) * 25);
   display: grid;
   grid-template-columns: calc(var(--lcd-px) * 100) minmax(0, 1fr) calc(var(--lcd-px) * 60);
   gap: calc(var(--lcd-px) * 10);
   padding: calc(var(--lcd-px) * 8);
   align-items: start;
 }
+/* Side columns are pinned where they start (nav 17 LCD px incl. border +
+ * the docs padding 8; 23 + 8 on touch screens, where nav items are taller),
+ * so they never shift while the page scrolls. The
+ * sidebar is its own scroll area, the height of the window below the nav;
+ * overscroll-behavior keeps its scrolling from moving the page. */
 .site-docs__side,
-.site-docs__rail { position: sticky; top: calc(var(--lcd-px) * 16); display: flex; flex-direction: column; }
-.site-docs__side { gap: calc(var(--lcd-px) * 6); max-height: calc(100dvh - var(--lcd-px) * 24); overflow-y: auto; }
+.site-docs__rail { position: sticky; top: var(--site-docs-top); display: flex; flex-direction: column; }
+.site-docs__side {
+  gap: calc(var(--lcd-px) * 6);
+  max-height: calc(100dvh - var(--site-docs-top) - var(--lcd-px) * 8);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Search stays at the top of the sidebar; the bg shadow covers the gap so
+ * list items scroll under it cleanly. */
+.site-docs__search { position: sticky; top: 0; z-index: 1; flex: none; box-shadow: 0 calc(var(--lcd-px) * 6) 0 var(--lcd-bg); }
 .site-docs__rail { gap: calc(var(--lcd-px) * 2); }
 .site-docs__contents { display: none; }
 .site-docs__group { padding: 0 calc(var(--lcd-px) * 3); color: var(--lcd-mid); }
@@ -110,6 +124,10 @@ html[data-lcd-mode] {
 .site-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--lcd-px) * 8); }
 .site-pager__next { text-align: right; }
 .site-pager__next .lcd-card__body { align-items: flex-end; }
+
+@media (pointer: coarse) {
+  .site-docs { --site-docs-top: calc(var(--lcd-px) * 31); }
+}
 
 /* ---- Narrow screens ---- */
 @media (max-width: 1100px) {
