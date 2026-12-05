@@ -367,19 +367,27 @@ textarea.lcd-input { resize: vertical; }
 .lcd-menu__label { padding: 0 calc(var(--lcd-px) * 4); color: var(--lcd-mid); }
 .lcd-menu__sep { border-top: var(--lcd-px) dotted var(--lcd-on); margin: var(--lcd-px) 0; }
 
+/* Item spacing in LCD pixels (unitless, like the slider thumb vars). md
+ * makes a 16 px tall item, the same as a md Button; sm 10, lg 20.
+ * Override --lcd-menubar-pad-y / -x for anything in between. */
 .lcd-menubar {
+  --lcd-menubar-pad-y: 3;
+  --lcd-menubar-pad-x: 5;
   display: flex;
   align-items: center;
   border-bottom: var(--lcd-px) solid var(--lcd-on);
   padding: 0 calc(var(--lcd-px) * 2);
   background-color: var(--lcd-bg);
+  color: var(--lcd-on);
 }
+.lcd-menubar[data-size="sm"] { --lcd-menubar-pad-y: 0; --lcd-menubar-pad-x: 4; }
+.lcd-menubar[data-size="lg"] { --lcd-menubar-pad-y: 5; --lcd-menubar-pad-x: 7; }
 .lcd-menubar__trigger {
   font: inherit;
-  color: var(--lcd-on);
-  background-color: var(--lcd-bg);
+  color: inherit;
+  background-color: transparent;
   border: none;
-  padding: 0 calc(var(--lcd-px) * 4);
+  padding: calc(var(--lcd-px) * var(--lcd-menubar-pad-y)) calc(var(--lcd-px) * var(--lcd-menubar-pad-x));
   cursor: pointer;
   outline: none;
 }
@@ -387,6 +395,19 @@ textarea.lcd-input { resize: vertical; }
 .lcd-menubar__trigger[data-highlighted],
 .lcd-menubar__trigger[data-state="open"],
 .lcd-menubar__trigger[aria-current="page"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+
+/* variant: line (default) = rule under the bar; box = framed with a drop
+ * shadow, like a menu; inverted = ink bar with panel text. */
+.lcd-menubar[data-variant="box"] {
+  border: var(--lcd-px) solid var(--lcd-on);
+  box-shadow: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2) 0 var(--lcd-on);
+}
+.lcd-menubar[data-variant="inverted"] { background-color: var(--lcd-on); color: var(--lcd-bg); }
+.lcd-menubar[data-variant="inverted"] .lcd-menubar__trigger:hover { background-color: var(--lcd-mid); }
+.lcd-menubar[data-variant="inverted"] .lcd-menubar__trigger[data-highlighted],
+.lcd-menubar[data-variant="inverted"] .lcd-menubar__trigger[data-state="open"],
+.lcd-menubar[data-variant="inverted"] .lcd-menubar__trigger[aria-current="page"] { background-color: var(--lcd-bg); color: var(--lcd-on); }
+.lcd-menubar[data-variant="inverted"] :focus-visible { outline-color: var(--lcd-bg); }
 .lcd-menubar__end { margin-left: auto; display: flex; align-items: center; }
 
 /* NavBar: the menubar look for site navigation (links, not menus). */
@@ -396,7 +417,7 @@ a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
   display: inline-flex;
   align-items: center;
   gap: calc(var(--lcd-px) * 3);
-  padding: 0 calc(var(--lcd-px) * 4) 0 calc(var(--lcd-px) * 2);
+  padding: calc(var(--lcd-px) * var(--lcd-menubar-pad-y)) calc(var(--lcd-px) * var(--lcd-menubar-pad-x)) calc(var(--lcd-px) * var(--lcd-menubar-pad-y)) calc(var(--lcd-px) * 2);
   font-weight: 700;
   color: inherit;
   text-decoration: none;

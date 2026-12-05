@@ -1,9 +1,10 @@
 import type { ReactElement } from "react"
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger, toast } from "@chocorot/lcdesign"
+import type { MenubarLookProps } from "@chocorot/lcdesign"
 
-export default function MenubarExample(): ReactElement {
+function DemoMenubar(props: MenubarLookProps): ReactElement {
   return (
-    <Menubar>
+    <Menubar {...props}>
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>
@@ -31,5 +32,26 @@ export default function MenubarExample(): ReactElement {
         </MenubarContent>
       </MenubarMenu>
     </Menubar>
+  )
+}
+
+const looks: readonly { caption: string; props: MenubarLookProps }[] = [
+  { caption: 'size="sm"', props: { size: "sm" } },
+  { caption: 'size="lg"', props: { size: "lg" } },
+  { caption: 'variant="box"', props: { variant: "box" } },
+  { caption: 'variant="inverted"', props: { variant: "inverted" } },
+]
+
+export default function MenubarExample(): ReactElement {
+  return (
+    <div className="demo-stack">
+      <DemoMenubar />
+      {looks.map((look) => (
+        <figure key={look.caption} className="demo-figure">
+          <DemoMenubar {...look.props} />
+          <figcaption>{look.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
   )
 }
