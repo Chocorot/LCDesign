@@ -341,6 +341,9 @@ textarea.lcd-input { resize: vertical; }
 /* ---- Menus (dropdown, menubar) ---- */
 .lcd-menu {
   z-index: 60;
+  /* Tall menus (44 px rows on phones) scroll instead of running off screen. */
+  max-height: var(--radix-dropdown-menu-content-available-height, var(--radix-menubar-content-available-height, none));
+  overflow-y: auto;
   min-width: calc(var(--lcd-px) * 70);
   padding: var(--lcd-px) 0;
   background-color: var(--lcd-bg);
@@ -717,9 +720,11 @@ a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
 .lcd-code__num + .lcd-code__text { padding-left: 0; }
 
 /* ---- Touch screens ----
- * Menu and list rows are one text line on desktop (10 LCD px). With a finger
- * that is 20 CSS px on a phone, too small; give them 16 LCD px (32 CSS px). */
+ * Rows and bar items are one text line plus a little on desktop. Under a
+ * finger aim for 44 CSS px (the common minimum): 22 LCD px, which is 44 CSS
+ * px at the phone's 2 px per LCD pixel. Desktop keeps the tighter sizes. */
 @media (pointer: coarse) {
   .lcd-menu__item,
-  .lcd-list__item { padding-top: calc(var(--lcd-px) * 3); padding-bottom: calc(var(--lcd-px) * 3); }
+  .lcd-list__item { padding-top: calc(var(--lcd-px) * 6); padding-bottom: calc(var(--lcd-px) * 6); }
+  .lcd-menubar[data-size] { --lcd-menubar-pad-y: 6; --lcd-menubar-pad-x: 6; }
 }
