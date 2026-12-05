@@ -29,6 +29,7 @@ The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components insi
 - `grid="auto"` (default): on when one LCD pixel is 3+ real px. Smaller than that, a 1 px gap is a third or more of each pixel and the colours go grey. Fit modes measure the pixel size after mount (on during SSR).
 - `grid="on" | "off"`, `gridStrength` (0-100, default 22).
 - The grid sits above everything in the screen (z-index 100), overlays included: it is part of the glass.
+- Each screen is its own stacking context (`isolation: isolate`), so the glass and overlays portaled into it (z-index 60) stack above the screen's content only, never above the page around it. Before this, a screen scrolling under a sticky nav (z-index 40) drew its dot grid on top of the nav (seen with the showcase theme cards in Plain look, 2026-12-05). A menu that overflows a screen therefore stacks with the screen, not the page: positioned page elements later in the DOM with z-index above 0 can cover it.
 
 ### Nested screens (flattened)
 A screen inside another screen (a handheld on an LCD-look site, a themed preview card) is drawn on the outer screen's glass, not with a second glass of its own:
