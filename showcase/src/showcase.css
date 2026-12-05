@@ -1,53 +1,117 @@
-/* Showcase layout only. Components come from the package. Sizes use LCD
- * pixels so the layout follows the chosen pixel size. */
+/* Showcase site layout. Components come from the package; sizes here are
+ * LCD pixels so the layout follows the chosen pixel size. */
 
 body {
   margin: 0;
 }
 
-.showcase-root {
+.site-root {
   min-height: 100dvh;
   display: grid;
 }
 
-.showcase-page {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
+/* ---- Layout helpers ---- */
+.site-wrap { max-width: calc(var(--lcd-px) * 440); margin: 0 auto; padding: 0 calc(var(--lcd-px) * 8); }
+.site-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 6); }
+.site-row-tight { gap: calc(var(--lcd-px) * 2); }
+.site-end { justify-content: flex-end; }
+.site-spread { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--lcd-px) * 4); }
+.site-stack { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 6); }
+.site-stack-tight { gap: calc(var(--lcd-px) * 3); }
+.site-full { width: 100%; }
+.site-big { margin: 0; font-weight: 400; font-size: calc(var(--lcd-px) * 24); line-height: calc(var(--lcd-px) * 26); }
+.site-h2 { margin: 0; font-weight: 400; font-size: calc(var(--lcd-px) * 16); line-height: calc(var(--lcd-px) * 18); }
+.site-lead { margin: 0; max-width: calc(var(--lcd-px) * 220); }
+.site-root a:not([class]) { color: inherit; text-underline-offset: calc(var(--lcd-px) * 2); }
 
-.showcase-brand {
-  font-weight: 700;
-  padding: 0 calc(var(--lcd-px) * 4);
+/* ---- Nav ---- */
+.site-logo {
+  width: calc(var(--lcd-px) * 7);
+  height: calc(var(--lcd-px) * 7);
+  border: var(--lcd-px) solid currentColor;
+  box-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-bg), inset 0 0 0 calc(var(--lcd-px) * 2) currentColor;
+  flex: none;
 }
+.site-nav .lcd-menubar__trigger { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
+.site-resolution { padding: 0 calc(var(--lcd-px) * 2); }
+.site-nav .site-phone-only { display: none; }
+.site-phone-menu { max-height: 70dvh; overflow-y: auto; }
+.site-cursor { display: inline-block; width: calc(var(--lcd-px) * 7); }
 
-.showcase-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: calc(var(--lcd-px) * 8);
-  padding: calc(var(--lcd-px) * 6);
-}
+/* ---- Home ---- */
+.site-hero { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 16); padding: calc(var(--lcd-px) * 20) 0 calc(var(--lcd-px) * 16); }
+.site-hero__copy { flex: 1 1 calc(var(--lcd-px) * 200); min-width: 0; }
+.site-install { max-width: calc(var(--lcd-px) * 200); }
+.site-device { flex: none; background-color: var(--lcd-on); color: var(--lcd-bg); padding: calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 4); display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 3); max-width: 100%; }
+.site-device__label { display: flex; justify-content: space-between; gap: calc(var(--lcd-px) * 4); }
+.site-device__led { width: calc(var(--lcd-px) * 3); height: calc(var(--lcd-px) * 3); background-color: var(--lcd-bg); display: inline-block; }
+.site-device__screen { padding: calc(var(--lcd-px) * 2); }
+.site-section { padding: calc(var(--lcd-px) * 16) 0; display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 8); }
+.site-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: calc(var(--lcd-px) * 4); }
+.site-grid { display: grid; gap: calc(var(--lcd-px) * 8); }
+.site-grid-5 { grid-template-columns: repeat(auto-fill, minmax(calc(var(--lcd-px) * 76), 1fr)); gap: calc(var(--lcd-px) * 6); }
+.site-grid-4 { grid-template-columns: repeat(auto-fill, minmax(calc(var(--lcd-px) * 96), 1fr)); }
+.site-theme-card { font: inherit; color: inherit; text-align: left; padding: 0; display: flex; flex-direction: column; width: 100%; }
+.site-theme-card__screen { display: block; height: calc(var(--lcd-px) * 30); }
+.site-theme-card__inner { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; height: 100%; padding: calc(var(--lcd-px) * 3); }
+.site-theme-card__inner > .site-spread { width: 100%; }
+.site-theme-card__foot { display: flex; justify-content: space-between; padding: 0 calc(var(--lcd-px) * 3); border-top: var(--lcd-px) solid var(--lcd-on); }
+.site-gallery-card { display: flex; flex-direction: column; }
+.site-gallery-card__stage { display: block; height: calc(var(--lcd-px) * 44); border-bottom: var(--lcd-px) solid var(--lcd-on); overflow: hidden; }
+.site-gallery-card__inner { display: grid; place-items: center; min-height: calc(var(--lcd-px) * 44); padding: calc(var(--lcd-px) * 6); }
+.site-gallery-card__name { display: flex; justify-content: space-between; gap: calc(var(--lcd-px) * 3); padding: 0 calc(var(--lcd-px) * 3); }
+.site-static-menu { position: static; }
+.site-foot { padding-top: calc(var(--lcd-px) * 8); padding-bottom: calc(var(--lcd-px) * 12); display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 6); }
 
-.showcase-nav {
-  flex: 1 1 calc(var(--lcd-px) * 100);
-  max-width: 100%;
-  border: var(--lcd-px) solid var(--lcd-on);
-  padding: var(--lcd-px) 0;
-}
-
-.showcase-article {
-  flex: 999 1 calc(var(--lcd-px) * 180);
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--lcd-px) * 6);
-}
-
-.showcase-demo {
-  border: var(--lcd-px) dashed var(--lcd-mid);
+/* ---- Docs ---- */
+.site-docs {
+  display: grid;
+  grid-template-columns: calc(var(--lcd-px) * 100) minmax(0, 1fr) calc(var(--lcd-px) * 60);
+  gap: calc(var(--lcd-px) * 10);
   padding: calc(var(--lcd-px) * 8);
-  min-width: 0;
+  align-items: start;
+}
+.site-docs__side,
+.site-docs__rail { position: sticky; top: calc(var(--lcd-px) * 16); display: flex; flex-direction: column; }
+.site-docs__side { gap: calc(var(--lcd-px) * 6); max-height: calc(100dvh - var(--lcd-px) * 24); overflow-y: auto; }
+.site-docs__rail { gap: calc(var(--lcd-px) * 2); }
+.site-docs__group { padding: 0 calc(var(--lcd-px) * 3); color: var(--lcd-mid); }
+.site-docs__main { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 10); min-width: 0; }
+.site-rail-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-left: var(--lcd-px) solid var(--lcd-ghost-cell);
+  padding: 0 0 0 calc(var(--lcd-px) * 4);
+  text-align: left;
+  cursor: pointer;
+}
+.site-rail-link:hover { border-left: calc(var(--lcd-px) * 2) solid var(--lcd-on); }
+.site-frame { gap: 0; border: var(--lcd-px) solid var(--lcd-on); }
+.site-frame__toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--lcd-px) * 4); padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 3); border-bottom: var(--lcd-px) solid var(--lcd-on); }
+.site-frame__tabs { border-bottom: none; }
+.site-frame__stage { padding: calc(var(--lcd-px) * 10) calc(var(--lcd-px) * 8); }
+.site-frame__code { border: none; }
+.site-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--lcd-px) * 8); }
+.site-pager__next { text-align: right; }
+.site-pager__next .lcd-card__body { align-items: flex-end; }
+
+/* ---- Narrow screens ---- */
+@media (max-width: 1100px) {
+  .site-docs { grid-template-columns: calc(var(--lcd-px) * 100) minmax(0, 1fr); }
+  .site-docs__rail { display: none; }
+}
+
+@media (max-width: 760px) {
+  .site-nav .lcd-menubar__links,
+  .site-desktop-only { display: none; }
+  .site-nav .site-phone-only { display: inline-flex; }
+  .site-docs { grid-template-columns: minmax(0, 1fr); padding: calc(var(--lcd-px) * 5); }
+  .site-docs__side { display: none; }
+  .site-wrap { padding: 0 calc(var(--lcd-px) * 5); }
+  .site-big { font-size: calc(var(--lcd-px) * 16); line-height: calc(var(--lcd-px) * 18); }
+  .site-frame__stage { padding: calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 4); }
 }
 
 /* ---- Helpers used by the examples ---- */
@@ -69,9 +133,4 @@ body {
   min-width: 160px;
   min-height: 160px;
   border: var(--lcd-px) solid var(--lcd-on);
-}
-
-/* Phones: the component list would fill the first screen. */
-@media (max-width: 700px) {
-  .showcase-nav { max-height: calc(var(--lcd-px) * 64); overflow-y: auto; }
 }

@@ -94,3 +94,42 @@ export function ListItem({ isCurrent = false, className, ...props }: ListItemPro
     </li>
   )
 }
+
+export interface NavBarProps extends Omit<ComponentProps<"nav">, "children"> {
+  /** Left: logo / site name (usually a NavBrand). */
+  brand?: ReactNode
+  /** Middle: NavLinks. Hide them on phones with your own CSS if needed. */
+  children?: ReactNode
+  /** Right: actions (theme switch, account, a menu button). */
+  end?: ReactNode
+  /** Stick to the top while the page scrolls. Default true. */
+  sticky?: boolean
+  label?: string
+}
+
+/**
+ * Site navigation in the menubar look. Same three slots on every page
+ * (brand, links, end), so the bar never shifts between pages.
+ */
+export function NavBar({ brand, children, end, sticky = true, label = "Main", className, ...props }: NavBarProps): ReactElement {
+  return (
+    <nav aria-label={label} className={cn("lcd-menubar", className)} data-sticky={sticky || undefined} {...props}>
+      {brand}
+      {children && <div className="lcd-menubar__links">{children}</div>}
+      {end && <div className="lcd-menubar__end">{end}</div>}
+    </nav>
+  )
+}
+
+export function NavBrand({ className, ...props }: ComponentProps<"a">): ReactElement {
+  return <a className={cn("lcd-menubar__brand", className)} {...props} />
+}
+
+export interface NavLinkProps extends ComponentProps<"a"> {
+  /** The current page: drawn inverted, aria-current="page". */
+  isCurrent?: boolean
+}
+
+export function NavLink({ isCurrent = false, className, ...props }: NavLinkProps): ReactElement {
+  return <a className={cn("lcd-menubar__trigger", className)} aria-current={isCurrent ? "page" : undefined} {...props} />
+}

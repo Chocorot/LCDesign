@@ -9,7 +9,7 @@ export default function NavigationExample(): ReactElement {
   const [current, setCurrent] = useState<string>("Display")
   return (
     <div className="demo-stack">
-      <Breadcrumb items={[{ label: "Home", href: "#navigation" }, { label: "Servers", href: "#navigation" }, { label: "mc-01" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "#/docs/navigation" }, { label: "Servers", href: "#/docs/navigation" }, { label: "mc-01" }]} />
       <Pagination page={page} pageCount={9} onPageChange={setPage} />
       <List aria-label="Settings">
         {menuItems.map((item) => (

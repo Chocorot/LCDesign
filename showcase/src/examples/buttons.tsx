@@ -29,7 +29,7 @@ export default function ButtonsExample(): ReactElement {
         <Button square>Month</Button>
       </ButtonGroup>
       <Button asChild>
-        <a href="#buttons">A link styled as a button</a>
+        <a href="#/docs/buttons">A link styled as a button</a>
       </Button>
     </div>
   )
