@@ -18,7 +18,7 @@ import {
   Window,
   lcdThemes,
 } from "@chocorot/lcdesign"
-import { docsHref, githubHref } from "../routes"
+import { docsHref, githubHref, npmHref, packageVersion } from "../routes"
 import type { SiteSettings } from "../settings"
 
 const quickStart = `import { LCDProvider, LCDScreen, Button } from "@chocorot/lcdesign"
@@ -86,7 +86,7 @@ function Hero({ settings }: { settings: SiteSettings }): ReactElement {
   return (
     <section className="site-hero">
       <div className="site-hero__copy site-stack">
-        <span className="lcd-muted">v0.1 · React 19 · two colours · zero blur</span>
+        <span className="lcd-muted">v{packageVersion} · React 19 · two colours · zero blur</span>
         <h1 className="site-big">A UI kit that looks like an LCD.</h1>
         <p className="site-lead">
           STN panels, handheld screens and the 1-bit Mac, as React components. Pick two colours, drop in a screen, every
@@ -328,10 +328,11 @@ export function HomePage({ settings }: { settings: SiteSettings }): ReactElement
           <span className="site-row">
             <a href={docsHref("install")}>Docs</a>
             <a href={githubHref}>GitHub</a>
+            <a href={npmHref}>npm</a>
             <a href="https://www.chocorot.net">chocorot.net</a>
           </span>
         </div>
-        <span className="lcd-muted">Made by Chocorot. Type: Monocraft (OFL 1.1).</span>
+        <span className="lcd-muted">Made by Chocorot. Code: MIT. Type: Monocraft (OFL 1.1).</span>
       </footer>
     </>
   )

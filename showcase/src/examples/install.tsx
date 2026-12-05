@@ -17,8 +17,7 @@ export function App() {
 export default function InstallExample(): ReactElement {
   return (
     <div className="demo-stack">
-      <Text>1. Point the @chocorot scope at GitHub Packages, then install.</Text>
-      <CodeBlock code={"@chocorot:registry=https://npm.pkg.github.com"} title=".npmrc" showLineNumbers={false} />
+      <Text>1. Install from npm. React 19 is a peer dependency.</Text>
       <CodeBlock code="npm i @chocorot/lcdesign radix-ui" title="terminal" showLineNumbers={false} />
       <Text>2. Import the CSS once and wrap the app.</Text>
       <CodeBlock code={setup} title="app.tsx" highlightLines={[6, 7, 8, 9, 10]} />
