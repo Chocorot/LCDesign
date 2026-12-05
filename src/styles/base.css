@@ -122,6 +122,13 @@
   background: var(--lcd-bg);
 }
 
+/* Nested screen: flattened into the outer one. The outer ::after glass
+ * already covers it (z-index 100), so a second dot grid would darken the
+ * gaps twice and add a full-size paint layer per screen. Pure CSS, so it is
+ * right on the first frame too. Under a grid-off screen it is flat as well. */
+.lcd-screen .lcd-screen::after { content: none; }
+.lcd-screen[data-lcd-grid="off"] .lcd-screen { background: var(--lcd-bg); }
+
 .lcd-screen[data-lcd-grid="off"]::after {
   content: none;
 }

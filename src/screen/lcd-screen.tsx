@@ -91,12 +91,22 @@ function screenStyle(props: LCDScreenProps, pixelSize: number | undefined): CSSP
 
 /**
  * The LCD panel: a pixel grid with ghost pixels and a dot grid. Components
- * inside it are drawn in its pixels (they read --lcd-px).
+ * inside it are drawn in its pixels (they read --lcd-px). A screen inside
+ * another screen is flattened into it: one glass on top (the outer dot grid),
+ * no second grid layer, no measuring, and no theme-switch work unless it sets
+ * its own theme, colours or mode.
  */
 export function LCDScreen(props: LCDScreenProps): ReactElement {
   const inherited = useLCD()
   const [screenElement, setScreenElement] = useState<HTMLDivElement | null>(null)
-  const measured = useElementResolution(props.grid === "auto" || props.grid === undefined ? screenElement : null)
+  // Nested in another screen: flattened into it. The outer glass (dot grid)
+  // covers it, so it needs no grid of its own and nothing to measure for one.
+  const isNested = inherited.screen !== null
+  const needsMeasure = !isNested && (props.grid === "auto" || props.grid === undefined)
+  const measured = useElementResolution(needsMeasure ? screenElement : null)
+  // Only a screen that sets its own theme, colours or mode switches on its own;
+  // otherwise the provider or outer screen freezes transitions for it.
+  const hasOwnTheme = props.theme !== undefined || props.colors !== undefined || props.mode !== undefined
 
   const themeId = props.colors ? null : (props.theme ?? inherited.theme)
   const mode = props.mode ?? inherited.mode
@@ -104,7 +114,7 @@ export function LCDScreen(props: LCDScreenProps): ReactElement {
   const fit = fitMode(props)
   const size = props.size ?? "fixed"
   const grid = resolveGrid(props.grid ?? "auto", pixelSize ?? measured?.pixelSize)
-  useInstantThemeSwitch(screenElement, themeKeyOf(themeId, props.colors), mode)
+  useInstantThemeSwitch(hasOwnTheme ? screenElement : null, themeKeyOf(themeId, props.colors), mode)
 
   const contextValue = useMemo<LCDContextValue>(
     () => ({ theme: themeId, mode, portalContainer: screenElement, screen: screenElement }),
@@ -120,7 +130,8 @@ export function LCDScreen(props: LCDScreenProps): ReactElement {
       aria-label={props.label}
       className={cn("lcd-root lcd-screen", props.className)}
       data-lcd-size={size}
-      data-lcd-grid={grid}
+      data-lcd-grid={isNested ? undefined : grid}
+      data-lcd-nested={isNested || undefined}
       data-lcd-response={responseAttribute}
       {...themeAttributes(themeId, mode)}
       style={screenStyle(props, pixelSize)}

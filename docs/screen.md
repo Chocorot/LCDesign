@@ -30,6 +30,13 @@ The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components insi
 - `grid="on" | "off"`, `gridStrength` (0-100, default 22).
 - The grid sits above everything in the screen (z-index 100), overlays included: it is part of the glass.
 
+### Nested screens (flattened)
+A screen inside another screen (a handheld on an LCD-look site, a themed preview card) is drawn on the outer screen's glass, not with a second glass of its own:
+- No own dot grid: `.lcd-screen .lcd-screen::after { content: none }`. The outer grid (z-index 100) already covers it; a second one darkened the gaps twice and added a full-size paint layer per screen (measured 2026-12-05: 14 of 14 nested screens on the showcase home drew their own grid, now 0). Under a grid-off outer screen the inner one is flat too, so the outer `grid` decides for everything inside. CSS only, so it is right on the first frame.
+- Its own `grid` prop is ignored while nested (no `data-lcd-grid`, `data-lcd-nested` instead), and it does not measure itself for `grid="auto"` (no ResizeObserver).
+- Theme-switch work (`.lcd-switching` freeze, the OS dark-mode listener) runs only in screens that set their own `theme`, `colors` or `mode`; others are covered by the provider or outer screen (showcase home: 13 dark-mode listeners down to 3). Switching still runs 0 transitions.
+- It keeps its own ghost pixels, theme, `--lcd-px` and portal target (a dialog in a fixed inner screen stays inside it).
+
 ### SSR with a saved theme
 `suppressHydrationWarning` on `LCDScreen` (and on `LCDProvider`, which spreads it to its div) is for apps whose pre-paint script rewrites `data-lcd-theme` / `data-lcd-mode` before hydration; see `consuming.md`, Next.js.
 
