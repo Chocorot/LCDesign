@@ -17,6 +17,7 @@ const lcdScreenShared: readonly PropRow[] = [
   { name: "grid", type: '"auto" | "on" | "off"', defaultValue: '"auto"', description: "Dot grid; auto = on at 3+ real px per pixel." },
   { name: "gridStrength", type: "number", defaultValue: "22", description: "Gap strength over lit pixels, 0-100." },
   { name: "label", type: "string", defaultValue: "-", description: "Accessible name of the screen region." },
+  { name: "suppressHydrationWarning", type: "boolean", defaultValue: "false", description: "SSR: a pre-paint script rewrites the theme attributes." },
 ]
 
 export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
@@ -92,11 +93,21 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
       props: [
         { name: "label", type: "ReactNode", defaultValue: "-", description: "Text next to the control." },
         { name: "indeterminate", type: "boolean", defaultValue: "false", description: "Checkbox only." },
+        { name: "mark", type: '"fill" | "check" | "cross"', defaultValue: '"fill"', description: "Checkbox only: inner square, tick, or Mac-style X." },
         { name: "...", type: "native input props", defaultValue: "-", description: "Use defaultChecked unless you control it." },
       ],
     },
   ],
   slider: [
+    {
+      component: "Slider",
+      props: [
+        { name: "variant", type: '"fader" | "fill" | "segments"', defaultValue: '"fader"', description: "Track style: plain line, filled up to the knob, or lit blocks." },
+        { name: "thumb", type: '"fader" | "block" | "bar" | "round" | "none"', defaultValue: "per variant", description: "Knob shape (fader / block / none by variant)." },
+        { name: "--lcd-slider-thumb-w / -h", type: "CSS var, LCD px", defaultValue: "by thumb", description: "Custom knob size via style or class." },
+        { name: "...", type: "native range props", defaultValue: "-", description: "min, max, step, value / defaultValue." },
+      ],
+    },
     {
       component: "NumberStepper",
       props: [

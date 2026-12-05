@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import type { ComponentProps, ReactElement, ReactNode } from "react"
+import { PixelIcon } from "../icons/pixel-icon"
 import { cn } from "../lib/cn"
 
 interface ChoiceProps extends Omit<ComponentProps<"input">, "type"> {
@@ -15,18 +16,30 @@ function ChoiceLabel({ label, className, children }: { label?: ReactNode; classN
   )
 }
 
+/** fill = solid inner square; check = tick; cross = X (classic Mac). */
+export type CheckboxMark = "fill" | "check" | "cross"
+
 export interface CheckboxProps extends ChoiceProps {
   indeterminate?: boolean
+  /** What a checked box shows. Default "fill". */
+  mark?: CheckboxMark
 }
 
-export function Checkbox({ label, className, indeterminate = false, ...props }: CheckboxProps): ReactElement {
+export function Checkbox({ label, className, indeterminate = false, mark = "fill", ...props }: CheckboxProps): ReactElement {
   const inputRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     if (inputRef.current) inputRef.current.indeterminate = indeterminate
   }, [indeterminate])
   return (
     <ChoiceLabel label={label} className={className}>
-      <input ref={inputRef} type="checkbox" className="lcd-check" {...props} />
+      {mark === "fill" ? (
+        <input ref={inputRef} type="checkbox" className="lcd-check" {...props} />
+      ) : (
+        <span className="lcd-check-box">
+          <input ref={inputRef} type="checkbox" className="lcd-check" data-mark={mark} {...props} />
+          <PixelIcon name={mark === "check" ? "check" : "close"} className="lcd-check__mark" />
+        </span>
+      )}
     </ChoiceLabel>
   )
 }
