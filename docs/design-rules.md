@@ -34,3 +34,4 @@ Monocraft.
 - Icon-only buttons need a label (`IconButton` requires one).
 - Touch targets: on `pointer: coarse` menu and list rows and menubar / NavBar items grow to 22 LCD px (44 CSS px on a phone, the usual finger minimum); 32 CSS px was still too small to hit on the site's phone nav. Desktop keeps 10-16 LCD px. Menus cap at Radix's available height and scroll, so a long menu with tall rows stays on screen.
 - `size="flow"` screens use `overflow: clip`, not `hidden`: hidden makes the screen a scroll container, and a sticky NavBar inside then sticks to the screen and scrolls away with the page.
+- Nested screens are flattened into the outer one (one glass, one grid; see `screen.md`). Don't give a nested screen its own grid layer or measuring.
