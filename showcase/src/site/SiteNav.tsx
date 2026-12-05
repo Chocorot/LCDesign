@@ -17,7 +17,7 @@ import {
 import { docPages, groupOrder } from "../catalog"
 import { docsHref, githubHref, homeHref } from "../routes"
 import type { Route } from "../routes"
-import { modeChoices, pixelSizeChoices } from "../settings"
+import { lookChoices, modeChoices, pixelSizeChoices } from "../settings"
 import type { SiteSettings } from "../settings"
 
 function go(href: string): void {
@@ -48,6 +48,18 @@ function ResolutionBadge(): ReactElement | null {
   )
 }
 
+function LookItems({ settings }: { settings: SiteSettings }): ReactElement {
+  return (
+    <>
+      {lookChoices.map((choice) => (
+        <ChoiceItem key={choice.id} isCurrent={choice.id === settings.look} onSelect={() => settings.setLook(choice.id)}>
+          {choice.label}
+        </ChoiceItem>
+      ))}
+    </>
+  )
+}
+
 function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
   return (
     <DropdownMenu>
@@ -55,6 +67,9 @@ function DisplayMenu({ settings }: { settings: SiteSettings }): ReactElement {
         Display <PixelIcon name="caret-down" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
+        <DropdownMenuLabel>Look</DropdownMenuLabel>
+        <LookItems settings={settings} />
+        <DropdownMenuSeparator />
         <DropdownMenuLabel>Theme</DropdownMenuLabel>
         {lcdThemes.map((theme) => (
           <ChoiceItem key={theme.id} isCurrent={theme.id === settings.theme} onSelect={() => settings.setTheme(theme.id)}>
@@ -98,6 +113,9 @@ function PhoneMenu({ route, settings }: SiteNavProps): ReactElement {
             GitHub
           </span>
         </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Look</DropdownMenuLabel>
+        <LookItems settings={settings} />
         <DropdownMenuSeparator />
         <DropdownMenuLabel>Theme</DropdownMenuLabel>
         {lcdThemes.map((theme) => (
