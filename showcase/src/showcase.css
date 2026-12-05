@@ -10,6 +10,8 @@ body {
   display: grid;
 }
 
+.site-plain { min-width: 0; }
+
 /* ---- Layout helpers ---- */
 .site-wrap { max-width: calc(var(--lcd-px) * 440); margin: 0 auto; padding: 0 calc(var(--lcd-px) * 8); }
 .site-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 6); }

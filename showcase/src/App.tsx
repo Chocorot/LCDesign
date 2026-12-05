@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react"
 import type { ReactElement } from "react"
 import { LcdProvider, LcdScreen, Toaster } from "@chocorot/lcdesign"
-import type { LcdMode, LcdThemeId } from "@chocorot/lcdesign"
 import { findDocPage } from "./catalog"
 import { parseRoute } from "./routes"
-import type { PixelSizeChoice, SiteSettings } from "./settings"
+import { loadSettings, saveSettings } from "./settings"
+import type { SiteSettings, StoredSettings } from "./settings"
 import { DocsPage } from "./site/DocsPage"
 import { HomePage } from "./site/HomePage"
 import { SiteNav } from "./site/SiteNav"
@@ -15,9 +15,7 @@ import { useMediaQuery } from "./use-media-query"
 const WIDE_SCREEN_QUERY = "(min-width: 900px)"
 
 export function App(): ReactElement {
-  const [theme, setTheme] = useState<LcdThemeId>("green")
-  const [mode, setMode] = useState<LcdMode>("system")
-  const [pixelSize, setPixelSize] = useState<PixelSizeChoice>("auto")
+  const [stored, setStored] = useState<StoredSettings>(loadSettings)
   const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)")
   const route = parseRoute(useHashRoute())
@@ -27,24 +25,38 @@ export function App(): ReactElement {
     window.scrollTo(0, 0)
   }, [routeKey])
 
+  useEffect(() => {
+    saveSettings(stored)
+  }, [stored])
+
+  const update = (change: Partial<StoredSettings>): void => setStored((previous) => ({ ...previous, ...change }))
   const settings: SiteSettings = {
-    theme,
-    mode,
-    isDark: mode === "dark" || (mode === "system" && prefersDark),
-    pixelSize,
-    setTheme,
-    setMode,
-    setPixelSize,
+    ...stored,
+    isDark: stored.mode === "dark" || (stored.mode === "system" && prefersDark),
+    setTheme: (theme) => update({ theme }),
+    setMode: (mode) => update({ mode }),
+    setPixelSize: (pixelSize) => update({ pixelSize }),
+    setLook: (look) => update({ look }),
   }
-  const resolvedPixelSize = pixelSize === "auto" ? (isWideScreen ? 3 : 2) : pixelSize
+  const resolvedPixelSize = stored.pixelSize === "auto" ? (isWideScreen ? 3 : 2) : stored.pixelSize
+
+  const site = (
+    <>
+      <SiteNav route={route} settings={settings} />
+      {route.page === "home" ? <HomePage settings={settings} /> : <DocsPage page={findDocPage(route.id)} siteLook={stored.look} />}
+      <Toaster />
+    </>
+  )
 
   return (
-    <LcdProvider theme={theme} mode={mode} className="site-root">
-      <LcdScreen size="flow" pixelSize={resolvedPixelSize} label="LCDesign">
-        <SiteNav route={route} settings={settings} />
-        {route.page === "home" ? <HomePage settings={settings} /> : <DocsPage page={findDocPage(route.id)} />}
-        <Toaster />
-      </LcdScreen>
+    <LcdProvider theme={stored.theme} mode={stored.mode} pixelSize={resolvedPixelSize} className="site-root">
+      {stored.look === "screen" ? (
+        <LcdScreen size="flow" pixelSize={resolvedPixelSize} label="LCDesign">
+          {site}
+        </LcdScreen>
+      ) : (
+        <div className="site-plain">{site}</div>
+      )}
     </LcdProvider>
   )
 }

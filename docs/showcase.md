@@ -4,7 +4,9 @@
 
 - `npm run dev` from the repo root.
 - It imports the package from `../src` through a Vite alias (`showcase/vite.config.ts`) and a tsconfig `paths` entry. The root package cannot be a workspace dependency of its own child, so there is no npm link.
-- The whole site is one `LcdScreen size="flow"` (pixel size 3 at 900px+ wide, else 2; Display menu overrides).
+- Two looks (Display > Look): **Plain** (default): components straight on the page, no dot grid. **LCD screen**: the whole site in one `LcdScreen size="flow"`. Pixel size: 3 at 900px+ wide, else 2, unless set in the Display menu.
+- Settings (look, theme, mode, pixel size) are saved in `localStorage` under `lcdesign-showcase:settings` (`showcase/src/settings.ts`). Every field is checked on load; bad JSON or unknown values fall back to the defaults, and blocked storage just means nothing is saved.
+- Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 
 ## Routes (hash)
 - `#/` home (`site/HomePage.tsx`): hero with a 160x144 device, theme cards, why, component gallery, quick start.
@@ -13,8 +15,8 @@
 
 ## Nav (`site/SiteNav.tsx`)
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:
-- Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (theme, mode, pixel size), Dark/Light, live resolution.
-- Phones (<760px): brand | Dark/Light, Menu (pages, theme, every docs page).
+- Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (look, theme, mode, pixel size), Dark/Light, live resolution (LCD screen look only).
+- Phones (<760px): brand | Dark/Light, Menu (pages, look, theme, every docs page).
 
 ## Adding a docs page
 1. Add `showcase/src/examples/<id>.tsx` (default export = the live demo; the file itself is shown on the Code tab via `?raw`).

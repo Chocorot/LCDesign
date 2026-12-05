@@ -26,6 +26,7 @@ import { docPages, groupOrder } from "../catalog"
 import type { DocPage } from "../catalog"
 import type { ComponentApi } from "../api"
 import { docsHref } from "../routes"
+import type { SiteLook } from "../settings"
 
 function go(id: string): void {
   window.location.hash = docsHref(id).slice(1)
@@ -65,8 +66,9 @@ function Sidebar({ current }: { current: DocPage }): ReactElement {
 }
 
 /** The example, live, in a screen or standalone, with its source on the Code tab. */
-function ExampleFrame({ page }: { page: DocPage }): ReactElement {
-  const [isInScreen, setIsInScreen] = useState<boolean>(true)
+function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook }): ReactElement {
+  // Starts in the site's look; the switch only changes this example.
+  const [isInScreen, setIsInScreen] = useState<boolean>(siteLook === "screen")
   const { Component } = page
   const preview = <Component />
   return (
@@ -186,7 +188,7 @@ function Rail({ sections }: { sections: readonly RailSection[] }): ReactElement 
   )
 }
 
-export function DocsPage({ page }: { page: DocPage }): ReactElement {
+export function DocsPage({ page, siteLook }: { page: DocPage; siteLook: SiteLook }): ReactElement {
   const sections: RailSection[] = [{ id: "example", label: "Example" }]
   if (page.api.length > 0) sections.push({ id: "props", label: "Props" })
   if (page.note) sections.push({ id: "notes", label: "Notes" })
@@ -207,8 +209,8 @@ export function DocsPage({ page }: { page: DocPage }): ReactElement {
             </div>
           )}
         </div>
-        {/* key: a new page starts on the Preview tab, in a screen */}
-        <ExampleFrame key={page.id} page={page} />
+        {/* key: a new page starts on the Preview tab, in the site's look */}
+        <ExampleFrame key={page.id} page={page} siteLook={siteLook} />
         {page.api.length > 0 && (
           <section id="props" className="site-stack">
             <Heading level={2}>Props</Heading>
