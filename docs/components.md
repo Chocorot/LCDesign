@@ -17,7 +17,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Window`, `TitleBar` | section | Striped Mac title bar, close box when `onClose` is set. |
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Radix Tabs | |
 | `DropdownMenu*` | Radix DropdownMenu | Item `shortcut`. Content portals into the current screen. |
-| `Menubar*` | Radix Menubar | App-style menus (File, Edit). For site links use `NavBar`. |
+| `Menubar*` | Radix Menubar | App-style menus (File, Edit). For site links use `NavBar`. `size` sm / md / lg = 10 / 16 / 20 px tall items (default md, the height of a md Button); finer with `--lcd-menubar-pad-y` / `-x` in LCD pixels. `variant` line (default) / box / inverted. |
 | `Collapse` | details/summary | Works without JS. Stack for an accordion. |
 | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogActions` | Radix Dialog | `title` required, optional `description`. |
 | `Tooltip` | Radix Tooltip | Needs `LCDProvider` (it mounts the Radix provider). |
@@ -28,7 +28,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Table` | table | Wrapped in a horizontal scroll box. |
 | `Breadcrumb`, `Pagination` | nav | Last breadcrumb is the current page. |
 | `List`, `ListItem` | ul / button | `isCurrent` = inverted with a `>` cursor. |
-| `NavBar`, `NavBrand`, `NavLink` | nav / a / Radix Slot | Site navigation in the menubar look: `brand`, links (children), `end` slots, sticky by default. `NavLink isCurrent` = inverted, `aria-current="page"`. `asChild` on `NavBrand` / `NavLink` wraps a router link (Next.js `Link`) instead of a bare `<a>`. Use the same three slots on every page. |
+| `NavBar`, `NavBrand`, `NavLink` | nav / a / Radix Slot | Site navigation in the menubar look: `brand`, links (children), `end` slots, sticky by default, same `size` and `variant` as `Menubar`. `NavLink isCurrent` = inverted, `aria-current="page"`. `asChild` on `NavBrand` / `NavLink` wraps a router link (Next.js `Link`) instead of a bare `<a>`. Use the same three slots on every page. |
 | `Avatar` | span / img | Image shown pixelated and two-tone; else initials. |
 | `LCDImage` | span + img / canvas / CSS mask | `mode` direct/color/mono. See below. |
 | `CodeBlock`, `Code` | figure/pre, code | Line numbers, `highlightLines` (inverted), copy button, `maxHeight` in LCD px. No syntax colours (two-colour rule). |

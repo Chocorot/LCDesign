@@ -54,8 +54,24 @@ export function DropdownMenuSeparator({ className, ...props }: ComponentProps<ty
 }
 
 /* ---- Menubar ---- */
-export function Menubar({ className, ...props }: ComponentProps<typeof MenubarPrimitive.Root>): ReactElement {
-  return <MenubarPrimitive.Root className={cn("lcd-menubar", className)} {...props} />
+/** Item spacing: sm = 10 px tall items, md = 16 (a md Button), lg = 20. */
+export type MenubarSize = "sm" | "md" | "lg"
+
+/** line = rule under the bar, box = framed with a drop shadow, inverted = ink bar. */
+export type MenubarVariant = "line" | "box" | "inverted"
+
+/** Shared by Menubar and NavBar. */
+export interface MenubarLookProps {
+  /** Default "md". Finer control: --lcd-menubar-pad-y / -x (LCD pixels). */
+  size?: MenubarSize
+  /** Default "line". */
+  variant?: MenubarVariant
+}
+
+export interface MenubarProps extends ComponentProps<typeof MenubarPrimitive.Root>, MenubarLookProps {}
+
+export function Menubar({ size = "md", variant = "line", className, ...props }: MenubarProps): ReactElement {
+  return <MenubarPrimitive.Root className={cn("lcd-menubar", className)} data-size={size} data-variant={variant} {...props} />
 }
 
 export const MenubarMenu = MenubarPrimitive.Menu

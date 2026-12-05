@@ -138,7 +138,16 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
       ],
     },
   ],
-  menubar: [{ component: "MenubarItem", props: [{ name: "shortcut", type: "ReactNode", defaultValue: "-", description: "Right-aligned hint." }] }],
+  menubar: [
+    {
+      component: "Menubar / NavBar",
+      props: [
+        { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Item height: 10, 16 or 20 LCD pixels. Finer: --lcd-menubar-pad-y / -x." },
+        { name: "variant", type: '"line" | "box" | "inverted"', defaultValue: '"line"', description: "Rule under the bar, framed with a shadow, or an ink bar." },
+      ],
+    },
+    { component: "MenubarItem", props: [{ name: "shortcut", type: "ReactNode", defaultValue: "-", description: "Right-aligned hint." }] },
+  ],
   tooltip: [
     {
       component: "Tooltip",

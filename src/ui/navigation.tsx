@@ -3,6 +3,7 @@ import { Slot } from "radix-ui"
 import { cn } from "../lib/cn"
 import { Button, ButtonGroup } from "./button"
 import { PixelIcon } from "../icons/pixel-icon"
+import type { MenubarLookProps } from "./menu"
 
 export interface BreadcrumbItem {
   label: ReactNode
@@ -96,7 +97,7 @@ export function ListItem({ isCurrent = false, className, ...props }: ListItemPro
   )
 }
 
-export interface NavBarProps extends Omit<ComponentProps<"nav">, "children"> {
+export interface NavBarProps extends Omit<ComponentProps<"nav">, "children">, MenubarLookProps {
   /** Left: logo / site name (usually a NavBrand). */
   brand?: ReactNode
   /** Middle: NavLinks. Hide them on phones with your own CSS if needed. */
@@ -112,9 +113,16 @@ export interface NavBarProps extends Omit<ComponentProps<"nav">, "children"> {
  * Site navigation in the menubar look. Same three slots on every page
  * (brand, links, end), so the bar never shifts between pages.
  */
-export function NavBar({ brand, children, end, sticky = true, label = "Main", className, ...props }: NavBarProps): ReactElement {
+export function NavBar({ brand, children, end, sticky = true, size = "md", variant = "line", label = "Main", className, ...props }: NavBarProps): ReactElement {
   return (
-    <nav aria-label={label} className={cn("lcd-menubar", className)} data-sticky={sticky || undefined} {...props}>
+    <nav
+      aria-label={label}
+      className={cn("lcd-menubar", className)}
+      data-sticky={sticky || undefined}
+      data-size={size}
+      data-variant={variant}
+      {...props}
+    >
       {brand}
       {children && <div className="lcd-menubar__links">{children}</div>}
       {end && <div className="lcd-menubar__end">{end}</div>}
