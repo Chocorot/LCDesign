@@ -1,10 +1,11 @@
 # Showcase
 
-`showcase/`: a Vite + React site, an npm workspace, not published. Design: the "Showcase site" page of the LCDesign canvas (claude.ai artifact), 2026-12-05.
+`showcase/`: a Vite + React site, an npm workspace, not published to npm (deployed to GitHub Pages, see Deploy). Design: the "Showcase site" page of the LCDesign canvas (claude.ai artifact), 2026-12-05.
 
 - `npm run dev` from the repo root.
 - It imports the package from `../src` through a Vite alias (`showcase/vite.config.ts`) and a tsconfig `paths` entry. The root package cannot be a workspace dependency of its own child, so there is no npm link.
 - Two looks (Display > Look): **Plain** (default): components straight on the page, no dot grid. **LCD screen**: the whole site in one `LCDScreen size="flow"`. Pixel size: 3 at 900px+ wide, else 2, unless set in the Display menu.
+- The home page shows the package version (`packageVersion` in `routes.ts`), injected from the root `package.json` by `define` in `vite.config.ts`, so it never needs a manual edit.
 - Settings (look, theme, mode, pixel size) are saved in `localStorage` under `lcdesign-showcase:settings` (`showcase/src/settings.ts`). Every field is checked on load; bad JSON or unknown values fall back to the defaults, and blocked storage just means nothing is saved.
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 

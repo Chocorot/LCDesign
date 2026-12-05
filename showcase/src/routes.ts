@@ -14,3 +14,7 @@ export function docsHref(id: string): string {
 }
 
 export const githubHref = "https://github.com/Chocorot/LCDesign"
+
+export const npmHref = "https://www.npmjs.com/package/@chocorot/lcdesign"
+
+export const packageVersion: string = __LCDESIGN_VERSION__
