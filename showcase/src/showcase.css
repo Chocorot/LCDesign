@@ -40,7 +40,6 @@ html[data-lcd-mode] {
 }
 .site-logo__glass { fill: var(--lcd-ghost-cell); }
 .site-logo__lit { fill: var(--lcd-on); }
-.site-nav .lcd-menubar__trigger { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
 .site-resolution { padding: 0 calc(var(--lcd-px) * 2); }
 .site-cursor { display: inline-block; width: calc(var(--lcd-px) * 7); }
 

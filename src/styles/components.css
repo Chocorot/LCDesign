@@ -386,6 +386,10 @@ textarea.lcd-input { resize: vertical; }
 .lcd-menubar[data-size="sm"] { --lcd-menubar-pad-y: 0; --lcd-menubar-pad-x: 4; }
 .lcd-menubar[data-size="lg"] { --lcd-menubar-pad-y: 5; --lcd-menubar-pad-x: 7; }
 .lcd-menubar__trigger {
+  /* Icons next to the text are centred on it (inline, they sat on the baseline). */
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lcd-px) * 2);
   font: inherit;
   color: inherit;
   background-color: transparent;
@@ -425,7 +429,7 @@ textarea.lcd-input { resize: vertical; }
 /* The open menu hangs below the bar: lift the bar over what follows (a later
  * positioned sibling painted over the panel). */
 .lcd-navbar:has(> .lcd-menubar > .lcd-navbar__menu[open]) { z-index: 45; }
-a.lcd-menubar__trigger { text-decoration: none; display: inline-block; }
+a.lcd-menubar__trigger { text-decoration: none; }
 .lcd-navbar__menu { display: none; }
 .lcd-menubar__end + .lcd-navbar__menu { margin-left: 0; }
 .lcd-navbar__menu > summary { list-style: none; display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
