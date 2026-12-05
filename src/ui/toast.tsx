@@ -41,7 +41,7 @@ export interface ToasterProps {
   closeLabel?: string
 }
 
-/** Bottom-right stack. Inside a fixed or fill LcdScreen it stays in the panel. */
+/** Bottom-right stack. Inside a fixed or fill LCDScreen it stays in the panel. */
 export function Toaster({ label = "Notifications", closeLabel = "Dismiss" }: ToasterProps): ReactElement {
   const items = useSyncExternalStore(subscribe, () => toastItems, () => emptyToasts)
   return (

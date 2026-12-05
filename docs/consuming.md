@@ -10,7 +10,7 @@ Source-only package (TS/TSX + CSS, no build). The app's bundler compiles it.
 Works as is:
 ```ts
 import "@chocorot/lcdesign/lcd.css"
-import { LcdProvider } from "@chocorot/lcdesign"
+import { LCDProvider } from "@chocorot/lcdesign"
 ```
 
 ## Fast first load

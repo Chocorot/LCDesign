@@ -12,7 +12,7 @@ import {
   NavLink,
   PixelIcon,
   lcdThemes,
-  useLcdResolution,
+  useLCDResolution,
 } from "@chocorot/lcdesign"
 import { docPages, groupOrder } from "../catalog"
 import { docsHref, githubHref, homeHref } from "../routes"
@@ -40,7 +40,7 @@ function ChoiceItem({ isCurrent, onSelect, children }: { isCurrent: boolean; onS
 }
 
 function ResolutionBadge(): ReactElement | null {
-  const resolution = useLcdResolution()
+  const resolution = useLCDResolution()
   if (!resolution) return null
   return (
     <Badge>

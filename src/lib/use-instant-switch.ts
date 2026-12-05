@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from "react"
-import type { LcdMode, LcdThemeColors } from "./themes"
+import type { LCDMode, LCDThemeColors } from "./themes"
 
 const SWITCHING_CLASS = "lcd-switching"
 const DARK_QUERY = "(prefers-color-scheme: dark)"
@@ -32,7 +32,7 @@ function freezeTransitions(element: HTMLElement): void {
  * element gets .lcd-switching for one frame. Runs in a layout effect, so the
  * class is on before the browser recalculates styles for the new theme.
  */
-export function useInstantThemeSwitch(element: HTMLElement | null, themeKey: string, mode: LcdMode): void {
+export function useInstantThemeSwitch(element: HTMLElement | null, themeKey: string, mode: LCDMode): void {
   const previousKey = useRef<string | null>(null)
   const key = `${themeKey}|${mode}`
 
@@ -53,7 +53,7 @@ export function useInstantThemeSwitch(element: HTMLElement | null, themeKey: str
 }
 
 /** Stable key for a theme: the built-in id, or the two custom colours. */
-export function themeKeyOf(theme: string | null, colors: LcdThemeColors | undefined): string {
+export function themeKeyOf(theme: string | null, colors: LCDThemeColors | undefined): string {
   if (colors) return `${colors.panel}/${colors.ink}`
   return theme ?? ""
 }

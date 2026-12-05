@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { cn } from "../lib/cn"
-import { useLcd } from "../lib/context"
+import { useLCD } from "../lib/context"
 
 export const Dialog = DialogPrimitive.Root
 export const DialogTrigger = DialogPrimitive.Trigger
@@ -16,10 +16,10 @@ export interface DialogContentProps extends Omit<ComponentProps<typeof DialogPri
 
 /**
  * A modal Mac window over a dithered scrim. Inside a fixed or fill
- * LcdScreen it stays inside the panel; elsewhere it covers the viewport.
+ * LCDScreen it stays inside the panel; elsewhere it covers the viewport.
  */
 export function DialogContent({ title, description, closeLabel = "Close", className, children, ...props }: DialogContentProps): ReactElement {
-  const { portalContainer } = useLcd()
+  const { portalContainer } = useLCD()
   return (
     <DialogPrimitive.Portal container={portalContainer}>
       <DialogPrimitive.Overlay className="lcd-dialog-overlay">

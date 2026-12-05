@@ -1,24 +1,24 @@
 import { createContext, useContext } from "react"
-import type { LcdMode, LcdThemeId } from "./themes"
+import type { LCDMode, LCDThemeId } from "./themes"
 
-export interface LcdContextValue {
+export interface LCDContextValue {
   /** Theme id, or null when custom colours are set. */
-  theme: LcdThemeId | null
-  mode: LcdMode
+  theme: LCDThemeId | null
+  mode: LCDMode
   /** Where overlays (dialog, menus, tooltip, toast) portal to. */
   portalContainer: HTMLElement | null
-  /** The nearest LcdScreen element, or null outside a screen. */
+  /** The nearest LCDScreen element, or null outside a screen. */
   screen: HTMLElement | null
 }
 
-export const LcdContext = createContext<LcdContextValue>({
+export const LCDContext = createContext<LCDContextValue>({
   theme: null,
   mode: "light",
   portalContainer: null,
   screen: null,
 })
 
-/** Theme, mode and portal target of the nearest LcdProvider or LcdScreen. */
-export function useLcd(): LcdContextValue {
-  return useContext(LcdContext)
+/** Theme, mode and portal target of the nearest LCDProvider or LCDScreen. */
+export function useLCD(): LCDContextValue {
+  return useContext(LCDContext)
 }

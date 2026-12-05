@@ -1,14 +1,14 @@
 import { lcdThemes } from "@chocorot/lcdesign"
-import type { LcdMode, LcdThemeId } from "@chocorot/lcdesign"
+import type { LCDMode, LCDThemeId } from "@chocorot/lcdesign"
 
 export type PixelSizeChoice = "auto" | 2 | 3 | 4
 
-/** plain = components straight on the page; screen = whole site in an LcdScreen. */
+/** plain = components straight on the page; screen = whole site in an LCDScreen. */
 export type SiteLook = "plain" | "screen"
 
 export interface StoredSettings {
-  theme: LcdThemeId
-  mode: LcdMode
+  theme: LCDThemeId
+  mode: LCDMode
   pixelSize: PixelSizeChoice
   look: SiteLook
 }
@@ -16,13 +16,13 @@ export interface StoredSettings {
 export interface SiteSettings extends StoredSettings {
   /** light or dark after resolving "system". */
   isDark: boolean
-  setTheme: (theme: LcdThemeId) => void
-  setMode: (mode: LcdMode) => void
+  setTheme: (theme: LCDThemeId) => void
+  setMode: (mode: LCDMode) => void
   setPixelSize: (pixelSize: PixelSizeChoice) => void
   setLook: (look: SiteLook) => void
 }
 
-export const modeChoices: readonly LcdMode[] = ["light", "dark", "system"]
+export const modeChoices: readonly LCDMode[] = ["light", "dark", "system"]
 export const pixelSizeChoices: readonly PixelSizeChoice[] = ["auto", 2, 3, 4]
 export const lookChoices: readonly { id: SiteLook; label: string }[] = [
   { id: "plain", label: "Plain" },

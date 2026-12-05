@@ -14,7 +14,7 @@ All in `src/styles/tokens.css`. Themes are repeated in `src/lib/themes.ts` (for 
 
 Decided 2026-12-05: green less yellow than the first prototype; dark mode = swap, not a separate palette; the old "blue dark" became Navy.
 
-Custom theme: `<LcdProvider colors={{ panel: "#f2d7ee", ink: "#5b1048" }}>` (or on an `LcdScreen`). Run it through the same contrast rule.
+Custom theme: `<LCDProvider colors={{ panel: "#f2d7ee", ink: "#5b1048" }}>` (or on an `LCDScreen`). Run it through the same contrast rule.
 
 ## Attributes
 - `data-lcd-theme="green|blue|navy|amber|mono"` sets `--lcd-panel`, `--lcd-ink`.

@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from "react"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
-import { useLcd } from "../lib/context"
+import { useLCD } from "../lib/context"
 
 export interface TooltipProps {
   content: ReactNode
@@ -9,9 +9,9 @@ export interface TooltipProps {
   side?: "top" | "right" | "bottom" | "left"
 }
 
-/** Inverted pixel label on hover or focus. Needs LcdProvider (it adds the Radix provider). */
+/** Inverted pixel label on hover or focus. Needs LCDProvider (it adds the Radix provider). */
 export function Tooltip({ content, children, side = "top" }: TooltipProps): ReactElement {
-  const { portalContainer } = useLcd()
+  const { portalContainer } = useLCD()
   return (
     <TooltipPrimitive.Root>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>

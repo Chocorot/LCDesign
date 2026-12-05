@@ -10,7 +10,7 @@ import {
   CodeBlock,
   Heading,
   Input,
-  LcdScreen,
+  LCDScreen,
   List,
   ListItem,
   Separator,
@@ -109,9 +109,9 @@ function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook })
       </div>
       <TabsContent value="preview">
         {isInScreen ? (
-          <LcdScreen size="flow" grid="on" contentClassName="site-frame__stage" label="Example in a screen">
+          <LCDScreen size="flow" grid="on" contentClassName="site-frame__stage" label="Example in a screen">
             {preview}
-          </LcdScreen>
+          </LCDScreen>
         ) : (
           <div className="site-frame__stage">{preview}</div>
         )}

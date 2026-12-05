@@ -124,6 +124,8 @@ html[data-lcd-mode] {
 
 /* ---- Helpers used by the examples ---- */
 .demo-stack { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 6); }
+.demo-figure { margin: 0; display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 2); }
+.demo-figure > figcaption { color: var(--lcd-mid); }
 .demo-stack-tight { display: flex; flex-direction: column; gap: calc(var(--lcd-px) * 2); }
 .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--lcd-px) * 4); }
 .demo-end { justify-content: flex-end; }

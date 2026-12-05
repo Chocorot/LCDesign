@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
-import { useLcd } from "./context"
+import { useLCD } from "./context"
 
-export interface LcdResolution {
+export interface LCDResolution {
   /** Screen width in LCD pixels. */
   cols: number
   /** Screen height in LCD pixels. */
@@ -11,7 +11,7 @@ export interface LcdResolution {
 }
 
 /** Read an element's resolved --lcd-px and size, in LCD pixels. */
-function measure(element: HTMLElement): LcdResolution | null {
+function measure(element: HTMLElement): LCDResolution | null {
   const pixelSize = parseFloat(getComputedStyle(element).getPropertyValue("--lcd-px"))
   if (!pixelSize) return null
   return {
@@ -21,14 +21,14 @@ function measure(element: HTMLElement): LcdResolution | null {
   }
 }
 
-function isSameResolution(a: LcdResolution | null, b: LcdResolution | null): boolean {
+function isSameResolution(a: LCDResolution | null, b: LCDResolution | null): boolean {
   if (a === null || b === null) return a === b
   return a.cols === b.cols && a.rows === b.rows && a.pixelSize === b.pixelSize
 }
 
 /** Live resolution of `element`; null until measured (and on the server). */
-export function useElementResolution(element: HTMLElement | null): LcdResolution | null {
-  const [resolution, setResolution] = useState<LcdResolution | null>(null)
+export function useElementResolution(element: HTMLElement | null): LCDResolution | null {
+  const [resolution, setResolution] = useState<LCDResolution | null>(null)
 
   useEffect(() => {
     if (!element) return
@@ -45,7 +45,7 @@ export function useElementResolution(element: HTMLElement | null): LcdResolution
   return resolution
 }
 
-/** Live resolution of the nearest LcdScreen (null outside a screen). */
-export function useLcdResolution(): LcdResolution | null {
-  return useElementResolution(useLcd().screen)
+/** Live resolution of the nearest LCDScreen (null outside a screen). */
+export function useLCDResolution(): LCDResolution | null {
+  return useElementResolution(useLCD().screen)
 }

@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from "react"
 import type { ReactElement } from "react"
-import { LcdProvider, LcdScreen, Toaster } from "@chocorot/lcdesign"
+import { LCDProvider, LCDScreen, Toaster } from "@chocorot/lcdesign"
 import { findDocPage } from "./catalog"
 import { parseRoute } from "./routes"
 import { loadSettings, saveSettings } from "./settings"
@@ -68,14 +68,14 @@ export function App(): ReactElement {
   )
 
   return (
-    <LcdProvider theme={stored.theme} mode={stored.mode} pixelSize={resolvedPixelSize} className="site-root">
+    <LCDProvider theme={stored.theme} mode={stored.mode} pixelSize={resolvedPixelSize} className="site-root">
       {stored.look === "screen" ? (
-        <LcdScreen size="flow" pixelSize={resolvedPixelSize} label="LCDesign">
+        <LCDScreen size="flow" pixelSize={resolvedPixelSize} label="LCDesign">
           {site}
-        </LcdScreen>
+        </LCDScreen>
       ) : (
         <div className="site-plain">{site}</div>
       )}
-    </LcdProvider>
+    </LCDProvider>
   )
 }

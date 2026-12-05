@@ -1,15 +1,15 @@
-# LcdProvider and LcdScreen
+# LCDProvider and LCDScreen
 
-## LcdProvider
+## LCDProvider
 Root of every LCD UI. Writes `data-lcd-theme`, `data-lcd-mode`, `--lcd-px` (default 2px) and is the portal target for overlays used outside a screen. Also mounts the Radix tooltip provider.
 
 ```tsx
-<LcdProvider theme="green" mode="system" pixelSize={2}>...</LcdProvider>
+<LCDProvider theme="green" mode="system" pixelSize={2}>...</LCDProvider>
 ```
 
 Components directly inside it are the **standalone** LCD look: LCD colours and borders, no dot grid.
 
-## LcdScreen
+## LCDScreen
 The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components inside draw in its pixels. Inherits theme and mode; can override either (`theme`, `mode`, `colors`).
 
 | size | Props | Resolution | Use |
@@ -34,6 +34,6 @@ The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components insi
 - Dialog and toast stay inside `fixed` and `fill` screens (`position: absolute`). In `flow` screens and outside screens they cover the viewport.
 - Menus and tooltips portal into the screen and are positioned against the viewport (they can overflow the panel).
 
-## useLcd / useLcdResolution
-- `useLcd()`: `{ theme, mode, portalContainer, screen }` of the nearest provider or screen.
-- `useLcdResolution()`: live `{ cols, rows, pixelSize }` of the nearest screen (ResizeObserver), null until measured.
+## useLCD / useLCDResolution
+- `useLCD()`: `{ theme, mode, portalContainer, screen }` of the nearest provider or screen.
+- `useLCDResolution()`: live `{ cols, rows, pixelSize }` of the nearest screen (ResizeObserver), null until measured.

@@ -7,23 +7,23 @@
  * fails if the two drift apart.
  */
 
-export interface LcdThemeColors {
+export interface LCDThemeColors {
   /** Background of an unlit panel in light mode. */
   panel: string
   /** Colour of a lit pixel in light mode. */
   ink: string
 }
 
-export interface LcdThemeDefinition extends LcdThemeColors {
-  id: LcdThemeId
+export interface LCDThemeDefinition extends LCDThemeColors {
+  id: LCDThemeId
   label: string
 }
 
-export type LcdThemeId = "green" | "blue" | "navy" | "amber" | "mono"
+export type LCDThemeId = "green" | "blue" | "navy" | "amber" | "mono"
 
-export type LcdMode = "light" | "dark" | "system"
+export type LCDMode = "light" | "dark" | "system"
 
-export const lcdThemes: readonly LcdThemeDefinition[] = [
+export const lcdThemes: readonly LCDThemeDefinition[] = [
   { id: "green", label: "Green", panel: "#a3c4a0", ink: "#0f2616" },
   { id: "blue", label: "Blue", panel: "#eef2ff", ink: "#2448d8" },
   { id: "navy", label: "Navy", panel: "#9fb4ff", ink: "#0c1434" },
@@ -31,4 +31,4 @@ export const lcdThemes: readonly LcdThemeDefinition[] = [
   { id: "mono", label: "Mono", panel: "#e9e6dc", ink: "#1b1b1b" },
 ]
 
-export const defaultLcdTheme: LcdThemeId = "green"
+export const defaultLCDTheme: LCDThemeId = "green"

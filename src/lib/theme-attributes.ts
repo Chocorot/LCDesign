@@ -1,19 +1,19 @@
 import type { CSSProperties } from "react"
-import type { LcdMode, LcdThemeColors, LcdThemeId } from "./themes"
+import type { LCDMode, LCDThemeColors, LCDThemeId } from "./themes"
 
-export interface LcdThemeAttributes {
-  "data-lcd-theme"?: LcdThemeId
-  "data-lcd-mode": LcdMode
+export interface LCDThemeAttributes {
+  "data-lcd-theme"?: LCDThemeId
+  "data-lcd-mode": LCDMode
 }
 
 /** The data attributes every themed root writes (tokens.css reads both). */
-export function themeAttributes(theme: LcdThemeId | null, mode: LcdMode): LcdThemeAttributes {
+export function themeAttributes(theme: LCDThemeId | null, mode: LCDMode): LCDThemeAttributes {
   if (theme === null) return { "data-lcd-mode": mode }
   return { "data-lcd-theme": theme, "data-lcd-mode": mode }
 }
 
 /** Inline custom properties for custom colours and pixel size. */
-export function themeStyle(colors: LcdThemeColors | undefined, pixelSize: number | undefined): CSSProperties {
+export function themeStyle(colors: LCDThemeColors | undefined, pixelSize: number | undefined): CSSProperties {
   const style: Record<string, string> = {}
   if (colors) {
     style["--lcd-panel"] = colors.panel

@@ -22,7 +22,7 @@ const lcdScreenShared: readonly PropRow[] = [
 export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
   themes: [
     {
-      component: "LcdProvider",
+      component: "LCDProvider",
       props: [
         { name: "theme", type: '"green" | "blue" | "navy" | "amber" | "mono"', defaultValue: '"green"', description: "Built-in theme." },
         { name: "colors", type: "{ panel: string; ink: string }", defaultValue: "-", description: "Custom two-colour theme." },
@@ -43,7 +43,7 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
   ],
   "screen-fixed": [
     {
-      component: "LcdScreen (fixed)",
+      component: "LCDScreen (fixed)",
       props: [
         { name: "width / height", type: "number", defaultValue: "-", description: "Resolution in LCD pixels." },
         { name: "scale", type: 'number | "fit" | "fit-width"', defaultValue: "inherited", description: "Real px per pixel, or the largest whole scale that fits." },
@@ -53,14 +53,14 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
   ],
   "screen-auto": [
     {
-      component: "LcdScreen (auto)",
+      component: "LCDScreen (auto)",
       props: [
         { name: "size", type: '"fill" | "flow"', defaultValue: "-", description: "fill = parent box; flow = full width, height from content." },
         { name: "pixelSize", type: "number", defaultValue: "inherited", description: "Real px per LCD pixel." },
         ...lcdScreenShared,
       ],
     },
-    { component: "useLcdResolution()", props: [{ name: "returns", type: "{ cols, rows, pixelSize } | null", defaultValue: "-", description: "Live size of the nearest screen." }] },
+    { component: "useLCDResolution()", props: [{ name: "returns", type: "{ cols, rows, pixelSize } | null", defaultValue: "-", description: "Live size of the nearest screen." }] },
   ],
   buttons: [
     {
@@ -188,6 +188,20 @@ export const apiByPage: Readonly<Record<string, readonly ComponentApi[]>> = {
       ],
     },
     { component: "Alert", props: [{ name: "variant", type: '"info" | "warning" | "error"', defaultValue: '"info"', description: "Border weight and icon, not colour." }] },
+  ],
+  image: [
+    {
+      component: "LCDImage",
+      props: [
+        { name: "src / alt", type: "string", defaultValue: "-", description: 'Image and its text. alt="" = decorative.' },
+        { name: "mode", type: '"direct" | "color" | "mono"', defaultValue: '"direct"', description: "direct: as is (screen pixels inside a screen). color / mono: a colour or two-colour LCD, everywhere." },
+        { name: "width", type: 'number | "fill"', defaultValue: "-", description: "LCD pixels, or the parent's width in whole LCD pixels." },
+        { name: "height / aspectRatio", type: "number", defaultValue: "-", description: "One of them; sizes the box before load (no layout shift)." },
+        { name: "fit", type: '"cover" | "contain"', defaultValue: '"cover"', description: "Like object-fit, in every mode." },
+        { name: "dither", type: '"atkinson" | "bayer" | "none"', defaultValue: '"atkinson"', description: "mono: how greys become ink and panel." },
+        { name: "threshold", type: "number", defaultValue: "0.5", description: "mono: brightness split 0-1; higher = more ink." },
+      ],
+    },
   ],
   typography: [
     { component: "Heading", props: [{ name: "level", type: "1 | 2 | 3", defaultValue: "1", description: "Double size / bold / muted." }] },

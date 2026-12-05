@@ -17,13 +17,14 @@ Monocraft.
 - Everything sits on the LCD pixel grid: sizes are whole multiples of `--lcd-px`.
 - Borders are 1 LCD pixel. Shadows are hard, 2 LCD pixels down-right, no blur.
 - Buttons lose their 4 corner pixels (`.lcd-corners`). The default button gets a second ring instead and stays square (clip-path would cut the ring off).
+- Pictures use `LCDImage`: `mono` (two colours, dithered) or `color` (colour LCD cells) look the same everywhere; `direct` is only a plain picture outside a screen. Never smooth-scale a picture inside a screen.
 - No smooth icons (lucide etc.). Use `PixelIcon` (7x7 bitmaps) or draw a new bitmap.
 - Text: Monocraft 8 LCD px on a 10 px line. Heading 1 is double size; heading 2 is bold; heading 3 is muted. No other sizes (non-integer scaling blurs the glyphs).
 
 ## Motion
 - Only one motion: **slow pixel response** (colour changes in 3 steps over 160 ms), plus the blinking spinner.
 - Slow response is only on controls that change state under the pointer (button, check, radio, tab, menu and list items, menubar trigger, close box, copy, collapse summary, interactive card), listed in `base.css`. Never put it on containers or text: inherited colour restarts every child's transition, so a theme change runs hundreds of them and text lags behind backgrounds (measured 2026-12-05: 465-607 transitions per switch).
-- Theme and mode changes are **instant and whole-panel**, like a real LCD. `LcdProvider` and `LcdScreen` add `.lcd-switching` (all transitions off) for one frame when theme, mode or colours change, or the OS flips dark mode under `mode="system"` (`src/lib/use-instant-switch.ts`). A new themed root must call `useInstantThemeSwitch` too.
+- Theme and mode changes are **instant and whole-panel**, like a real LCD. `LCDProvider` and `LCDScreen` add `.lcd-switching` (all transitions off) for one frame when theme, mode or colours change, or the OS flips dark mode under `mode="system"` (`src/lib/use-instant-switch.ts`). A new themed root must call `useInstantThemeSwitch` too.
 - Hover lift on interactive cards moves 1 LCD pixel; press moves 2. No easing curves, no springs.
 - `prefers-reduced-motion` turns all of it off. `response={false}` on a provider or screen turns it off locally.
 
