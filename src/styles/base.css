@@ -1,0 +1,204 @@
+/*
+ * Base layer: the LCD surface (font, colours, slow response, focus,
+ * scrollbars) and the LcdScreen panel (ghost pixels, dot grid, sizing).
+ * Read docs/screen.md before changing the screen rules.
+ */
+
+.lcd-root {
+  font-family: var(--lcd-font);
+  font-size: var(--lcd-text);
+  line-height: var(--lcd-line);
+  color: var(--lcd-on);
+  background-color: var(--lcd-bg);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  scrollbar-color: var(--lcd-on) var(--lcd-bg);
+}
+
+.lcd-root *,
+.lcd-root *::before,
+.lcd-root *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Slow pixel response ---- */
+.lcd-root,
+.lcd-root * {
+  transition:
+    background-color var(--lcd-response),
+    color var(--lcd-response),
+    border-color var(--lcd-response),
+    box-shadow var(--lcd-response),
+    translate var(--lcd-response);
+}
+
+[data-lcd-response="off"],
+[data-lcd-response="off"] * {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcd-root,
+  .lcd-root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- Focus, selection, scrollbars ---- */
+.lcd-root :focus-visible {
+  outline: var(--lcd-px) dashed var(--lcd-on);
+  outline-offset: var(--lcd-px);
+}
+
+.lcd-root ::selection {
+  background: var(--lcd-on);
+  color: var(--lcd-bg);
+}
+
+.lcd-root ::-webkit-scrollbar {
+  width: calc(var(--lcd-px) * 6);
+  height: calc(var(--lcd-px) * 6);
+  background: var(--lcd-bg);
+}
+
+.lcd-root ::-webkit-scrollbar-thumb {
+  background: var(--lcd-on);
+  border: var(--lcd-px) solid var(--lcd-bg);
+}
+
+.lcd-root ::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--lcd-ghost-cell) 0 25%, var(--lcd-bg) 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+}
+
+/* ---- LcdScreen ---- */
+.lcd-screen {
+  position: relative;
+  overflow: hidden;
+  /* Unlit "ghost" cells separated by panel-coloured gaps. */
+  background:
+    linear-gradient(90deg, var(--lcd-bg) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px),
+    linear-gradient(var(--lcd-bg) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px),
+    var(--lcd-ghost);
+}
+
+/* Dot grid over lit pixels too. */
+.lcd-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 100; /* above overlays: the grid is part of the glass */
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--lcd-grid) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px),
+    linear-gradient(var(--lcd-grid) 0 1px, transparent 1px) 0 0 / var(--lcd-px) var(--lcd-px);
+}
+
+.lcd-screen[data-lcd-grid="off"] {
+  background: var(--lcd-bg);
+}
+
+.lcd-screen[data-lcd-grid="off"]::after {
+  content: none;
+}
+
+.lcd-screen__content {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+
+/* fixed: cols x rows LCD pixels. --lcd-px comes from the scale prop or fit. */
+.lcd-screen[data-lcd-size="fixed"] {
+  width: calc(var(--lcd-px) * var(--lcd-cols));
+  height: calc(var(--lcd-px) * var(--lcd-rows));
+  flex: none;
+}
+
+/* fit wrappers: the screen measures its wrapper with container units and
+ * picks the largest whole-pixel scale. No JS, correct on first paint. */
+.lcd-screen-fit {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lcd-screen-fit[data-lcd-fit="width"] {
+  container-type: inline-size;
+  height: auto;
+}
+
+.lcd-screen-fit > .lcd-screen {
+  --lcd-px: max(1px, round(down, min(100cqw / var(--lcd-cols), 100cqh / var(--lcd-rows)), 1px));
+}
+
+.lcd-screen-fit[data-lcd-fit="width"] > .lcd-screen {
+  --lcd-px: max(1px, round(down, 100cqw / var(--lcd-cols), 1px));
+}
+
+/* fill: as many whole pixels as fit the parent (parent needs a height). */
+.lcd-screen[data-lcd-size="fill"] {
+  width: 100%;
+  height: 100%;
+  width: round(down, 100%, var(--lcd-px));
+  height: round(down, 100%, var(--lcd-px));
+}
+
+/* flow: whole-pixel width, height follows content (a full-site page). */
+.lcd-screen[data-lcd-size="flow"] {
+  width: 100%;
+  width: round(down, 100%, var(--lcd-px));
+  min-height: 100%;
+}
+
+.lcd-screen[data-lcd-size="flow"] > .lcd-screen__content {
+  position: relative;
+  inset: auto;
+  overflow: visible;
+}
+
+/* ---- Pixel helpers ---- */
+
+/* Corner pixels removed: the classic Mac rounded button. */
+.lcd-corners {
+  clip-path: polygon(
+    var(--lcd-px) 0, calc(100% - var(--lcd-px)) 0,
+    calc(100% - var(--lcd-px)) var(--lcd-px), 100% var(--lcd-px),
+    100% calc(100% - var(--lcd-px)), calc(100% - var(--lcd-px)) calc(100% - var(--lcd-px)),
+    calc(100% - var(--lcd-px)) 100%, var(--lcd-px) 100%,
+    var(--lcd-px) calc(100% - var(--lcd-px)), 0 calc(100% - var(--lcd-px)),
+    0 var(--lcd-px), var(--lcd-px) var(--lcd-px)
+  );
+}
+
+.lcd-dither {
+  background: repeating-conic-gradient(var(--lcd-on) 0 25%, transparent 0 50%) 0 0 / calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 2);
+}
+
+.lcd-invert {
+  background-color: var(--lcd-on);
+  color: var(--lcd-bg);
+}
+
+.lcd-muted {
+  color: var(--lcd-mid);
+}
+
+.lcd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lcd-pixel-icon {
+  display: inline-block;
+  flex: none;
+  shape-rendering: crispEdges;
+  fill: currentColor;
+}

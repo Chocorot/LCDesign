@@ -1,0 +1,54 @@
+{
+  "name": "@chocorot/lcdesign",
+  "version": "0.1.0",
+  "description": "LCD / STN panel UI kit for React: two-colour themes, pixel-grid screens, Mac-style 1-bit components.",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chocorot/LCDesign.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "files": [
+    "src",
+    "docs"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./lcd.css": "./src/styles/lcd.css",
+    "./themes": "./src/lib/themes.ts"
+  },
+  "workspaces": [
+    "showcase"
+  ],
+  "scripts": {
+    "contrast": "node scripts/contrast.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run contrast && npm test && npm run typecheck",
+    "dev": "npm run dev -w showcase",
+    "build:showcase": "npm run build -w showcase"
+  },
+  "peerDependencies": {
+    "radix-ui": "^1.8.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.65.1",
+    "radix-ui": "^1.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3"
+  }
+}
