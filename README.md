@@ -13,7 +13,8 @@ Monocraft type.
 - **Components:** buttons, inputs, select, checkbox, radio, switch, slider,
   stepper, tabs, dropdown, menubar, collapse, cards, window, dialog, tooltip,
   toast, alert, progress, spinner, skeleton, badge, tag, kbd, table,
-  breadcrumb, pagination, list, avatar, separator, code block, pixel icons.
+  breadcrumb, pagination, list, nav bar, avatar, separator, code block, pixel
+  icons.
 
 ```tsx
 import { LcdProvider, LcdScreen, Button } from "@chocorot/lcdesign"
@@ -30,10 +31,10 @@ import "@chocorot/lcdesign/lcd.css"
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Showcase site with every component and its code (Vite). |
+| `npm run dev` | Showcase site: home page plus a docs page per component, with live demo, code and props (Vite). |
 | `npm run check` | Contrast of every theme, tests, typecheck. Must stay green. |
 | `npm run build:showcase` | Production build of the showcase into `showcase/dist`. |
-| `node scripts/screenshots.mjs <dir> [hash ...]` | Screenshots of the built showcase, light + dark, desktop + phone. |
+| `node scripts/screenshots.mjs <dir> [route ...]` | Screenshots of the built showcase, light + dark, desktop + phone. |
 
 Docs: [`docs/README.md`](docs/README.md). Rules first: [`docs/design-rules.md`](docs/design-rules.md).
 

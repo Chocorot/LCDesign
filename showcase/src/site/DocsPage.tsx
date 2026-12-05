@@ -1,0 +1,232 @@
+import { useState } from "react"
+import type { ReactElement } from "react"
+import {
+  Alert,
+  Breadcrumb,
+  Button,
+  ButtonGroup,
+  Card,
+  CardBody,
+  CodeBlock,
+  Heading,
+  Input,
+  LcdScreen,
+  List,
+  ListItem,
+  Separator,
+  Table,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  Tag,
+  Text,
+} from "@chocorot/lcdesign"
+import { docPages, groupOrder } from "../catalog"
+import type { DocPage } from "../catalog"
+import type { ComponentApi } from "../api"
+import { docsHref } from "../routes"
+
+function go(id: string): void {
+  window.location.hash = docsHref(id).slice(1)
+}
+
+function matchesSearch(page: DocPage, query: string): boolean {
+  const needle = query.trim().toLowerCase()
+  if (!needle) return true
+  return `${page.title} ${page.group} ${page.tags.join(" ")}`.toLowerCase().includes(needle)
+}
+
+function Sidebar({ current }: { current: DocPage }): ReactElement {
+  const [query, setQuery] = useState<string>("")
+  const visiblePages = docPages.filter((page) => matchesSearch(page, query))
+  return (
+    <aside className="site-docs__side" aria-label="Components">
+      <Input type="search" placeholder="Search_" aria-label="Search components" value={query} onChange={(event) => setQuery(event.target.value)} />
+      {groupOrder.map((group) => {
+        const pages = visiblePages.filter((page) => page.group === group)
+        if (pages.length === 0) return null
+        return (
+          <div key={group}>
+            <div className="site-docs__group">{group}</div>
+            <List aria-label={group}>
+              {pages.map((page) => (
+                <ListItem key={page.id} isCurrent={page.id === current.id} onClick={() => go(page.id)}>
+                  {page.title}
+                </ListItem>
+              ))}
+            </List>
+          </div>
+        )
+      })}
+      {visiblePages.length === 0 && <span className="lcd-muted">No match.</span>}
+    </aside>
+  )
+}
+
+/** The example, live, in a screen or standalone, with its source on the Code tab. */
+function ExampleFrame({ page }: { page: DocPage }): ReactElement {
+  const [isInScreen, setIsInScreen] = useState<boolean>(true)
+  const { Component } = page
+  const preview = <Component />
+  return (
+    <Tabs defaultValue="preview" className="site-frame" id="example">
+      <div className="site-frame__toolbar">
+        {page.showCode ? (
+          <TabsList aria-label="Example" className="site-frame__tabs">
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="code">Code</TabsTrigger>
+          </TabsList>
+        ) : (
+          <span>Example</span>
+        )}
+        <ButtonGroup label="Show the example">
+          <Button square size="sm" aria-pressed={isInScreen} onClick={() => setIsInScreen(true)}>
+            In screen
+          </Button>
+          <Button square size="sm" aria-pressed={!isInScreen} onClick={() => setIsInScreen(false)}>
+            Standalone
+          </Button>
+        </ButtonGroup>
+      </div>
+      <TabsContent value="preview">
+        {isInScreen ? (
+          <LcdScreen size="flow" grid="on" contentClassName="site-frame__stage" label="Example in a screen">
+            {preview}
+          </LcdScreen>
+        ) : (
+          <div className="site-frame__stage">{preview}</div>
+        )}
+      </TabsContent>
+      {page.showCode && (
+        <TabsContent value="code">
+          <CodeBlock code={page.source} title={`examples/${page.id}.tsx`} maxHeight={240} className="site-frame__code" />
+        </TabsContent>
+      )}
+    </Tabs>
+  )
+}
+
+function ApiTable({ api }: { api: ComponentApi }): ReactElement {
+  return (
+    <div className="site-stack site-stack-tight">
+      <Heading level={3}>{api.component}</Heading>
+      <Table>
+        <thead>
+          <tr>
+            <th>Prop</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {api.props.map((prop) => (
+            <tr key={prop.name}>
+              <td>{prop.name}</td>
+              <td>{prop.type}</td>
+              <td>{prop.defaultValue}</td>
+              <td>{prop.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </div>
+  )
+}
+
+function Pager({ page }: { page: DocPage }): ReactElement {
+  const index = docPages.indexOf(page)
+  const previous = docPages[index - 1]
+  const next = docPages[index + 1]
+  return (
+    <nav className="site-pager" aria-label="Previous and next page">
+      {previous ? (
+        <Card asChild interactive>
+          <a href={docsHref(previous.id)}>
+            <CardBody>
+              <span className="lcd-muted">&lt; Previous</span>
+              <span>{previous.title}</span>
+            </CardBody>
+          </a>
+        </Card>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <Card asChild interactive>
+          <a href={docsHref(next.id)} className="site-pager__next">
+            <CardBody>
+              <span className="lcd-muted">Next &gt;</span>
+              <span>{next.title}</span>
+            </CardBody>
+          </a>
+        </Card>
+      )}
+    </nav>
+  )
+}
+
+interface RailSection {
+  id: string
+  label: string
+}
+
+/** Buttons, not #anchors: the hash is the router. */
+function Rail({ sections }: { sections: readonly RailSection[] }): ReactElement {
+  return (
+    <aside className="site-docs__rail" aria-label="On this page">
+      <span className="lcd-muted">On this page</span>
+      {sections.map((section) => (
+        <button key={section.id} type="button" className="site-rail-link" onClick={() => document.getElementById(section.id)?.scrollIntoView({ behavior: "smooth" })}>
+          {section.label}
+        </button>
+      ))}
+    </aside>
+  )
+}
+
+export function DocsPage({ page }: { page: DocPage }): ReactElement {
+  const sections: RailSection[] = [{ id: "example", label: "Example" }]
+  if (page.api.length > 0) sections.push({ id: "props", label: "Props" })
+  if (page.note) sections.push({ id: "notes", label: "Notes" })
+
+  return (
+    <div className="site-docs">
+      <Sidebar current={page} />
+      <main className="site-docs__main">
+        <Breadcrumb items={[{ label: "Docs", href: docsHref(docPages[0].id) }, { label: page.group }, { label: page.title }]} />
+        <div className="site-stack site-stack-tight">
+          <h1 className="site-big">{page.title}</h1>
+          <Text className="site-lead">{page.description}</Text>
+          {page.tags.length > 0 && (
+            <div className="site-row site-row-tight">
+              {page.tags.map((tag) => (
+                <Tag key={tag}>{tag}</Tag>
+              ))}
+            </div>
+          )}
+        </div>
+        {/* key: a new page starts on the Preview tab, in a screen */}
+        <ExampleFrame key={page.id} page={page} />
+        {page.api.length > 0 && (
+          <section id="props" className="site-stack">
+            <Heading level={2}>Props</Heading>
+            {page.api.map((api) => (
+              <ApiTable key={api.component} api={api} />
+            ))}
+          </section>
+        )}
+        {page.note && (
+          <section id="notes" className="site-stack">
+            <Heading level={2}>Notes</Heading>
+            <Alert title="Accessibility">{page.note}</Alert>
+          </section>
+        )}
+        <Separator variant="dither" />
+        <Pager page={page} />
+      </main>
+      <Rail sections={sections} />
+    </div>
+  )
+}

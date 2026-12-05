@@ -1,5 +1,5 @@
 // Screenshot the built showcase (npm run build:showcase first).
-// Usage: node scripts/screenshots.mjs <out-dir> [hash ...]
+// Usage: node scripts/screenshots.mjs <out-dir> [route ...]   e.g. / /docs/buttons
 // Light + dark (prefers-color-scheme), desktop 1440 and phone 390.
 import { createServer } from "node:http"
 import { readFile } from "node:fs/promises"
@@ -35,11 +35,11 @@ for (const viewport of viewports) {
     const page = await browser.newPage({ viewport, colorScheme })
     page.on("pageerror", (error) => errors.push(`${viewport.name}: ${error.message}`))
     page.on("console", (message) => message.type() === "error" && errors.push(`${viewport.name}: ${message.text()}`))
-    for (const hash of hashes.length ? hashes : ["themes"]) {
+    for (const hash of hashes.length ? hashes : ["/"]) {
       await page.goto(`${base}#${hash}`)
       await page.evaluate(() => document.fonts.ready)
       await page.waitForTimeout(300)
-      await page.screenshot({ path: join(outDir, `${hash}-${viewport.name}-${colorScheme}.png`), fullPage: false })
+      await page.screenshot({ path: join(outDir, `${hash.replace(/\W+/g, "-").replace(/^-|-$/g, "") || "home"}-${viewport.name}-${colorScheme}.png`), fullPage: false })
     }
     await page.close()
   }

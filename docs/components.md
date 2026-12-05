@@ -17,7 +17,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Window`, `TitleBar` | section | Striped Mac title bar, close box when `onClose` is set. |
 | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` | Radix Tabs | |
 | `DropdownMenu*` | Radix DropdownMenu | Item `shortcut`. Content portals into the current screen. |
-| `Menubar*` | Radix Menubar | Put non-menu content at the end with `.lcd-menubar__end`. |
+| `Menubar*` | Radix Menubar | App-style menus (File, Edit). For site links use `NavBar`. |
 | `Collapse` | details/summary | Works without JS. Stack for an accordion. |
 | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogActions` | Radix Dialog | `title` required, optional `description`. |
 | `Tooltip` | Radix Tooltip | Needs `LcdProvider` (it mounts the Radix provider). |
@@ -28,6 +28,7 @@ All exported from `@chocorot/lcdesign`. Live demos and source: the showcase (`np
 | `Table` | table | Wrapped in a horizontal scroll box. |
 | `Breadcrumb`, `Pagination` | nav | Last breadcrumb is the current page. |
 | `List`, `ListItem` | ul / button | `isCurrent` = inverted with a `>` cursor. |
+| `NavBar`, `NavBrand`, `NavLink` | nav / a | Site navigation in the menubar look: `brand`, links (children), `end` slots, sticky by default. `NavLink isCurrent` = inverted, `aria-current="page"`. Use the same three slots on every page. |
 | `Avatar` | span / img | Image shown pixelated and two-tone; else initials. |
 | `CodeBlock`, `Code` | figure/pre, code | Line numbers, `highlightLines` (inverted), copy button, `maxHeight` in LCD px. No syntax colours (two-colour rule). |
 | `PixelIcon` | svg | 7x7 bitmaps; `pixelIconNames` lists them. Add one as a bitmap in `src/icons/pixel-icon.tsx`. |

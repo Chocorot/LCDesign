@@ -6,7 +6,7 @@ export default function CardsExample(): ReactElement {
     <div className="demo-stack">
       <div className="demo-grid">
         <Card interactive asChild>
-          <a href="#cards">
+          <a href="#/docs/cards">
             <CardBody>
               <div className="demo-spread">
                 mc-01 <Badge>ON</Badge>
@@ -16,7 +16,7 @@ export default function CardsExample(): ReactElement {
           </a>
         </Card>
         <Card interactive asChild>
-          <a href="#cards">
+          <a href="#/docs/cards">
             <CardBody>
               <div className="demo-spread">
                 mc-02 <Tag>OFF</Tag>
