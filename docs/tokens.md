@@ -6,8 +6,8 @@ All in `src/styles/tokens.css`. Themes are repeated in `src/lib/themes.ts` (for 
 
 | Theme | Panel | Ink | Light mode | Dark mode |
 | --- | --- | --- | --- | --- |
-| green | `#78b010` | `#18220a` | dark olive on yellow-green (backlit STN) | yellow-green on dark olive |
-| blue | `#eef2ff` | `#2448d8` | blue on white | white on blue (classic 1602) |
+| green | `#9bbc0f` | `#222b18` | dark olive-black on olive green (classic pocket handheld) | olive green on dark olive |
+| blue | `#e6f4ff` | `#0a3d91` | cobalt on white-blue | white-blue on deep cobalt (classic 16x2 backlit module) |
 | navy | `#9fb4ff` | `#0c1434` | navy on light blue | light blue on navy |
 | amber | `#ffb12e` | `#1f1203` | brown on amber | amber on brown |
 | mono | `#e9e6dc` | `#1b1b1b` | black on paper (classic Mac) | paper on black |

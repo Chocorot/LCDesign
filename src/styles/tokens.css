@@ -69,8 +69,8 @@
 }
 
 /* ---- Themes: two colours each ---- */
-[data-lcd-theme="green"] { --lcd-panel: #78b010; --lcd-ink: #18220a; }
-[data-lcd-theme="blue"]  { --lcd-panel: #eef2ff; --lcd-ink: #2448d8; }
+[data-lcd-theme="green"] { --lcd-panel: #9bbc0f; --lcd-ink: #222b18; }
+[data-lcd-theme="blue"]  { --lcd-panel: #e6f4ff; --lcd-ink: #0a3d91; }
 [data-lcd-theme="navy"]  { --lcd-panel: #9fb4ff; --lcd-ink: #0c1434; }
 [data-lcd-theme="amber"] { --lcd-panel: #ffb12e; --lcd-ink: #1f1203; }
 [data-lcd-theme="mono"]  { --lcd-panel: #e9e6dc; --lcd-ink: #1b1b1b; }
