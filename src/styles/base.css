@@ -98,6 +98,11 @@
 /* ---- LCDScreen ---- */
 .lcd-screen {
   position: relative;
+  /* Own stacking context: the glass (::after, z-index 100) and overlays
+   * portaled in (z-index 60) stay above the screen's content only, never
+   * above the page around it. Without it, a screen scrolling under a sticky
+   * nav (z-index 40) painted its dot grid over the nav. */
+  isolation: isolate;
   overflow: hidden;
   /* Unlit "ghost" cells separated by panel-coloured gaps. */
   background:
