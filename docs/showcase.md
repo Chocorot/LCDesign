@@ -8,6 +8,10 @@
 - Settings (look, theme, mode, pixel size) are saved in `localStorage` under `lcdesign-showcase:settings` (`showcase/src/settings.ts`). Every field is checked on load; bad JSON or unknown values fall back to the defaults, and blocked storage just means nothing is saved.
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 
+## Deploy
+- GitHub Pages, https://chocorot.github.io/LCDesign/. The `check` job in `.github/workflows/ci.yml` builds `showcase/dist` and, on a push to `main`, uploads it; the `pages` job deploys it. Repo setting: Settings > Pages > Source: GitHub Actions.
+- It works under the `/LCDesign/` subpath (or any host or custom domain) because `vite.config.ts` has `base: "./"` and the router uses the hash. Keep both, or Pages breaks.
+
 ## First load
 - `index.html` has a small inline script that reads the saved settings and puts `data-lcd-theme` / `data-lcd-mode` on `<html>` before first paint; `html[data-lcd-mode]` in `showcase.css` paints the theme background, so there is no white flash before React. `App` keeps those attributes in sync. Its theme ids and defaults must match `settings.ts` (`test/showcase.test.mjs`).
 - `index.html` preloads `Monocraft-core.woff2` so the font arrives with the CSS, not after it.
