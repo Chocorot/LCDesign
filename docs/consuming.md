@@ -32,8 +32,10 @@ Verified 2026-12-05 with Next 16.2 (Turbopack), App Router, linked as `file:../L
 
 ## Publishing
 - npmjs.com, public, scope `@chocorot` (the npm user `chocorot` owns it; no org).
-- Release: `npm version patch|minor|major` (bumps and tags `vX.Y.Z`), then `git push && git push --tags`. CI checks that the tag equals the version and runs `npm publish`.
-- CI uses npm trusted publishing (OIDC): configured on npmjs.com under the package's Settings > Trusted Publisher (repo `Chocorot/LCDesign`, workflow `ci.yml`). No `NPM_TOKEN` secret. Needs npm >= 11.5.1, so the job runs Node 24 and updates npm.
+- Release: `npm version patch|minor|major` (bumps and tags `vX.Y.Z`), then `git push && git push --tags`. CI checks that the tag equals the version and runs `npm stage publish`.
+- Staged, not direct: the trusted publisher on npmjs.com (package Settings > Trusted Publisher: repo `Chocorot/LCDesign`, workflow `ci.yml`) only allows staging, so CI can never put a version live on its own. Approve it with 2FA in the Staged Packages tab on npmjs.com, or `npm stage list` then `npm stage approve <stage-id>` (these need a human login, not OIDC). No `NPM_TOKEN` secret. Needs npm >= 11.15.0, so the job runs Node 24 and updates npm.
+- `npm publish` from CI fails with `403 OIDC permission denied`: the trusted publisher has no direct-publish permission (by design). A connection can't be edited; to allow direct publish, delete and recreate it.
+- `0.0.0-stage` on the registry is npm's placeholder from the first staging of a new package.
 - `publishConfig.provenance` is on: provenance is only generated from a public repo in CI. A local `npm publish` must pass `--provenance=false`.
 - A trusted publisher can only be attached to a package that exists, so the very first version was published by hand: `npm login`, then `npm publish --provenance=false` from a clean working tree (a local publish packs uncommitted edits too).
 - `prepublishOnly` runs `npm run check`.
