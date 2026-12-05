@@ -45,7 +45,7 @@ export {
   MenubarItem,
   MenubarSeparator,
 } from "./ui/menu"
-export type { DropdownMenuItemProps, MenubarItemProps, MenubarProps, MenubarLookProps, MenubarSize, MenubarVariant } from "./ui/menu"
+export type { DropdownMenuItemProps, MenubarItemProps, MenubarProps, MenubarLookProps, MenubarSize, MenubarVariant, MenubarOpenOn } from "./ui/menu"
 export { Collapse } from "./ui/collapse"
 export type { CollapseProps } from "./ui/collapse"
 export { Dialog, DialogTrigger, DialogClose, DialogContent, DialogActions } from "./ui/dialog"

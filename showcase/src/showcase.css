@@ -63,7 +63,7 @@ html[data-lcd-mode] {
 .site-theme-card__screen { display: block; height: calc(var(--lcd-px) * 30); }
 .site-theme-card__inner { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; height: 100%; padding: calc(var(--lcd-px) * 3); }
 .site-theme-card__inner > .site-spread { width: 100%; }
-.site-theme-card__foot { display: flex; justify-content: space-between; padding: 0 calc(var(--lcd-px) * 3); border-top: var(--lcd-px) solid var(--lcd-on); }
+.site-theme-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: calc(var(--lcd-px) * 4); padding: 0 calc(var(--lcd-px) * 3); border-top: var(--lcd-px) solid var(--lcd-on); }
 .site-gallery-card { display: flex; flex-direction: column; }
 .site-gallery-card__stage { display: block; height: calc(var(--lcd-px) * 44); border-bottom: var(--lcd-px) solid var(--lcd-on); overflow: hidden; }
 .site-gallery-card__inner { display: grid; place-items: center; min-height: calc(var(--lcd-px) * 44); padding: calc(var(--lcd-px) * 6); }
@@ -104,6 +104,10 @@ html[data-lcd-mode] {
 .site-frame__toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--lcd-px) * 4); padding: calc(var(--lcd-px) * 2) calc(var(--lcd-px) * 3); border-bottom: var(--lcd-px) solid var(--lcd-on); }
 .site-frame__tabs { border-bottom: none; }
 .site-frame__stage { padding: calc(var(--lcd-px) * 10) calc(var(--lcd-px) * 8); }
+/* Phone width: 195 LCD px = a 390 CSS px phone at 2 px per LCD pixel. Same
+ * stage padding as a real phone; dashed sides mark the phone's edges. */
+.site-frame__viewport[data-device="phone"] { width: min(100%, calc(var(--lcd-px) * 197)); margin: 0 auto; border-left: var(--lcd-px) dashed var(--lcd-on); border-right: var(--lcd-px) dashed var(--lcd-on); }
+.site-frame__viewport[data-device="phone"] .site-frame__stage { padding: calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 4); }
 .site-frame__code { border: none; }
 .site-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--lcd-px) * 8); }
 .site-pager__next { text-align: right; }
@@ -125,6 +129,18 @@ html[data-lcd-mode] {
   .site-wrap { padding: 0 calc(var(--lcd-px) * 5); }
   .site-big { font-size: calc(var(--lcd-px) * 16); line-height: calc(var(--lcd-px) * 18); }
   .site-frame__stage { padding: calc(var(--lcd-px) * 6) calc(var(--lcd-px) * 4); }
+  /* Props tables: one block per prop instead of four columns cut off at the edge. */
+  .lcd-table.site-api thead { display: none; }
+  .lcd-table.site-api,
+  .lcd-table.site-api tbody,
+  .lcd-table.site-api tr,
+  .lcd-table.site-api td { display: block; }
+  .lcd-table.site-api tr { border: var(--lcd-px) solid var(--lcd-on); padding: var(--lcd-px) 0; }
+  .lcd-table.site-api tr + tr { border-top: none; }
+  .lcd-table.site-api td { border: none; white-space: normal; overflow-wrap: anywhere; }
+  .lcd-table.site-api td::before { content: attr(data-label) ": "; color: var(--lcd-mid); }
+  .lcd-table.site-api td:first-child { font-weight: 700; }
+  .lcd-table.site-api td:first-child::before { content: none; }
 }
 
 /* ---- Helpers used by the examples ---- */

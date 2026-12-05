@@ -113,6 +113,8 @@ function ExampleSource({ id }: { id: string }): ReactElement {
 function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook }): ReactElement {
   // Starts in the site's look; the switch only changes this example.
   const [isInScreen, setIsInScreen] = useState<boolean>(siteLook === "screen")
+  // Phone = the preview at a phone's width in LCD pixels (390 CSS px at 2 px per LCD pixel).
+  const [isPhoneWidth, setIsPhoneWidth] = useState<boolean>(false)
   const Component = exampleComponent(page.id)
   const preview = <Component />
   return (
@@ -126,23 +128,35 @@ function ExampleFrame({ page, siteLook }: { page: DocPage; siteLook: SiteLook })
         ) : (
           <span>Example</span>
         )}
-        <ButtonGroup label="Show the example">
-          <Button square size="sm" aria-pressed={isInScreen} onClick={() => setIsInScreen(true)}>
-            In screen
-          </Button>
-          <Button square size="sm" aria-pressed={!isInScreen} onClick={() => setIsInScreen(false)}>
-            Standalone
-          </Button>
-        </ButtonGroup>
+        <div className="site-row site-row-tight">
+          <ButtonGroup label="Preview width" className="site-desktop-only">
+            <Button square size="sm" aria-pressed={!isPhoneWidth} onClick={() => setIsPhoneWidth(false)}>
+              Desktop
+            </Button>
+            <Button square size="sm" aria-pressed={isPhoneWidth} onClick={() => setIsPhoneWidth(true)}>
+              Phone
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup label="Show the example">
+            <Button square size="sm" aria-pressed={isInScreen} onClick={() => setIsInScreen(true)}>
+              In screen
+            </Button>
+            <Button square size="sm" aria-pressed={!isInScreen} onClick={() => setIsInScreen(false)}>
+              Standalone
+            </Button>
+          </ButtonGroup>
+        </div>
       </div>
       <TabsContent value="preview">
-        {isInScreen ? (
-          <LCDScreen size="flow" grid="on" contentClassName="site-frame__stage" label="Example in a screen">
-            {preview}
-          </LCDScreen>
-        ) : (
-          <div className="site-frame__stage">{preview}</div>
-        )}
+        <div className="site-frame__viewport" data-device={isPhoneWidth ? "phone" : "desktop"}>
+          {isInScreen ? (
+            <LCDScreen size="flow" grid="on" contentClassName="site-frame__stage" label="Example in a screen">
+              {preview}
+            </LCDScreen>
+          ) : (
+            <div className="site-frame__stage">{preview}</div>
+          )}
+        </div>
       </TabsContent>
       {page.showCode && (
         <TabsContent value="code">
@@ -157,7 +171,7 @@ function ApiTable({ api }: { api: ComponentApi }): ReactElement {
   return (
     <div className="site-stack site-stack-tight">
       <Heading level={3}>{api.component}</Heading>
-      <Table>
+      <Table className="site-api">
         <thead>
           <tr>
             <th>Prop</th>
@@ -169,10 +183,10 @@ function ApiTable({ api }: { api: ComponentApi }): ReactElement {
         <tbody>
           {api.props.map((prop) => (
             <tr key={prop.name}>
-              <td>{prop.name}</td>
-              <td>{prop.type}</td>
-              <td>{prop.defaultValue}</td>
-              <td>{prop.description}</td>
+              <td data-label="Prop">{prop.name}</td>
+              <td data-label="Type">{prop.type}</td>
+              <td data-label="Default">{prop.defaultValue}</td>
+              <td data-label="What it does">{prop.description}</td>
             </tr>
           ))}
         </tbody>

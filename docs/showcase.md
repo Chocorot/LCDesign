@@ -8,6 +8,9 @@
 - The home page shows the package version (`packageVersion` in `routes.ts`), injected from the root `package.json` by `define` in `vite.config.ts`, so it never needs a manual edit.
 - Settings (look, theme, mode, pixel size) are saved in `localStorage` under `lcdesign-showcase:settings` (`showcase/src/settings.ts`). Every field is checked on load; bad JSON or unknown values fall back to the defaults, and blocked storage just means nothing is saved.
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
+- Each example also has a Desktop / Phone width switch (desktop only; hidden on phones, which already are one). Phone = 195 LCD px between dashed edges, the width of a 390 CSS px phone at 2 px per LCD pixel, with the phone's stage padding. It narrows the box only: `@media` rules still follow the real window.
+- Props tables stack on phones (<760px): one block per prop with "Type:", "Default:", "What it does:" labels from `data-label`, instead of four columns cut off at the edge (`.site-api` in `showcase.css`).
+- Site name is just "LCDesign" (`<title>` in `index.html`).
 
 ## Deploy
 - GitHub Pages, https://lcdesign.chocorot.net/ (custom domain; https://chocorot.github.io/LCDesign/ redirects there). The `check` job in `.github/workflows/ci.yml` builds `showcase/dist` and, on a push to `main`, uploads it; the `pages` job deploys it. Repo setting: Settings > Pages > Source: GitHub Actions.
@@ -28,7 +31,7 @@
 
 ## Nav (`site/SiteNav.tsx`)
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:
-- Desktop: brand | Home, Docs, GitHub (current page inverted) | Display menu (look, theme, mode, pixel size), live resolution (LCD screen look only).
+- Desktop: brand | Home, Docs, GitHub with an "external" icon (opens a new tab; the icon is labelled for screen readers) (current page inverted) | Display menu (look, theme, mode, pixel size), live resolution (LCD screen look only).
 - Phones (<760px): brand | Menu (Home, Docs, GitHub, look, theme, mode). The docs page list is not in that menu: docs pages show a "Contents" collapse under the breadcrumb instead (the sidebar is hidden on phones). Putting every page in the dropdown made one long, cramped menu.
 - Home footer brand uses its own class (`site-foot__brand`), not `lcd-menubar__brand`: that class takes its padding from the menubar size vars.
 - The home "Menus" preview is a static `.lcd-menu`; it needs `z-index: auto` (`.site-static-menu`), or the menu's z-index 60 lifts it over the sticky nav (flex items honour z-index without `position`).
