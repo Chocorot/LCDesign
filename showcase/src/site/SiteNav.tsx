@@ -19,6 +19,7 @@ import { docsHref, githubHref, homeHref } from "../routes"
 import type { Route } from "../routes"
 import { lookChoices, modeChoices, pixelSizeChoices } from "../settings"
 import type { SiteSettings } from "../settings"
+import { SiteLogo } from "./SiteLogo"
 
 function go(href: string): void {
   window.location.hash = href.slice(1)
@@ -156,7 +157,7 @@ export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
       className="site-nav"
       brand={
         <NavBrand href={homeHref}>
-          <span className="site-logo" aria-hidden="true" />
+          <SiteLogo />
           LCDesign
         </NavBrand>
       }

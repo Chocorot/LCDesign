@@ -28,12 +28,12 @@ body {
 
 /* ---- Nav ---- */
 .site-logo {
-  width: calc(var(--lcd-px) * 7);
-  height: calc(var(--lcd-px) * 7);
-  border: var(--lcd-px) solid currentColor;
-  box-shadow: inset 0 0 0 var(--lcd-px) var(--lcd-bg), inset 0 0 0 calc(var(--lcd-px) * 2) currentColor;
+  width: calc(var(--lcd-px) * 9);
+  height: calc(var(--lcd-px) * 9);
   flex: none;
 }
+.site-logo__glass { fill: var(--lcd-ghost-cell); }
+.site-logo__lit { fill: var(--lcd-on); }
 .site-nav .lcd-menubar__trigger { display: inline-flex; align-items: center; gap: calc(var(--lcd-px) * 2); }
 .site-resolution { padding: 0 calc(var(--lcd-px) * 2); }
 .site-nav .site-phone-only { display: none; }

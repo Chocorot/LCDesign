@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="72" height="72" alt="LCDesign logo: a smiling face on a small LCD screen" />
+
 # LCDesign (`@chocorot/lcdesign`)
 
 A React UI kit that looks like an STN LCD panel: a 1602 character display, a
