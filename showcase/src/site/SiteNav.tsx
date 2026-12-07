@@ -15,7 +15,7 @@ import {
   useLCDResolution,
 } from "@chocorot/lcdesign"
 import { docPages } from "../catalog"
-import { docsHref, githubHref, homeHref } from "../routes"
+import { docsHref, githubHref, homeHref, npmHref } from "../routes"
 import type { Route } from "../routes"
 import { lookChoices, modeChoices, pixelSizeChoices } from "../settings"
 import type { SiteSettings } from "../settings"
@@ -114,7 +114,7 @@ export interface SiteNavProps {
 }
 
 /**
- * One nav bar for every page: brand | Home Docs GitHub | Display,
+ * One nav bar for every page: brand | Home Docs GitHub npm | Display,
  * resolution. Narrow: NavBar folds the links into its own Menu button.
  */
 export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
@@ -144,6 +144,9 @@ export function SiteNav({ route, settings }: SiteNavProps): ReactElement {
       </NavLink>
       <NavLink href={githubHref} target="_blank" rel="noopener">
         GitHub <PixelIcon name="external" label="(opens in a new tab)" />
+      </NavLink>
+      <NavLink href={npmHref} target="_blank" rel="noopener">
+        npm <PixelIcon name="external" label="(opens in a new tab)" />
       </NavLink>
     </NavBar>
   )
