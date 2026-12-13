@@ -38,6 +38,7 @@ import "@chocorot/lcdesign/lcd.css"
 | `npm run build:showcase` | Production build of the showcase into `showcase/dist`. |
 | `node scripts/screenshots.mjs <dir> [route ...]` | Screenshots of the built showcase, light + dark, desktop + phone. |
 | `node scripts/favicon-png.mjs` | Regenerates the showcase PNG favicon and iOS touch icon from `showcase/public/favicon.svg`. |
+| `node scripts/og-image.mjs` | Regenerates the 1200x630 Open Graph preview image (`showcase/public/og-image.png`). |
 
 Docs: [`docs/README.md`](docs/README.md). Rules first: [`docs/design-rules.md`](docs/design-rules.md).
 

@@ -3,11 +3,56 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LCDesign</title>
+    <title>LCDesign — STN LCD &amp; 1-Bit Mac UI Kit for React</title>
+    <meta
+      name="description"
+      content="A React 19 UI kit styled like an STN LCD panel and classic 1-bit Mac: two-colour themes, a real pixel grid, Monocraft type, and 35+ accessible components."
+    />
+    <meta
+      name="keywords"
+      content="React UI kit, LCD UI, pixel art UI, retro React components, 1-bit Mac UI, Game Boy UI, STN LCD, Radix UI, Monocraft, LCDesign"
+    />
+    <meta name="author" content="Chocorot" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#9bbc0f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#222b18" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://lcdesign.chocorot.net/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LCDesign" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="LCDesign — STN LCD &amp; 1-Bit Mac UI Kit for React" />
+    <meta
+      property="og:description"
+      content="A React 19 UI kit styled like an STN LCD panel and classic 1-bit Mac: two-colour themes, a real pixel grid, Monocraft type, and 35+ accessible components."
+    />
+    <meta property="og:url" content="https://lcdesign.chocorot.net/" />
+    <meta property="og:image" content="https://lcdesign.chocorot.net/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LCDesign: A React UI kit that looks like an LCD, with two-colour themes and pixel-grid components."
+    />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LCDesign — STN LCD &amp; 1-Bit Mac UI Kit for React" />
+    <meta
+      name="twitter:description"
+      content="A React 19 UI kit styled like an STN LCD panel and classic 1-bit Mac: two-colour themes, a real pixel grid, Monocraft type, and 35+ accessible components."
+    />
+    <meta name="twitter:image" content="https://lcdesign.chocorot.net/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="LCDesign: A React UI kit that looks like an LCD, with two-colour themes and pixel-grid components."
+    />
     <!-- SVG for modern browsers (follows light/dark), PNG for browsers without SVG favicons, touch icon for iOS. -->
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="./favicon.png" type="image/png" sizes="36x36" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="36x36" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Structured data (replaced per page at build time and on client navigation). -->
+    <script id="lcd-jsonld" type="application/ld+json">{}</script>
     <!-- Before first paint: put the saved theme on <html>, so the page is
          drawn in it (tokens.css + showcase.css) before any JS runs. Ids and
          defaults must match src/settings.ts (test/showcase.test.mjs). -->
@@ -28,6 +73,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <!--noscript-fallback-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

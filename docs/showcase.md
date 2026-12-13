@@ -10,12 +10,17 @@
 - Each example's In screen / Standalone switch starts in the site's look and only changes that example.
 - Each example also has a Desktop / Phone width switch (desktop only; hidden on phones, which already are one). Phone = 195 LCD px between dashed edges, the width of a 390 CSS px phone at 2 px per LCD pixel, with the phone's stage padding. It narrows the box only: `@media` rules still follow the real window.
 - Props tables stack on phones (<760px): one block per prop with "Type:", "Default:", "What it does:" labels from `data-label`, instead of four columns cut off at the edge (`.site-api` in `showcase.css`).
-- Site name is just "LCDesign" (`<title>` in `index.html`).
+- Site name is "LCDesign" (`<title>` in `index.html`, updated per page by `showcase/src/seo.ts`).
 
-## Deploy
+## Deploy & SEO
 - GitHub Pages, https://lcdesign.chocorot.net/ (custom domain; https://chocorot.github.io/LCDesign/ redirects there). The `check` job in `.github/workflows/ci.yml` builds `showcase/dist` and, on a push to `main`, uploads it; the `pages` job deploys it. Repo setting: Settings > Pages > Source: GitHub Actions.
 - Custom domain: set in Settings > Pages > Custom domain, with Enforce HTTPS on. DNS is on Cloudflare: `CNAME lcdesign -> chocorot.github.io`, **DNS only** (grey cloud). Proxied hides GitHub's IPs, so the domain check and the HTTPS certificate fail. With Actions deploys no `CNAME` file is needed in the build. The Cloudflare warning icon on the record only means "not proxied".
-- It works under the `/LCDesign/` subpath (or any host or custom domain) because `vite.config.ts` has `base: "./"` and the router uses the hash. Keep both, or Pages breaks.
+- `vite.config.ts` uses `base: "/"` so nested static docs pages (`/docs/<id>/index.html`) resolve `/assets/*` and public files cleanly on the custom domain.
+- Build-time SEO (`showcase/seo-plugin.ts`, sharing metadata builders in `showcase/src/seo.ts`) runs automatically on `npm run build:showcase` and writes into `showcase/dist/`:
+  - Static HTML for every docs page (`docs/<id>/index.html` and `docs/index.html`) with unique `<title>`, `description`, `canonical`, Open Graph, Twitter Card, JSON-LD (`TechArticle` + `BreadcrumbList`), and `<noscript>` content so crawlers and social link previews see real per-page metadata without executing JS.
+  - `404.html` (`noindex, follow`) as the GitHub Pages SPA fallback.
+  - `robots.txt`, `sitemap.xml` (all 26 canonical URLs from `catalog.ts`), and `llms.txt` (Markdown index for AI/LLM tools).
+- Social preview card: `showcase/public/og-image.png` (1200×630), regenerated with `node scripts/og-image.mjs`. Web app manifest: `showcase/public/manifest.webmanifest`.
 
 ## First load
 - `index.html` has a small inline script that reads the saved settings and puts `data-lcd-theme` / `data-lcd-mode` on `<html>` before first paint; `html[data-lcd-mode]` in `showcase.css` paints the theme background, so there is no white flash before React. `App` keeps those attributes in sync. Its theme ids and defaults must match `settings.ts` (`test/showcase.test.mjs`).
@@ -24,10 +29,11 @@
 - `DocsPage` is memoised: a theme change re-renders the nav and provider; CSS repaints the rest.
 - Measured 2026-12-05 (4x CPU, ~1.6 Mbps, 150 ms): home JS 400 KB to 354 KB (react-dom alone is ~200 KB of it), fonts 103 KB to 32 KB, layout shift 0.15-0.2 to 0.
 
-## Routes (hash)
-- `#/` home (`site/HomePage.tsx`): hero with a 160x144 device, theme cards, why, component gallery, quick start.
-- `#/docs/<id>` docs page (`site/DocsPage.tsx`): sidebar with search (the sidebar is pinned at `--site-docs-top`, its own scroll area with `overscroll-behavior: contain`, and the search box sticks to its top; the "On this page" rail is pinned the same way, so neither shifts while the page scrolls; change `--site-docs-top` if the nav height changes), example frame (Preview / Code tabs, In screen / Standalone), props tables, notes, previous / next.
-- Never use `#anchor` links inside the site: the hash is the router. In-page jumps are buttons that call `scrollIntoView` (the "On this page" rail).
+## Routes
+- `/` home (`site/HomePage.tsx`): hero with a 160x144 device, theme cards, why, component gallery, quick start.
+- `/docs/<id>/` docs page (`site/DocsPage.tsx`): sidebar with search (the sidebar is pinned at `--site-docs-top`, its own scroll area with `overscroll-behavior: contain`, and the search box sticks to its top; the "On this page" rail is pinned the same way, so neither shifts while the page scrolls; change `--site-docs-top` if the nav height changes), example frame (Preview / Code tabs, In screen / Standalone), props tables, notes, previous / next.
+- Client-side navigation (`showcase/src/use-route.ts`) uses `history.pushState` on plain left-clicks so links remain real `<a href="/docs/<id>/">` tags for crawlers and new-tab clicks. Legacy `#/docs/<id>` hashes are still parsed and upgraded via `replaceState`, so old links and demo examples keep working.
+- In-page jumps on docs pages are buttons that call `scrollIntoView` (the "On this page" rail).
 
 ## Nav (`site/SiteNav.tsx`)
 One bar on every page, built from the package's `NavBar`, so nothing moves between pages:

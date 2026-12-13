@@ -1,0 +1,26 @@
+{
+  "name": "LCDesign",
+  "short_name": "LCDesign",
+  "description": "A React 19 UI kit styled like an STN LCD panel and classic 1-bit Mac: two-colour themes, a real pixel grid, and Monocraft type.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#9bbc0f",
+  "theme_color": "#9bbc0f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "36x36",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

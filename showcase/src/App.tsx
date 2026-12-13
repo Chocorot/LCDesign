@@ -1,13 +1,14 @@
 import { Suspense, lazy, useEffect, useState } from "react"
-import type { ReactElement } from "react"
+import type { MouseEvent, ReactElement } from "react"
 import { LCDProvider, LCDScreen, Toaster } from "@chocorot/lcdesign"
 import { findDocPage } from "./catalog"
-import { parseRoute } from "./routes"
+import { packageVersion } from "./routes"
+import { applyDocumentSeo, docPageSeo, homeSeo } from "./seo"
 import { loadSettings, saveSettings } from "./settings"
 import type { SiteSettings, StoredSettings } from "./settings"
 import { HomePage } from "./site/HomePage"
 import { SiteNav } from "./site/SiteNav"
-import { useHashRoute } from "./use-hash-route"
+import { navigate, useRoute } from "./use-route"
 import { useMediaQuery } from "./use-media-query"
 
 /** The docs page and its 23 examples are a separate chunk: Home doesn't need them. */
@@ -24,16 +25,37 @@ function prefetchDocsPage(): void {
 /** Big pixels on wide screens, small on phones. */
 const WIDE_SCREEN_QUERY = "(min-width: 900px)"
 
+/** Intercept plain left-clicks on internal links for instant SPA navigation. */
+function handleInternalLinkClick(event: MouseEvent<HTMLDivElement>): void {
+  if (event.defaultPrevented || event.button !== 0) return
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (!(event.target instanceof Element)) return
+  const anchor = event.target.closest<HTMLAnchorElement>("a[href]")
+  if (!anchor || anchor.target || anchor.hasAttribute("download")) return
+  const rawHref = anchor.getAttribute("href") ?? ""
+  if (rawHref.startsWith("#")) return
+  const url = new URL(anchor.href, window.location.href)
+  if (url.origin !== window.location.origin) return
+  if (url.pathname !== "/" && !url.pathname.startsWith("/docs")) return
+  event.preventDefault()
+  navigate(url.pathname)
+}
+
 export function App(): ReactElement {
   const [stored, setStored] = useState<StoredSettings>(loadSettings)
   const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
   const prefersDark = useMediaQuery("(prefers-color-scheme: dark)")
-  const route = parseRoute(useHashRoute())
-  const routeKey = route.page === "docs" ? `docs/${route.id ?? ""}` : "home"
+  const route = useRoute()
+  const activeDocPage = route.page === "docs" ? findDocPage(route.id) : null
+  const routeKey = activeDocPage ? `docs/${activeDocPage.id}` : "home"
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [routeKey])
+
+  useEffect(() => {
+    applyDocumentSeo(activeDocPage ? docPageSeo(activeDocPage) : homeSeo(packageVersion))
+  }, [activeDocPage])
 
   useEffect(prefetchDocsPage, [])
 
@@ -58,9 +80,9 @@ export function App(): ReactElement {
   const site = (
     <>
       <SiteNav route={route} settings={settings} />
-      {route.page === "home" ? <HomePage settings={settings} /> : (
+      {activeDocPage === null ? <HomePage settings={settings} /> : (
         <Suspense fallback={null}>
-          <DocsPage page={findDocPage(route.id)} siteLook={stored.look} />
+          <DocsPage page={activeDocPage} siteLook={stored.look} />
         </Suspense>
       )}
       <Toaster />
@@ -68,7 +90,7 @@ export function App(): ReactElement {
   )
 
   return (
-    <LCDProvider theme={stored.theme} mode={stored.mode} pixelSize={resolvedPixelSize} className="site-root">
+    <LCDProvider theme={stored.theme} mode={stored.mode} pixelSize={resolvedPixelSize} className="site-root" onClick={handleInternalLinkClick}>
       {stored.look === "screen" ? (
         <LCDScreen size="flow" pixelSize={resolvedPixelSize} label="LCDesign">
           {site}

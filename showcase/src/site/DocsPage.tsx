@@ -29,9 +29,10 @@ import type { ComponentApi } from "../api"
 import { exampleApi, exampleComponent, loadExampleSource } from "../examples"
 import { docsHref } from "../routes"
 import type { SiteLook } from "../settings"
+import { navigate } from "../use-route"
 
 function go(id: string): void {
-  window.location.hash = docsHref(id).slice(1)
+  navigate(docsHref(id))
 }
 
 function matchesSearch(page: DocPage, query: string): boolean {
