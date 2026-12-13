@@ -21,8 +21,9 @@ The panel: ghost pixels plus a dot grid, and its own `--lcd-px`. Components insi
 | `flow` | `pixelSize` | width / pixel size; height from content | a whole-site LCD (page scrolls) |
 
 ### How sizing works (no JS)
-- Fit modes: the screen sits in `.lcd-screen-fit` (`container-type`), and sets `--lcd-px: round(down, min(100cqw / cols, 100cqh / rows), 1px)`.
-- fill/flow: `width: round(down, 100%, var(--lcd-px))`, so the right edge lands on a whole pixel.
+- Fit modes: the screen sits in `.lcd-screen-fit` (`container-type`, `min-width: 0`), and sets `--lcd-px: round(down, min(100cqw / cols, 100cqh / rows), 1px)`.
+- fill/flow: `width: round(down, 100%, var(--lcd-px))` inside `@supports (width: round(down, 100%, 1px))` (so browsers without mixed `%`/length `round()` keep `width: 100%` instead of treating `var(--lcd-px)` as IACVT `auto`), so the right edge lands on a whole pixel.
+- flow screens set `min-width: 0` and `max-width: 100%` (and `min-width: 0` on `.lcd-screen__content`): `overflow: clip` keeps sticky nav working, but unlike `overflow: hidden` it does not zero out a grid/flex item's automatic minimum size, so without `min-width: 0` wide children (like `CodeBlock`) blew the screen out past the phone viewport and kept `NavBar` wider than its `32em` collapse breakpoint.
 - All of this is correct on first paint and on the server. The first prototype measured with JS and rendered empty where scripts did not run.
 
 ### Dot grid

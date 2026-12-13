@@ -424,7 +424,7 @@ textarea.lcd-input { resize: vertical; }
  * px), so 32em = 256 LCD px: a phone (about 195) folds, a narrow desktop
  * column (the docs preview, about 266) still fits a brand, three links and an
  * action. */
-.lcd-navbar { position: relative; container: lcd-navbar / inline-size; }
+.lcd-navbar { position: relative; width: 100%; min-width: 0; container: lcd-navbar / inline-size; }
 .lcd-navbar[data-sticky="true"] { position: sticky; top: 0; z-index: 40; }
 /* The open menu hangs below the bar: lift the bar over what follows (a later
  * positioned sibling painted over the panel). */
@@ -572,7 +572,7 @@ a.lcd-menubar__trigger { text-decoration: none; }
 }
 
 /* ---- Table ---- */
-.lcd-table-wrap { overflow-x: auto; }
+.lcd-table-wrap { overflow-x: auto; max-width: 100%; min-width: 0; }
 .lcd-table { border-collapse: collapse; width: 100%; font: inherit; }
 .lcd-table th,
 .lcd-table td { text-align: left; padding: 0 calc(var(--lcd-px) * 2); border: var(--lcd-px) solid var(--lcd-on); white-space: nowrap; }
@@ -612,7 +612,10 @@ a.lcd-menubar__trigger { text-decoration: none; }
   height: calc(var(--lcd-px) * var(--lcd-image-rows));
   background-color: var(--lcd-ghost-cell);
 }
-.lcd-image[data-width="fill"] { display: block; width: 100%; width: round(down, 100%, var(--lcd-px)); }
+.lcd-image[data-width="fill"] { display: block; width: 100%; min-width: 0; max-width: 100%; }
+@supports (width: round(down, 100%, 1px)) {
+  .lcd-image[data-width="fill"] { width: round(down, 100%, var(--lcd-px)); }
+}
 .lcd-image > img,
 .lcd-image > canvas { display: block; width: 100%; height: 100%; }
 .lcd-image > img { object-fit: cover; }
@@ -680,7 +683,7 @@ a.lcd-menubar__trigger { text-decoration: none; }
   padding: 0 var(--lcd-px);
   background-color: var(--lcd-ghost-cell);
 }
-.lcd-code { border: var(--lcd-px) solid var(--lcd-on); display: flex; flex-direction: column; min-width: 0; }
+.lcd-code { border: var(--lcd-px) solid var(--lcd-on); display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
 .lcd-code__header {
   display: flex;
   align-items: center;
